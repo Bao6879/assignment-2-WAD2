@@ -16,7 +16,7 @@ import "./db";
 dotenv.config();
 
 const errHandler = (err, req, res, next) => {
-  if (err.name === "CastError") {
+  if (err.name === "CastError" || err.name === "BSONError") {
     return res.status(400).send({ code: 400, msg: "Invalid ID" });
   }
   // if (process.env.NODE_ENV === "production") {

@@ -1,5 +1,6 @@
 import express from "express";
 import Event from "./eventModel";
+import StarSystem from "../starSystem/starSystemModel";
 import escapeCharacters from "../utils";
 
 const router = express.Router(); // eslint-disable-line
@@ -7,6 +8,12 @@ const router = express.Router(); // eslint-disable-line
 router.get("/", async (req, res) => {
   const filters = {};
   if (req.query.universeId) filters.universeId = req.query.universeId;
+  if (req.query.galaxyId) {
+    const systemIds = await StarSystem.distinct("_id", {
+      galaxyId: req.query.galaxyId,
+    });
+    filters["systemsInvolved.systemId"] = { $in: systemIds };
+  }
   if (req.query.starSystemId)
     filters["systemsInvolved.systemId"] = req.query.starSystemId;
   if (req.query.godId) filters["godsInvolved.godId"] = req.query.godId;

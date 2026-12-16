@@ -1,4 +1,5 @@
 import express from "express";
+import mongoose from "mongoose";
 import Universe from "./universeModel";
 import escapeCharacters from "../utils";
 
@@ -6,7 +7,8 @@ const router = express.Router(); // eslint-disable-line
 
 router.get("/", async (req, res) => {
   const filters = {};
-  if (req.query.godId) filters.godId = req.query.godId;
+  if (req.query.godId)
+    filters.godId = new mongoose.Types.ObjectId(req.query.godId);
   if (req.query.status)
     filters.status = {
       $regex: escapeCharacters(req.query.status),
@@ -14,12 +16,98 @@ router.get("/", async (req, res) => {
     };
   if (req.query.name)
     filters.name = { $regex: escapeCharacters(req.query.name), $options: "i" };
-  const universes = await Universe.find(filters);
+  const universes = await Universe.aggregate([
+    {
+      $match: filters,
+    },
+    {
+      $lookup: {
+        from: "galaxies",
+        localField: "_id",
+        foreignField: "universeId",
+        as: "galaxies",
+      },
+    },
+    {
+      $lookup: {
+        from: "starSystems",
+        localField: "galaxies._id",
+        foreignField: "galaxyId",
+        as: "starSystems",
+      },
+    },
+    {
+      $lookup: {
+        from: "civilizations",
+        localField: "starSystems._id",
+        foreignField: "homeSystemId",
+        as: "civilizations",
+      },
+    },
+    {
+      $lookup: {
+        from: "events",
+        localField: "_id",
+        foreignField: "universeId",
+        as: "events",
+      },
+    },
+    {
+      $lookup: {
+        from: "gods",
+        localField: "godId",
+        foreignField: "_id",
+        as: "godData",
+      },
+    },
+    {
+      $set: {
+        galaxyCount: { $size: "$galaxies" },
+        systemCount: { $size: "$starSystems" },
+        civilizationCount: { $size: "$civilizations" },
+        eventCount: { $size: "$events" },
+        godData: { $first: "$godData" },
+      },
+    },
+    {
+      $project: {
+        galaxies: 0,
+        starSystems: 0,
+        civilizations: 0,
+        events: 0,
+        godId: 0,
+      },
+    },
+  ]);
   res.status(200).json(universes);
 });
 
 router.get("/:id", async (req, res) => {
-  const universe = await Universe.findById(req.params.id);
+  const [universe] = await Universe.aggregate([
+    {
+      $match: {
+        _id: new mongoose.Types.ObjectId(req.params.id),
+      },
+    },
+    {
+      $lookup: {
+        from: "gods",
+        localField: "godId",
+        foreignField: "_id",
+        as: "godData",
+      },
+    },
+    {
+      $set: {
+        godData: { $first: "$godData" },
+      },
+    },
+    {
+      $project: {
+        godId: 0,
+      },
+    },
+  ]);
   if (!universe)
     return res
       .status(404)

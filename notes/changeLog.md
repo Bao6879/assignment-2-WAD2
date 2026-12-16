@@ -10,4 +10,4 @@ Initial commit. Made the notes folder.
 
 Put the data in and updated readme with steps to restore it.
 
-Finished the schemas and models.
+Finished the schemas and models. And the routers, so API calls work.

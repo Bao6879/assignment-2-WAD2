@@ -24,8 +24,14 @@ Timestamps inside the objects are based on the universe's big bang, while the la
 
 I wanted to disable the ids for sub-documents and the stuff in arrays, but turning them off is a pain (making sub-schemas). I'll just leave them.
 
-**Onto API stuff:** code conventions: 200 is ok, 201 is created, 400 is bad input, 403 is unauthorized, 404 is not found. There might be more later.
+**Onto API stuff:** code conventions: 200 is ok, 201 is created, 400 is bad input, 401 is not logged in, 403 is logged in but not high enough rank (will come in later), 404 is not found. There might be more later.
 
 Queries are limited because the users canonically (Gods) don't really care about the smaller stuff like galaxies and star systems. Only the stuff that have its own page.
 
 For filters that apply in a hiearchical manner, if more than one is selected, the stricter one takes priority. The routers aren't hard. Just tedious.
+
+The missing civilizations and so on would just appear in the unfiltered list and no filtered lists. Aggregates come back. Thank god I wrote a whole bunch of them for the NoSQL assignment.
+
+The pair programming is a bit weird. It works, and it's faster than solo, but 1: I need to manually write the code that literally no one would write anyway. It's just copy pasting and changing the names. And 2: Claude likes to conserve tokens or something. Explanations take a long time.
+
+But phase 2 is done. Onto 3.
