@@ -5,3 +5,9 @@ _Written by me, mostly a more detailed changelog, pretty informal. It's an exper
 ### 15/12/2026
 
 Started. Designing the structure and feel, based on the labs and a past assignment.
+
+### 16/12/2026
+
+It's midnight rn, but the plan is done, and I have a proper build roadmap. Claude helped make the demos, though I suspect the final product wouldn't look that good. Coding starts tmr. First, removing the tasky stuff.
+
+Either way, it should be bigger than A1, simply cuz I don't have the internships to be looking for rn.
