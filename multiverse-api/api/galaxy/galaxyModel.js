@@ -5,25 +5,17 @@ const Schema = mongoose.Schema;
 const GalaxySchema = new Schema(
   {
     name: { type: String, required: true },
-    universeId: { type: Schema.Types.ObjectId, required: true },
+    universeId: {
+      type: Schema.Types.ObjectId,
+      ref: "Universe",
+      required: true,
+    },
     clusterName: { type: String, required: true },
     type: { type: String, required: true },
     status: { type: String, required: true },
     age: { type: Number, required: true },
-    coordinates: [
-      {
-        x: { type: Number, required: true },
-        y: { type: Number, required: true },
-        z: { type: Number, required: true },
-      },
-    ],
-    velocity: [
-      {
-        x: { type: Number, required: true },
-        y: { type: Number, required: true },
-        z: { type: Number, required: true },
-      },
-    ],
+    coordinates: [Number],
+    velocity: [Number],
     centerBlackHole: {
       name: { type: String, required: true },
       mass: { type: Number, required: true },
@@ -32,6 +24,7 @@ const GalaxySchema = new Schema(
   {
     timestamps: {
       updatedAt: "lastUpdated",
+      createdAt: false,
     },
   },
 );

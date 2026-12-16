@@ -6,7 +6,7 @@ const Schema = mongoose.Schema;
 
 const UniverseSchema = new Schema({
   name: { type: String, required: true },
-  godId: { type: Schema.Types.ObjectId, required: true },
+  godId: { type: Schema.Types.ObjectId, ref: "God", required: true },
   creationDate: { type: Number, required: true },
   status: { type: String, required: true },
   physicalConstants: [

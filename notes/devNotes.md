@@ -19,3 +19,7 @@ Also put the data in and updated readme with steps to restore it. Lowk might cle
 Doing the models. And the index alongside them. It's pretty nonsensical to have required on everything, but it's to stop Postman from messing the structure up. It's a lot harder than I thought. Especially the validation. Thankfully the lab data has the stuff required for the normal part, but validating users to let them update stuff would be a nightmare, I can tell.
 
 Just realized the index.js would be the same everywhere rn anyway. Leaving it. Also, comments would be a separate collection later.
+
+Timestamps inside the objects are based on the universe's big bang, while the last updated runs with real world time. The universes' creation date count from the Creation, which is essentially the big bang of the Gods' universe.
+
+I wanted to disable the ids for sub-documents and the stuff in arrays, but turning them off is a pain (making sub-schemas). I'll just leave them.
