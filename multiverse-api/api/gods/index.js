@@ -12,7 +12,9 @@ router.get("/", async (req, res) => {
 router.get("/:id", async (req, res) => {
   const god = await God.findById(req.params.id);
   if (!god)
-    res.status(404).json({ code: 404, msg: "Unable to find specified God" });
+    return res
+      .status(404)
+      .json({ code: 404, msg: "Unable to find specified God" });
   res.status(200).json(god);
 });
 

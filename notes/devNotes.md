@@ -27,3 +27,5 @@ I wanted to disable the ids for sub-documents and the stuff in arrays, but turni
 **Onto API stuff:** code conventions: 200 is ok, 201 is created, 400 is bad input, 403 is unauthorized, 404 is not found. There might be more later.
 
 Queries are limited because the users canonically (Gods) don't really care about the smaller stuff like galaxies and star systems. Only the stuff that have its own page.
+
+For filters that apply in a hiearchical manner, if more than one is selected, the stricter one takes priority. The routers aren't hard. Just tedious.
