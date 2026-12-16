@@ -5,3 +5,7 @@ _What changes have been made to the project?_
 ### 15/12/2026:
 
 Initial commit. Made the notes folder.
+
+### 16/12/2026:
+
+Put the data in and updated readme with steps to restore it.

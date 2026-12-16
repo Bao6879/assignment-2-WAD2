@@ -11,3 +11,7 @@ Started. Designing the structure and feel, based on the labs and a past assignme
 It's midnight rn, but the plan is done, and I have a proper build roadmap. Claude helped make the demos, though I suspect the final product wouldn't look that good. Coding starts tmr. First, removing the tasky stuff.
 
 Either way, it should be bigger than A1, simply cuz I don't have the internships to be looking for rn.
+
+The rubric evidence probably will be done at the end since lines will change and switch around.
+
+Also put the data in and updated readme with steps to restore it.

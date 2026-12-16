@@ -1,0 +1,1 @@
+{"indexes":[{"v":{"$numberInt":"2"},"key":{"_id":{"$numberInt":"1"}},"name":"_id_"}],"uuid":"ec8faf352b124cee9368b43ba1733a09","collectionName":"civRankings","type":"collection"}
