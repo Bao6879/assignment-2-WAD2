@@ -9,3 +9,5 @@ Initial commit. Made the notes folder.
 ### 16/12/2026:
 
 Put the data in and updated readme with steps to restore it.
+
+Finished the schemas and models.

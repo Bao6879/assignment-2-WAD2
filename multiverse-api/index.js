@@ -14,6 +14,9 @@ const errHandler = (err, req, res, next) => {
   if (process.env.NODE_ENV === "production") {
     return res.status(500).send(`Something went wrong!`);
   }
+  if (err.name === "CastError") {
+    return res.status(400).send({ code: 400, msg: "Invalid ID" });
+  }
   res
     .status(500)
     .send(`Hey!! You caught the error 👍👍. Here's the details: ${err.stack} `);

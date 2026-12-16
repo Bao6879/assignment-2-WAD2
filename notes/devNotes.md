@@ -23,3 +23,5 @@ Just realized the index.js would be the same everywhere rn anyway. Leaving it. A
 Timestamps inside the objects are based on the universe's big bang, while the last updated runs with real world time. The universes' creation date count from the Creation, which is essentially the big bang of the Gods' universe.
 
 I wanted to disable the ids for sub-documents and the stuff in arrays, but turning them off is a pain (making sub-schemas). I'll just leave them.
+
+**Onto API stuff:** code conventions: 200 is ok, 201 is created, 400 is bad input, 403 is unauthorized, 404 is not found. There might be more later.
