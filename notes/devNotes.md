@@ -14,4 +14,6 @@ Either way, it should be bigger than A1, simply cuz I don't have the internships
 
 The rubric evidence probably will be done at the end since lines will change and switch around.
 
-Also put the data in and updated readme with steps to restore it.
+Also put the data in and updated readme with steps to restore it. Lowk might clean it up, since it's padded with output of aggregates.
+
+Doing the models. And the index alongside them. It's pretty nonsensical to have required on everything, but it's to stop Postman from messing the structure up.
