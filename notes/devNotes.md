@@ -16,4 +16,4 @@ The rubric evidence probably will be done at the end since lines will change and
 
 Also put the data in and updated readme with steps to restore it. Lowk might clean it up, since it's padded with output of aggregates.
 
-Doing the models. And the index alongside them. It's pretty nonsensical to have required on everything, but it's to stop Postman from messing the structure up.
+Doing the models. And the index alongside them. It's pretty nonsensical to have required on everything, but it's to stop Postman from messing the structure up. It's a lot harder than I thought. Especially the validation. Thankfully the lab data has the stuff required for the normal part, but validating users to let them update stuff would be a nightmare, I can tell.
