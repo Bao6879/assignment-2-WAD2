@@ -59,3 +59,5 @@ In galaxy, if you set the universe to something that doesn't exist, the cluster 
 Deletions are cascading, so 1 universe deletes every galaxy and stuff in it. Also finally deleted the task, I was keeping it for reference.
 
 There won't be a Postman file, because every call will have its thing in the app, so it's not worth it. You can see the thing live in the browser anyway, it's just a hassle to write more queries.
+
+Onto phase 5. Claude's example code loves to compact everything so that everything runs on 1 line. I'm un-complicating it to make it more readable. I also wanted the watchlist to be called /watchlist, but /list is what's stated in the specs. So.

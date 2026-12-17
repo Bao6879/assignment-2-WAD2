@@ -15,3 +15,5 @@ Finished the schemas and models. And the routers, so API calls work.
 ### 17/12/2026:
 
 Added the authentication and authorization, with secret code granting higher permissions.
+
+Added the ability to update and delete universes, galaxies, star systems, and celestial objects. Also validated suitable fields of all models.

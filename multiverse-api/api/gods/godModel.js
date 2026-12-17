@@ -1,5 +1,7 @@
 import mongoose from "mongoose";
 import bcrypt from "bcrypt";
+import Universe from "../universe/universeModel";
+import { parentExists } from "../utils";
 
 const Schema = mongoose.Schema;
 
@@ -32,6 +34,23 @@ const GodSchema = new Schema({
       message:
         "Password must be at least 8 characters, contain a special, lowercase, uppercase and numeric character.",
     },
+  },
+  watchlist: {
+    type: [
+      {
+        universeId: {
+          type: Schema.Types.ObjectId,
+          ref: "Universe",
+          validate: parentExists(Universe),
+          required: true,
+        },
+        notify: {
+          type: Boolean,
+          default: true,
+        },
+      },
+    ],
+    select: false,
   },
 });
 

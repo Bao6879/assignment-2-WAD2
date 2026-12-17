@@ -1,5 +1,6 @@
 import express from "express";
 import mongoose from "mongoose";
+import God from "../gods/godModel";
 import Universe from "./universeModel";
 import Galaxy from "../galaxy/galaxyModel";
 import StarSystem from "../starSystem/starSystemModel";
@@ -10,18 +11,8 @@ import authenticate from "../../authenticate";
 
 const router = express.Router(); // eslint-disable-line
 
-router.get("/", async (req, res) => {
-  const filters = {};
-  if (req.query.godId)
-    filters.godId = new mongoose.Types.ObjectId(req.query.godId);
-  if (req.query.status)
-    filters.status = {
-      $regex: escapeCharacters(req.query.status),
-      $options: "i",
-    };
-  if (req.query.name)
-    filters.name = { $regex: escapeCharacters(req.query.name), $options: "i" };
-  const universes = await Universe.aggregate([
+async function universeMatch(filters) {
+  return await Universe.aggregate([
     {
       $match: filters,
     },
@@ -87,7 +78,35 @@ router.get("/", async (req, res) => {
       },
     },
   ]);
+}
+
+router.get("/", async (req, res) => {
+  const filters = {};
+  if (req.query.godId)
+    filters.godId = new mongoose.Types.ObjectId(req.query.godId);
+  if (req.query.status)
+    filters.status = {
+      $regex: escapeCharacters(req.query.status),
+      $options: "i",
+    };
+  if (req.query.name)
+    filters.name = { $regex: escapeCharacters(req.query.name), $options: "i" };
+  const universes = await universeMatch(filters);
   res.status(200).json(universes);
+});
+
+router.get("/list", authenticate, async (req, res) => {
+  const god = await God.findOne({ _id: req.user._id }).select("+watchlist");
+  const universes = await universeMatch({ _id: { $in: god.watchlist } });
+  let mp = new Map();
+  for (let universe of universe.watchlist) {
+    mp[universe.toString()] = universe.notify;
+  }
+  let result = [];
+  for (let universe of universes) {
+    result.push({ ...universe, notify: mp[universe._id.toString()] });
+  }
+  res.status(200).json(result);
 });
 
 router.get("/mine", authenticate, async (req, res) => {
