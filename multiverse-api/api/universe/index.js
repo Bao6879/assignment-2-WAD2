@@ -2,6 +2,8 @@ import express from "express";
 import mongoose from "mongoose";
 import Universe from "./universeModel";
 import escapeCharacters from "../utils";
+import { hasWriteAccess } from "../../authenticate/permissions";
+import authenticate from "../../authenticate";
 
 const router = express.Router(); // eslint-disable-line
 
@@ -82,6 +84,11 @@ router.get("/", async (req, res) => {
       },
     },
   ]);
+  res.status(200).json(universes);
+});
+
+router.get("/mine", authenticate, async (req, res) => {
+  const universes = await Universe.find({ godId: req.user._id });
   res.status(200).json(universes);
 });
 

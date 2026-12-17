@@ -1,28 +1,31 @@
 import jwt from "jsonwebtoken";
-import User from "../api/users/userModel";
+import God from "../api/gods/godModel";
 
-const authenticate = async (request, response, next) => {
+const authenticate = async (req, res, next) => {
+  const authHeader = req.headers.authorization;
+  if (!authHeader)
+    return res
+      .status(401)
+      .json({ success: false, msg: "No authorization header" });
+
+  const token = authHeader.split(" ")[1];
+  if (!token)
+    return res.status(401).json({ success: false, msg: "Token not found" });
+
+  let decoded;
   try {
-    const authHeader = request.headers.authorization;
-    if (!authHeader) throw new Error("No authorization header");
-
-    const token = authHeader.split(" ")[1];
-    if (!token) throw new Error("Bearer token not found");
-
-    const decoded = await jwt.verify(token, process.env.SECRET);
-    console.log(decoded);
-
-    // Assuming decoded contains a username field
-    const user = await User.findByUserName(decoded.username);
-    if (!user) {
-      throw new Error("User not found");
-    }
-    // Optionally attach the user to the request for further use
-    request.user = user;
-    next();
-  } catch (err) {
-    next(new Error(`Verification Failed: ${err.message}`));
+    decoded = await jwt.verify(token, process.env.SECRET);
+  } catch (error) {
+    return res
+      .status(401)
+      .json({ success: false, msg: "Invalid or expired token" });
   }
+
+  const user = await God.findOne({ username: decoded.username });
+  if (!user)
+    return res.status(401).json({ success: false, msg: "God not found" });
+  req.user = user;
+  next();
 };
 
 export default authenticate;

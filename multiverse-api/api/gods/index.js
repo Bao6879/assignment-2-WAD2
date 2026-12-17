@@ -1,6 +1,8 @@
 import express from "express";
 import God from "./godModel";
 import jwt from "jsonwebtoken";
+import { hasWriteAccess } from "../../authenticate/permissions";
+import authenticate from "../../authenticate";
 
 const router = express.Router(); // eslint-disable-line
 
@@ -8,6 +10,11 @@ const router = express.Router(); // eslint-disable-line
 router.get("/", async (req, res) => {
   const gods = await God.find({ rank: { $ne: 9 } });
   res.status(200).json(gods);
+});
+
+router.get("/me", authenticate, async (req, res) => {
+  req.user.canWrite = hasWriteAccess(req.user);
+  return req.user;
 });
 
 router.get("/:id", async (req, res) => {
@@ -34,6 +41,18 @@ router.post("/signup", async (req, res) => {
   await registerGod(req, res);
 });
 
+function secretCodeCheck(code) {
+  return process.env.SECRET_CODE && code === process.env.SECRET_CODE;
+}
+
+router.post("/me/redeem", async (req, res) => {
+  if (secretCodeCheck(req.body.secretCode)) {
+    req.user.honoraryCouncil = true;
+    await req.user.save();
+  } else
+    return res.status(400).json({ success: false, msg: "Wrong secret code." });
+});
+
 router.post("/login", async (req, res) => {
   if (!req.body.username || !req.body.password) {
     return res.status(400).json({
@@ -53,10 +72,7 @@ async function registerGod(req, res) {
     rank: 8,
     honoraryCouncil: false,
   };
-  if (
-    process.env.SECRET_CODE &&
-    process.env.SECRET_CODE === req.body.secretCode
-  ) {
+  if (secretCodeCheck(req.body.secretCode)) {
     tmp.honoraryCouncil = true;
   } else if (req.body.secretCode)
     return res.status(400).json({ success: false, msg: "Wrong secret code." });

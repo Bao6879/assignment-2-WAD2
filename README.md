@@ -11,3 +11,7 @@ _Draft_
 ## Seeded logins:
 
 To be added.
+
+## Env:
+
+Add a SECRET_CODE to it to promote certain users to council rank so they can edit stuff. If it's not there in .env, you just can't promote anyone, the code still runs.
