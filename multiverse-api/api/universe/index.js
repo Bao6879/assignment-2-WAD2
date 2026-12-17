@@ -221,7 +221,7 @@ router.put("/:id", authenticate, canWrite, async (req, res) => {
     });
     await cascadeDeleteGalaxies(galaxyIds);
   }
-  res.status(200).json({ code: 200, msg: "Universe Updated Successfully" });
+  res.status(200).json({ code: 200, msg: "Universe updated" });
 });
 
 export default router;

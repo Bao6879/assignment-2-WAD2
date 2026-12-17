@@ -77,7 +77,7 @@ router.put("/:id", authenticate, canWrite, async (req, res) => {
   selected.velocity = req.body.velocity;
   selected.centerBlackHole = req.body.centerBlackHole;
   await selected.save();
-  res.status(200).json({ code: 200, msg: "Galaxy Updated Successfully" });
+  res.status(200).json({ code: 200, msg: "Galaxy updated" });
 });
 
 export default router;
