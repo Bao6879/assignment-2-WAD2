@@ -1,7 +1,7 @@
 import express from "express";
 import Event from "./eventModel";
 import StarSystem from "../starSystem/starSystemModel";
-import escapeCharacters from "../utils";
+import { escapeCharacters } from "../utils";
 
 const router = express.Router(); // eslint-disable-line
 

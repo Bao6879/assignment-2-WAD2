@@ -2,7 +2,7 @@ import express from "express";
 import Civilization from "./civilizationModel";
 import StarSystem from "../starSystem/starSystemModel";
 import Galaxy from "../galaxy/galaxyModel";
-import escapeCharacters from "../utils";
+import { escapeCharacters } from "../utils";
 
 const router = express.Router(); // eslint-disable-line
 

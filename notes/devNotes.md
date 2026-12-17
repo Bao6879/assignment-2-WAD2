@@ -51,3 +51,5 @@ Getting used to the work now, it's a lot less frustrating. Probably cuz I unders
 There's a subtle edge case if you rename a cluster to a name that already exists, and request deletion of the old name. It would delete the new one as well. It's a hassle to fix, so I'm not gonna bother.
 
 Events and civilizations are read only, on purpose (cuz writing more routes will drive me insane).
+
+Quite a few statuses possible for universes, and each locked to the same 6 physical constants. For simplicity in the design later.

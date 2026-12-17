@@ -4,12 +4,8 @@ import Universe from "./universeModel";
 import Galaxy from "../galaxy/galaxyModel";
 import StarSystem from "../starSystem/starSystemModel";
 import CelestialObject from "../celestialObject/celestialObjectModel";
-import escapeCharacters from "../utils";
-import {
-  canWrite,
-  hasWriteAccess,
-  isAdmin,
-} from "../../authenticate/permissions";
+import { escapeCharacters } from "../utils";
+import { canWrite } from "../../authenticate/permissions";
 import authenticate from "../../authenticate";
 
 const router = express.Router(); // eslint-disable-line
