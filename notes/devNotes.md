@@ -63,3 +63,9 @@ There won't be a Postman file, because every call will have its thing in the app
 Onto phase 5. Claude's example code loves to compact everything so that everything runs on 1 line. I'm un-complicating it to make it more readable. I also wanted the watchlist to be called /watchlist, but /list is what's stated in the specs. So.
 
 Claude estimated 2-3h, I was done in about 50 ish. Maybe the simplification is the way to go. Or I'm getting used to it.
+
+Onto phase 6. Claude estimated 2.5-3.5h, I might do half today and half tomorrow. I'm watching Doomsday tmr (heard it's not good, but eh) and will go out for a couple shots afterwards. So probably getting things done today would be better. Phase 6 is the comment bit of the API. Yes, 7 straight API phases. No, it's not fun.
+
+You can't delete or edit comments. Mainly so that there's less hassle on the dev side, in practice you probably need to allow for deleting comments, at least, so you can moderate them. But I'll write the comments anyway, so it doesn't matter too much. Similarly, the max depth of comment is 1 in the UI, even though logically the chain is longer, it'd be weird on the UI.
+
+Idk how I didn't notice the folder was called gods instead of god until now. Small change, cuz I caught it. Still.

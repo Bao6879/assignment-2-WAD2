@@ -1,5 +1,5 @@
 import jwt from "jsonwebtoken";
-import God from "../api/gods/godModel";
+import God from "../api/god/godModel";
 
 const authenticate = async (req, res, next) => {
   const authHeader = req.headers.authorization;

@@ -1,6 +1,7 @@
 import dotenv from "dotenv";
 import express from "express";
-import godsRouter from "./api/gods";
+import commentRouter from "./api/comment";
+import godRouter from "./api/god";
 import universeRouter from "./api/universe";
 import galaxyRouter from "./api/galaxy";
 import celestialObjectRouter from "./api/celestialObject";
@@ -44,7 +45,8 @@ app.use(express.static("public"));
 
 app.use(express.json());
 
-app.use("/api/gods", godsRouter);
+app.use("/api/comments", commentRouter);
+app.use("/api/gods", godRouter);
 app.use("/api/universes", universeRouter);
 app.use("/api/galaxies", galaxyRouter);
 app.use("/api/celestialObjects", celestialObjectRouter);

@@ -1,6 +1,6 @@
 import express from "express";
 import mongoose from "mongoose";
-import God from "../gods/godModel";
+import God from "../god/godModel";
 import Universe from "./universeModel";
 import Galaxy from "../galaxy/galaxyModel";
 import StarSystem from "../starSystem/starSystemModel";
