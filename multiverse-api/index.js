@@ -16,7 +16,13 @@ const errHandler = (err, req, res, next) => {
   if (err.name === "CastError" || err.name === "BSONError") {
     return res.status(400).send({ code: 400, msg: "Invalid ID" });
   } else if (err.name === "ValidationError") {
-    return res.status(400).send({ code: 400, msg: "Invalid inputs!" });
+    const fields = {};
+    for (const path in err.errors) {
+      fields[path] = err.errors[path].message;
+    }
+    return res
+      .status(400)
+      .send({ code: 400, msg: "Invalid inputs!", errors: fields });
   } else if (err.code === 11000) {
     return res.status(400).send({ code: 400, msg: "Duplicate entry!" });
   }

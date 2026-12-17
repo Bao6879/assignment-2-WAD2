@@ -1,5 +1,5 @@
 import mongoose from "mongoose";
-import { positiveValidate, xNumber, parentExists } from "../utils";
+import { positiveValidate } from "../utils";
 
 const Schema = mongoose.Schema;
 

@@ -53,3 +53,9 @@ There's a subtle edge case if you rename a cluster to a name that already exists
 Events and civilizations are read only, on purpose (cuz writing more routes will drive me insane).
 
 Quite a few statuses possible for universes, and each locked to the same 6 physical constants. For simplicity in the design later.
+
+In galaxy, if you set the universe to something that doesn't exist, the cluster check returns true so that there's just 1 error message being the missing universe.
+
+Deletions are cascading, so 1 universe deletes every galaxy and stuff in it. Also finally deleted the task, I was keeping it for reference.
+
+There won't be a Postman file, because every call will have its thing in the app, so it's not worth it. You can see the thing live in the browser anyway, it's just a hassle to write more queries.

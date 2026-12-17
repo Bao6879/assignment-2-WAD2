@@ -7,4 +7,4 @@ Roadmap, planning, explaining the old code, debugging and testing the lab code, 
 Specific:
 
 - Copied the passwords and logins of the seeded logins into a file so I could hash the passwords. The file was deleted afterwards.
-- Test each phase. Logging in as the different gods, with proper/improper authentication to check the return statuses.
+- Test each phase. Logging in as the different gods, with proper/improper authentication to check the return statuses. Done by starting a scratch server and wrunning tests against my API.
