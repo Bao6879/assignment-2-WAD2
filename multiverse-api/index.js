@@ -1,7 +1,5 @@
 import dotenv from "dotenv";
 import express from "express";
-import tasksRouter from "./api/tasks";
-import authenticate from "./authenticate";
 import godsRouter from "./api/gods";
 import universeRouter from "./api/universe";
 import galaxyRouter from "./api/galaxy";
@@ -47,8 +45,6 @@ app.use("/api/celestialObjects", celestialObjectRouter);
 app.use("/api/starSystems", starSystemRouter);
 app.use("/api/civilizations", civilizationRouter);
 app.use("/api/events", eventRouter);
-
-app.use("/api/tasks", authenticate, tasksRouter);
 
 app.use(errHandler);
 
