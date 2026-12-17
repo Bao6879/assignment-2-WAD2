@@ -1,7 +1,6 @@
 import dotenv from "dotenv";
 import express from "express";
 import tasksRouter from "./api/tasks";
-import usersRouter from "./api/users";
 import authenticate from "./authenticate";
 import godsRouter from "./api/gods";
 import universeRouter from "./api/universe";
@@ -40,8 +39,6 @@ app.use(cors());
 app.use(express.static("public"));
 
 app.use(express.json());
-
-app.use("/api/users", usersRouter);
 
 app.use("/api/gods", godsRouter);
 app.use("/api/universes", universeRouter);

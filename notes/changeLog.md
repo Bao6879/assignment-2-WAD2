@@ -13,3 +13,5 @@ Put the data in and updated readme with steps to restore it.
 Finished the schemas and models. And the routers, so API calls work.
 
 ### 17/12/2026:
+
+Added the authentication and authorization, with secret code granting higher permissions.

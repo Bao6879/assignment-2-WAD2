@@ -45,3 +45,5 @@ You CAN'T leak the hash because random people would run offline attacks on them.
 Asked Claude to generate the passwords. They look really bad, so I'm writing them myself.
 
 Wrong username or password return the same message. It's very annoying as a user, but now it makes sense as a dev.
+
+Getting used to the work now, it's a lot less frustrating. Probably cuz I understand what's going on most of the time now.

@@ -13,8 +13,7 @@ router.get("/", async (req, res) => {
 });
 
 router.get("/me", authenticate, async (req, res) => {
-  req.user.canWrite = hasWriteAccess(req.user);
-  return req.user;
+  res.status(200).json({ god: req.user, canWrite: hasWriteAccess(req.user) });
 });
 
 router.get("/:id", async (req, res) => {
@@ -45,10 +44,11 @@ function secretCodeCheck(code) {
   return process.env.SECRET_CODE && code === process.env.SECRET_CODE;
 }
 
-router.post("/me/redeem", async (req, res) => {
+router.post("/me/redeem", authenticate, async (req, res) => {
   if (secretCodeCheck(req.body.secretCode)) {
     req.user.honoraryCouncil = true;
     await req.user.save();
+    return res.status(200).json({ god: req.user, canWrite: true });
   } else
     return res.status(400).json({ success: false, msg: "Wrong secret code." });
 });
