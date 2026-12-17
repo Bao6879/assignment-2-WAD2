@@ -69,3 +69,5 @@ Onto phase 6. Claude estimated 2.5-3.5h, I might do half today and half tomorrow
 You can't delete or edit comments. Mainly so that there's less hassle on the dev side, in practice you probably need to allow for deleting comments, at least, so you can moderate them. But I'll write the comments anyway, so it doesn't matter too much. Similarly, the max depth of comment is 1 in the UI, even though logically the chain is longer, it'd be weird on the UI.
 
 Idk how I didn't notice the folder was called gods instead of god until now. Small change, cuz I caught it. Still.
+
+Done phase 6. 1h25 minutes. Blazing. Eh, simple, that's probably why. Onto 7?

@@ -7,7 +7,17 @@ const Schema = mongoose.Schema;
 
 const GodSchema = new Schema({
   name: { type: String, required: true },
-  fullTitle: { type: String, required: true },
+  fullTitle: {
+    type: String,
+    validate: {
+      validator: (v) => {
+        return v.length > 0 && /[a-z0-9]/i.test(v);
+      },
+      message:
+        "Full title must be at least 1 character long and contain at least one letter or number.",
+    },
+    required: true,
+  },
   rank: { type: Number, required: true },
   honoraryCouncil: { type: Boolean, default: false },
   username: {

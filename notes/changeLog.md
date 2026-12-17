@@ -19,3 +19,5 @@ Added the authentication and authorization, with secret code granting higher per
 Added the ability to update and delete universes, galaxies, star systems, and celestial objects. Also validated suitable fields of all models.
 
 Added the watchlist feature, private for each user, and finished the routes surrounding it.
+
+Added comment section for universes, events, and civilizations. Reply, likes, dislikes, mentions are allowed.

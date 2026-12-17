@@ -4,6 +4,7 @@ import God from "../god/godModel";
 import Universe from "./universeModel";
 import Galaxy from "../galaxy/galaxyModel";
 import StarSystem from "../starSystem/starSystemModel";
+import Comment from "../comment/commentModel";
 import CelestialObject from "../celestialObject/celestialObjectModel";
 import { escapeCharacters } from "../utils";
 import { canWrite } from "../../authenticate/permissions";
@@ -242,6 +243,7 @@ router.delete("/:id", authenticate, canWrite, async (req, res) => {
     { "watchlist.universeId": req.params.id },
     { $pull: { watchlist: { universeId: req.params.id } } },
   );
+  await Comment.deleteMany({ targetKind: "universe", targetId: req.params.id });
   res.status(200).json({
     code: 200,
     msg:

@@ -22,7 +22,7 @@ const CommentSchema = new Schema(
     parentId: { type: Schema.Types.ObjectId, ref: "Comment", default: null },
     likes: { type: [{ type: Schema.Types.ObjectId, ref: "God" }] },
     dislikes: { type: [{ type: Schema.Types.ObjectId, ref: "God" }] },
-    mentions: { type: [{ type: Schema.Types.ObjectId, ref: "God" }] },
+    mentions: { type: [{ type: String }] },
   },
   {
     timestamps: {
