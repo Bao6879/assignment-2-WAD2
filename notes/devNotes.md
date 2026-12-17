@@ -24,7 +24,7 @@ Timestamps inside the objects are based on the universe's big bang, while the la
 
 I wanted to disable the ids for sub-documents and the stuff in arrays, but turning them off is a pain (making sub-schemas). I'll just leave them.
 
-**Onto API stuff:** code conventions: 200 is ok, 201 is created, 400 is bad input, 401 is not logged in, 403 is logged in but not high enough rank (will come in later), 404 is not found. There might be more later.
+**Onto API stuff:** code conventions: 200 is ok, 201 is created, 400 is bad input, 401 is not logged in, 403 is logged in but not high enough rank (will come in later), 404 is not found, 500 is server error. There might be more later.
 
 Queries are limited because the users canonically (Gods) don't really care about the smaller stuff like galaxies and star systems. Only the stuff that have its own page.
 
@@ -46,4 +46,4 @@ Asked Claude to generate the passwords. They look really bad, so I'm writing the
 
 Wrong username or password return the same message. It's very annoying as a user, but now it makes sense as a dev.
 
-Getting used to the work now, it's a lot less frustrating. Probably cuz I understand what's going on most of the time now.
+Getting used to the work now, it's a lot less frustrating. Probably cuz I understand what's going on most of the time now. Phase 3 done, onto phase 4.

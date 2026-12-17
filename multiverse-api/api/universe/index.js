@@ -1,8 +1,15 @@
 import express from "express";
 import mongoose from "mongoose";
 import Universe from "./universeModel";
+import Galaxy from "../galaxy/galaxyModel";
+import StarSystem from "../starSystem/starSystemModel";
+import CelestialObject from "../celestialObject/celestialObjectModel";
 import escapeCharacters from "../utils";
-import { hasWriteAccess } from "../../authenticate/permissions";
+import {
+  canWrite,
+  hasWriteAccess,
+  isAdmin,
+} from "../../authenticate/permissions";
 import authenticate from "../../authenticate";
 
 const router = express.Router(); // eslint-disable-line
@@ -126,6 +133,76 @@ router.get("/:id", async (req, res) => {
       .status(404)
       .json({ code: 404, msg: "Unable to find specified universe" });
   res.status(200).json(universe);
+});
+
+router.post("/", authenticate, canWrite, async (req, res) => {
+  const universe = {
+    godId: req.user._id,
+    name: req.body.name,
+    creationDate: req.body.creationDate,
+    status: req.body.status,
+    physicalConstants: req.body.physicalConstants,
+    galaxySuperclusters: req.body.galaxySuperclusters,
+  };
+  const newUniverse = await Universe(universe).save();
+  res.status(201).json(newUniverse);
+});
+
+router.delete("/:id", authenticate, canWrite, async (req, res) => {
+  const selected = await Universe.findById(req.params.id);
+  if (!selected)
+    return res.status(404).json({ code: 404, msg: "Unable to find universe" });
+  const galaxyIds = Galaxy.distinct("_id", { universeId: selected._id });
+
+  const starSystemsDeleted = await StarSystem.deleteMany({
+    galaxyId: { $in: galaxyIds },
+  });
+  const celestialObjectsDeleted = await CelestialObject.deleteMany({
+    galaxyId: { $in: galaxyIds },
+  });
+  const galaxiesDeleted = await Galaxy.deleteMany({ _id: { $in: galaxyIds } });
+
+  const universeDeleted = await Universe.deleteOne({
+    _id: req.params.id,
+  });
+  res.status(200).json({
+    code: 200,
+    msg:
+      "Universe deleted, galaxies deleted: " +
+      galaxiesDeleted.deletedCount +
+      " star systems deleted: " +
+      starSystemsDeleted.deletedCount +
+      " celestial objects deleted: " +
+      celestialObjectsDeleted.deletedCount,
+  });
+});
+
+router.put("/:id", authenticate, canWrite, async (req, res) => {
+  if (req.body._id) delete req.body._id;
+  const selected = await Universe.findById(req.params.id);
+  if (!selected)
+    return res.status(404).json({ code: 404, msg: "Unable to find universe" });
+  const universe = {
+    godId: req.user._id,
+    name: req.body.name,
+    creationDate: req.body.creationDate,
+    status: req.body.status,
+    physicalConstants: req.body.physicalConstants,
+    galaxySuperclusters: req.body.galaxySuperclusters,
+  };
+  try {
+    const updated = new Universe(universe);
+    await updated.save();
+  } catch (err) {
+    if (err.name === "ValidationError")
+      return res.status(400).json({
+        code: 400,
+        msg: "Unable to update universe. Check that fields follow the schema.",
+      });
+    return res.status(500).json({ code: 500, msg: "Smt went wrong idk" });
+  }
+
+  res.status(200).json({ code: 200, msg: "Task Updated Successfully" });
 });
 
 export default router;
