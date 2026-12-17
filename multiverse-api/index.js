@@ -18,6 +18,10 @@ dotenv.config();
 const errHandler = (err, req, res, next) => {
   if (err.name === "CastError" || err.name === "BSONError") {
     return res.status(400).send({ code: 400, msg: "Invalid ID" });
+  } else if (err.name === "ValidationError") {
+    return res.status(400).send({ code: 400, msg: "Invalid inputs!" });
+  } else if (err.code === 11000) {
+    return res.status(400).send({ code: 400, msg: "Duplicate entry!" });
   }
   // if (process.env.NODE_ENV === "production") {
   //   return res.status(500).send(`Something went wrong!`);

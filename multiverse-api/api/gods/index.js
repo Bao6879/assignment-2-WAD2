@@ -19,69 +19,57 @@ router.get("/:id", async (req, res) => {
   res.status(200).json(god);
 });
 
-router.post(
-  "/signup",
-  asyncHandler(async (req, res) => {
-    try {
-      if (
-        !req.body.username ||
-        !req.body.password ||
-        !req.body.name ||
-        !req.body.fullTitle
-      ) {
-        return res.status(400).json({
-          success: false,
-          msg: "Username, password, name and fullTitle are required.",
-        });
-      }
-      await registerGod(req, res);
-    } catch (error) {
-      console.error(error);
-      if (error.code === 11000) {
-        res.status(500).json({ success: false, msg: "Duplicate username." });
-      } else {
-        res.status(500).json({ success: false, msg: "Internal server error." });
-      }
-    }
-  }),
-);
+router.post("/signup", async (req, res) => {
+  if (
+    !req.body.username ||
+    !req.body.password ||
+    !req.body.name ||
+    !req.body.fullTitle
+  ) {
+    return res.status(400).json({
+      success: false,
+      msg: "Username, password, name and fullTitle are required.",
+    });
+  }
+  await registerGod(req, res);
+});
 
-router.post(
-  "/login",
-  asyncHandler(async (req, res) => {
-    try {
-      if (!req.body.username || !req.body.password) {
-        return res.status(400).json({
-          success: false,
-          msg: "Username, password are required.",
-        });
-      }
-      await authenticate(req, res);
-    } catch (error) {
-      console.error(error);
-      if (error.code === 11000) {
-        res.status(500).json({ success: false, msg: "Duplicate username." });
-      } else {
-        res.status(500).json({ success: false, msg: "Internal server error." });
-      }
-    }
-  }),
-);
+router.post("/login", async (req, res) => {
+  if (!req.body.username || !req.body.password) {
+    return res.status(400).json({
+      success: false,
+      msg: "Username, password are required.",
+    });
+  }
+  await loginGod(req, res);
+});
 
 async function registerGod(req, res) {
-  const tmp = req.body;
-  tmp.rank = 8;
-  if (process.env.SECRET_CODE === tmp.secretCode) {
+  const tmp = {
+    username: req.body.username,
+    password: req.body.password,
+    name: req.body.name,
+    fullTitle: req.body.fullTitle,
+    rank: 8,
+    honoraryCouncil: false,
+  };
+  if (
+    process.env.SECRET_CODE &&
+    process.env.SECRET_CODE === req.body.secretCode
+  ) {
     tmp.honoraryCouncil = true;
-  }
+  } else if (req.body.secretCode)
+    return res.status(400).json({ success: false, msg: "Wrong secret code." });
   await God.create(tmp);
-  const token = jwt.sign({ username: user.username }, process.env.SECRET);
+  const token = jwt.sign({ username: tmp.username }, process.env.SECRET, {
+    expiresIn: "7d",
+  });
   res
     .status(201)
     .json({ success: true, msg: "User successfully created.", token: token });
 }
 
-async function authenticate(req, res) {
+async function loginGod(req, res) {
   const user = await God.findByUserName(req.body.username).select("+password");
   if (!user) {
     return res
@@ -91,8 +79,10 @@ async function authenticate(req, res) {
 
   const isMatch = await user.comparePassword(req.body.password);
   if (isMatch) {
-    const token = jwt.sign({ username: user.username }, process.env.SECRET);
-    res.status(200).json({ success: true, token: "BEARER " + token });
+    const token = jwt.sign({ username: user.username }, process.env.SECRET, {
+      expiresIn: "7d",
+    });
+    res.status(200).json({ success: true, token: token });
   } else {
     res
       .status(401)
