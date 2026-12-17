@@ -71,3 +71,5 @@ You can't delete or edit comments. Mainly so that there's less hassle on the dev
 Idk how I didn't notice the folder was called gods instead of god until now. Small change, cuz I caught it. Still.
 
 Done phase 6. 1h25 minutes. Blazing. Eh, simple, that's probably why. Onto 7?
+
+Nah, tmr. It's the actual front end. Only took 7 phases of straight API.
