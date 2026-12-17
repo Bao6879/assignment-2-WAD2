@@ -97,10 +97,14 @@ router.get("/", async (req, res) => {
 
 router.get("/list", authenticate, async (req, res) => {
   const god = await God.findOne({ _id: req.user._id }).select("+watchlist");
-  const universes = await universeMatch({ _id: { $in: god.watchlist } });
-  let mp = new Map();
-  for (let universe of universe.watchlist) {
-    mp[universe.toString()] = universe.notify;
+  let universeIds = [];
+  for (let obj of god.watchlist) {
+    universeIds.push(obj.universeId);
+  }
+  const universes = await universeMatch({ _id: { $in: universeIds } });
+  let mp = {};
+  for (let obj of god.watchlist) {
+    mp[obj.universeId.toString()] = obj.notify;
   }
   let result = [];
   for (let universe of universes) {
@@ -163,6 +167,27 @@ router.post("/", authenticate, canWrite, async (req, res) => {
   res.status(201).json(newUniverse);
 });
 
+router.post("/list", authenticate, async (req, res) => {
+  const universe = await Universe.findById(req.body.universeId);
+  if (!universe)
+    return res
+      .status(404)
+      .json({ code: 404, msg: "Unable to find specified universe" });
+  const god = await God.findOne({ _id: req.user._id }).select("+watchlist");
+  for (let index in god.watchlist) {
+    if (
+      god.watchlist[index].universeId.toString() ===
+      req.body.universeId.toString()
+    ) {
+      return res.status(200).json({ code: 200, msg: "Already in watchlist" });
+    }
+  }
+  god.watchlist.push({ universeId: req.body.universeId, notify: true });
+  await god.save();
+
+  res.status(201).json({ code: 201, msg: "Added to watchlist" });
+});
+
 async function cascadeDeleteGalaxies(galaxyIds) {
   const starSystemsDeleted = await StarSystem.deleteMany({
     galaxyId: { $in: galaxyIds },
@@ -173,6 +198,34 @@ async function cascadeDeleteGalaxies(galaxyIds) {
   const galaxiesDeleted = await Galaxy.deleteMany({ _id: { $in: galaxyIds } });
   return { starSystemsDeleted, celestialObjectsDeleted, galaxiesDeleted };
 }
+
+router.delete("/list/:universeId", authenticate, async (req, res) => {
+  const universe = await Universe.findById(req.params.universeId);
+  if (!universe)
+    return res
+      .status(404)
+      .json({ code: 404, msg: "Unable to find specified universe" });
+
+  const god = await God.findOne({ _id: req.user._id }).select("+watchlist");
+
+  let flag = false;
+  for (let index in god.watchlist) {
+    if (
+      god.watchlist[index].universeId.toString() ===
+      req.params.universeId.toString()
+    ) {
+      god.watchlist.splice(index, 1);
+      flag = true;
+      break;
+    }
+  }
+  if (!flag)
+    return res
+      .status(404)
+      .json({ code: 404, msg: "Unable to find specified universe" });
+  await god.save();
+  return res.status(200).json({ code: 200, msg: "Deleted from watchlist" });
+});
 
 router.delete("/:id", authenticate, canWrite, async (req, res) => {
   const selected = await Universe.findById(req.params.id);
@@ -185,6 +238,10 @@ router.delete("/:id", authenticate, canWrite, async (req, res) => {
   await Universe.deleteOne({
     _id: req.params.id,
   });
+  await God.updateMany(
+    { "watchlist.universeId": req.params.id },
+    { $pull: { watchlist: { universeId: req.params.id } } },
+  );
   res.status(200).json({
     code: 200,
     msg:
@@ -195,6 +252,37 @@ router.delete("/:id", authenticate, canWrite, async (req, res) => {
       " celestial objects deleted: " +
       celestialObjectsDeleted.deletedCount,
   });
+});
+
+router.put("/list/:universeId", authenticate, async (req, res) => {
+  const universe = await Universe.findById(req.params.universeId);
+  if (!universe)
+    return res
+      .status(404)
+      .json({ code: 404, msg: "Unable to find specified universe" });
+
+  if (typeof req.body.notify !== "boolean")
+    return res.status(400).json({ code: 400, msg: "Notify must be a boolean" });
+
+  const god = await God.findOne({ _id: req.user._id }).select("+watchlist");
+
+  let flag = false;
+  for (let index in god.watchlist) {
+    if (
+      god.watchlist[index].universeId.toString() ===
+      req.params.universeId.toString()
+    ) {
+      god.watchlist[index].notify = req.body.notify;
+      flag = true;
+      break;
+    }
+  }
+  if (!flag)
+    return res
+      .status(404)
+      .json({ code: 404, msg: "Unable to find specified universe" });
+  await god.save();
+  return res.status(200).json({ code: 200, msg: "Edited watchlist status" });
 });
 
 router.put("/:id", authenticate, canWrite, async (req, res) => {

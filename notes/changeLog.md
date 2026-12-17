@@ -17,3 +17,5 @@ Finished the schemas and models. And the routers, so API calls work.
 Added the authentication and authorization, with secret code granting higher permissions.
 
 Added the ability to update and delete universes, galaxies, star systems, and celestial objects. Also validated suitable fields of all models.
+
+Added the watchlist feature, private for each user, and finished the routes surrounding it.
