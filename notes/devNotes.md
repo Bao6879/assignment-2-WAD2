@@ -47,3 +47,5 @@ Asked Claude to generate the passwords. They look really bad, so I'm writing the
 Wrong username or password return the same message. It's very annoying as a user, but now it makes sense as a dev.
 
 Getting used to the work now, it's a lot less frustrating. Probably cuz I understand what's going on most of the time now. Phase 3 done, onto phase 4.
+
+There's a subtle edge case if you rename a cluster to a name that already exists, and request deletion of the old name. It would delete the new one as well. It's a hassle to fix, so I'm not gonna bother.

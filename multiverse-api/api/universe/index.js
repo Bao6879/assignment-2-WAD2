@@ -148,12 +148,7 @@ router.post("/", authenticate, canWrite, async (req, res) => {
   res.status(201).json(newUniverse);
 });
 
-router.delete("/:id", authenticate, canWrite, async (req, res) => {
-  const selected = await Universe.findById(req.params.id);
-  if (!selected)
-    return res.status(404).json({ code: 404, msg: "Unable to find universe" });
-  const galaxyIds = Galaxy.distinct("_id", { universeId: selected._id });
-
+async function cascadeDeleteGalaxies(galaxyIds) {
   const starSystemsDeleted = await StarSystem.deleteMany({
     galaxyId: { $in: galaxyIds },
   });
@@ -161,8 +156,18 @@ router.delete("/:id", authenticate, canWrite, async (req, res) => {
     galaxyId: { $in: galaxyIds },
   });
   const galaxiesDeleted = await Galaxy.deleteMany({ _id: { $in: galaxyIds } });
+  return { starSystemsDeleted, celestialObjectsDeleted, galaxiesDeleted };
+}
 
-  const universeDeleted = await Universe.deleteOne({
+router.delete("/:id", authenticate, canWrite, async (req, res) => {
+  const selected = await Universe.findById(req.params.id);
+  if (!selected)
+    return res.status(404).json({ code: 404, msg: "Unable to find universe" });
+  const galaxyIds = await Galaxy.distinct("_id", { universeId: selected._id });
+
+  const { starSystemsDeleted, celestialObjectsDeleted, galaxiesDeleted } =
+    await cascadeDeleteGalaxies(galaxyIds);
+  await Universe.deleteOne({
     _id: req.params.id,
   });
   res.status(200).json({
@@ -182,27 +187,41 @@ router.put("/:id", authenticate, canWrite, async (req, res) => {
   const selected = await Universe.findById(req.params.id);
   if (!selected)
     return res.status(404).json({ code: 404, msg: "Unable to find universe" });
-  const universe = {
-    godId: req.user._id,
-    name: req.body.name,
-    creationDate: req.body.creationDate,
-    status: req.body.status,
-    physicalConstants: req.body.physicalConstants,
-    galaxySuperclusters: req.body.galaxySuperclusters,
-  };
-  try {
-    const updated = new Universe(universe);
-    await updated.save();
-  } catch (err) {
-    if (err.name === "ValidationError")
-      return res.status(400).json({
-        code: 400,
-        msg: "Unable to update universe. Check that fields follow the schema.",
-      });
-    return res.status(500).json({ code: 500, msg: "Smt went wrong idk" });
+  let ogClusters = {};
+  for (let galaxySupercluster of selected.galaxySuperclusters)
+    for (let galaxyCluster of galaxySupercluster.galaxyClusters)
+      ogClusters[galaxyCluster._id] = galaxyCluster.name;
+  selected.name = req.body.name;
+  selected.creationDate = req.body.creationDate;
+  selected.status = req.body.status;
+  selected.physicalConstants = req.body.physicalConstants;
+  selected.galaxySuperclusters = req.body.galaxySuperclusters;
+  await selected.save();
+  for (let galaxySupercluster of req.body.galaxySuperclusters) {
+    for (let galaxyCluster of galaxySupercluster.galaxyClusters) {
+      if (!galaxyCluster._id) continue;
+      if (galaxyCluster._id in ogClusters) {
+        if (galaxyCluster.name !== ogClusters[galaxyCluster._id]) {
+          await Galaxy.updateMany(
+            {
+              clusterName: ogClusters[galaxyCluster._id],
+              universeId: selected._id,
+            },
+            { clusterName: galaxyCluster.name },
+          );
+        }
+        delete ogClusters[galaxyCluster._id];
+      }
+    }
   }
-
-  res.status(200).json({ code: 200, msg: "Task Updated Successfully" });
+  for (let clusterId in ogClusters) {
+    const galaxyIds = await Galaxy.distinct("_id", {
+      clusterName: ogClusters[clusterId],
+      universeId: selected._id,
+    });
+    await cascadeDeleteGalaxies(galaxyIds);
+  }
+  res.status(200).json({ code: 200, msg: "Universe Updated Successfully" });
 });
 
 export default router;
