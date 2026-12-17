@@ -35,3 +35,11 @@ The missing civilizations and so on would just appear in the unfiltered list and
 The pair programming is a bit weird. It works, and it's faster than solo, but 1: I need to manually write the code that literally no one would write anyway. It's just copy pasting and changing the names. And 2: Claude likes to conserve tokens or something. Explanations take a long time.
 
 But phase 2 is done. Onto 3.
+
+### 17/12/2026
+
+Phase 3. Adding the fields that were missing.
+
+You CAN'T leak the hash because random people would run offline attacks on them. Great, they're definitely gonna try to crack my website. That's why select: false is there. It also messes up a whole lot of stuff, but I have to cope with it.
+
+Asked Claude to generate the passwords. They look really bad, so I'm writing them myself.
