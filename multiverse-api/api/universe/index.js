@@ -57,6 +57,9 @@ router.get("/", async (req, res) => {
         from: "gods",
         localField: "godId",
         foreignField: "_id",
+        pipeline: [
+          { $project: { name: 1, fullTitle: 1, honoraryCouncil: 1, rank: 1 } },
+        ],
         as: "godData",
       },
     },
@@ -94,6 +97,9 @@ router.get("/:id", async (req, res) => {
         from: "gods",
         localField: "godId",
         foreignField: "_id",
+        pipeline: [
+          { $project: { name: 1, fullTitle: 1, honoraryCouncil: 1, rank: 1 } },
+        ],
         as: "godData",
       },
     },

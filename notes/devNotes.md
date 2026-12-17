@@ -43,3 +43,5 @@ Phase 3. Adding the fields that were missing.
 You CAN'T leak the hash because random people would run offline attacks on them. Great, they're definitely gonna try to crack my website. That's why select: false is there. It also messes up a whole lot of stuff, but I have to cope with it.
 
 Asked Claude to generate the passwords. They look really bad, so I'm writing them myself.
+
+Wrong username or password return the same message. It's very annoying as a user, but now it makes sense as a dev.
