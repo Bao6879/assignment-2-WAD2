@@ -10,6 +10,7 @@ import {
   Button,
   Stack,
 } from "@mui/material";
+import darkTheme from "../theme";
 
 const AuthPage = () => {
   const context = useContext(AuthContext);
@@ -101,25 +102,34 @@ const AuthPage = () => {
   return (
     <Box
       sx={{
+        position: "relative",
         minHeight: "100vh",
         display: "flex",
         alignItems: "center",
-        justifyContent: "center",
+        justifyContent: "flex-start",
+        px: "6vw",
       }}
     >
-      <Paper sx={{ p: 4, width: "100%", maxWidth: 420 }}>
-        <Typography
-          component={Link}
-          to="/"
-          sx={{ color: "inherit", fontWeight: "bold" }}
-        >
-          Multiverse
-        </Typography>
-        <Typography variant="h5">
+      <Typography
+        component={Link}
+        to="/"
+        sx={{
+          position: "absolute",
+          top: 22,
+          left: "6vw",
+          fontSize: 13,
+          color: "text.secondary",
+          textDecoration: "none",
+        }}
+      >
+        Back
+      </Typography>
+      <Paper sx={{ p: 4, width: "100%", maxWidth: 420, borderRadius: "20px" }}>
+        <Typography variant="h5" sx={{ marginBottom: "1rem" }}>
           {signupMode ? "Sign up" : "Log in"}
         </Typography>
         <Box component="form" onSubmit={handleSubmit}>
-          <Stack spacing={1.5}>
+          <Stack spacing={2}>
             {signupMode ? (
               <>
                 <TextField
@@ -184,15 +194,20 @@ const AuthPage = () => {
               </>
             ) : null}
             {message !== "" ? <Alert severity="error">{message}</Alert> : null}
-            <Button type="submit" variant="contained" disabled={pending}>
+            <Button
+              type="submit"
+              variant="contained"
+              disabled={pending}
+              sx={{ backgroundColor: darkTheme.palette.accent }}
+            >
               {pending ? "Please wait..." : signupMode ? "Sign up" : "Log in"}
             </Button>
             {signupMode ? (
-              <Typography>
+              <Typography sx={{ textAlign: "center" }}>
                 Already a god? <Link to="/login">Log in</Link>
               </Typography>
             ) : (
-              <Typography>
+              <Typography sx={{ textAlign: "center" }}>
                 Not a god yet? <Link to="/signup">Sign up</Link>
               </Typography>
             )}
