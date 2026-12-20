@@ -1,53 +1,66 @@
-import { useState, createContext } from "react";
-import { login, signup } from "../../api/tasky-api";
+import { useState, createContext, useEffect } from "react";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { login, signup, getMe } from "../../api/helper";
 
 export const AuthContext = createContext(null); //eslint-disable-line
 
 const AuthContextProvider = (props) => {
-  const existingToken = localStorage.getItem("token");
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
-  const [authToken, setAuthToken] = useState(existingToken); //eslint-disable-line
-  const [userName, setUserName] = useState("");
-  const [message, setMessage] = useState("What up");
+  const [token, setToken] = useState(localStorage.getItem("token")); //eslint-disable-line
+  const queryClent = useQueryClient();
 
-  //Function to put JWT token in local storage.
-  const setToken = (data) => {
-    localStorage.setItem("token", data);
-    setAuthToken(data);
-  };
+  const { data, error, isPending } = useQuery({
+    queryKey: ["me"],
+    queryFn: getMe,
+    enabled: token !== null,
+    retry: false,
+  });
 
-  const authenticate = async (username, password) => {
-    const result = await login(username, password);
-    if (result.token) {
-      setToken(result.token);
-      setIsAuthenticated(true);
-      setUserName(username);
-      setMessage(result.msg);
-    } else {
-      setMessage(result.msg);
+  useEffect(() => {
+    if (error && error.status === 401) {
+      localStorage.removeItem("token");
+      setToken(null);
     }
-  };
+  }, [error]);
 
-  const register = async (username, password) => {
-    const result = await signup(username, password);
-    setMessage(result.msg);
-    return result.success;
-  };
+  const god = data ? data.god : null;
+  const canWrite = data ? data.canWrite : false;
+  const isAuthenticated = god !== null;
+  const isAdmin = god !== null && god.rank === 9;
+  const isLoading = token !== null && isPending;
 
-  const signout = () => {
-    setMessage("What up");
-    setTimeout(() => setIsAuthenticated(false), 100);
-  };
+  const loginMutation = useMutation({
+    mutationFn: login,
+    onSuccess: (data) => {
+      localStorage.setItem("token", data.token);
+      setToken(data.token);
+    },
+  });
+
+  const signupMutation = useMutation({
+    mutationFn: signup,
+    onSuccess: (data) => {
+      localStorage.setItem("token", data.token);
+      setToken(data.token);
+    },
+  });
+
+  function logout() {
+    localStorage.removeItem("token");
+    setToken(null);
+    queryClent.clear();
+  }
 
   return (
     <AuthContext.Provider
       value={{
+        god,
+        canWrite,
+        isAdmin,
         isAuthenticated,
-        message,
-        authenticate,
-        register,
-        signout,
-        userName,
+        isLoading,
+        loginMutation,
+        signupMutation,
+        logout,
       }}
     >
       {props.children} {/* eslint-disable-line */}

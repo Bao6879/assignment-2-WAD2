@@ -6,7 +6,7 @@ const ProtectedRoutes = () => {
   const context = useContext(AuthContext);
   const location = useLocation();
 
-  return context.isAuthenticated === true ? (
+  return context.isLoading ? null : context.isAuthenticated === true ? (
     <Outlet />
   ) : (
     <Navigate to="/login" replace state={{ from: location }} />
