@@ -7,7 +7,16 @@ import darkTheme from "./theme.js";
 import App from "./App.jsx";
 
 const queryClient = new QueryClient({
-  defaultOptions: { queries: { staleTime: 60 * 1000 } },
+  defaultOptions: {
+    queries: {
+      staleTime: 60 * 1000,
+      retry: (failureCount, error) => {
+        return error.status === 400 || error.status === 404
+          ? false
+          : failureCount < 3;
+      },
+    },
+  },
 });
 
 createRoot(document.getElementById("root")).render(

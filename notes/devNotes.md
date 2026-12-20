@@ -87,3 +87,5 @@ Turns out there's still a couple of tasky stuff around. I'm keeping them around 
 Key convention: ['universes', filters] for a list, and ['universes', id] for one record. ['me'] for the logged in god.
 
 Phase 7 done. There's now a login, log out,... that works.
+
+Phase 8. Gotta make up for lost time somehow. Expected 7-10h for the full version. I'll try to do half today.

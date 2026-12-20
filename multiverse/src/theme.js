@@ -13,6 +13,7 @@ const darkTheme = createTheme({
       7: "#B56CFF",
       8: "#FFFFFF",
       9: "#00E5FF",
+      10: "#FFD700",
     },
     accent: "#fddb3a",
   },

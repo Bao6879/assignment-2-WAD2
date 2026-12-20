@@ -1,0 +1,35 @@
+import { Typography } from "@mui/material";
+import darkTheme from "./theme";
+
+export function formatScientific(number) {
+  let num = parseFloat(number);
+  if (num >= 1e18) return (num / 1e18).toFixed(2) + " Quintillion";
+  else if (num >= 1e15) return (num / 1e15).toFixed(2) + " Quadrillion";
+  else if (num >= 1e12) return (num / 1e12).toFixed(2) + " Trillion";
+  else if (num >= 1e9) return (num / 1e9).toFixed(2) + " Billion";
+  else if (num >= 1e6) return (num / 1e6).toFixed(2) + " Million";
+  else if (num >= 1e3) return (num / 1e3).toFixed(2) + " Thousand";
+  else if (num >= 1) return num.toFixed(2);
+  else if (num * 1000 >= 1) return num.toFixed(3);
+  else return num.toExponential(2);
+}
+
+export function romanTier(number) {
+  const roman = ["I", "II", "III", "IV", "V", "VI", "VII"];
+  return roman[number - 1];
+}
+
+export function getGodStyle(name, fullTitle, rank, honoraryCouncil) {
+  if (!name) return <Typography sx={{ color: "grey" }}>Unknown</Typography>;
+  if (honoraryCouncil && rank === 8)
+    return (
+      <Typography sx={{ color: darkTheme.palette.rank[10] }}>
+        {fullTitle}: {name}
+      </Typography>
+    );
+  return (
+    <Typography sx={{ color: darkTheme.palette.rank[rank] }}>
+      {fullTitle}: {name}
+    </Typography>
+  );
+}
