@@ -14,6 +14,7 @@ const darkTheme = createTheme({
       8: "#FFFFFF",
       9: "#00E5FF",
     },
+    accent: "#fddb3a",
   },
   components: {
     MuiPaper: {
@@ -22,6 +23,17 @@ const darkTheme = createTheme({
           backgroundColor: alpha(theme.palette.background.paper, 0.55),
           backgroundImage: "none",
           backdropFilter: "blur(12px)",
+        }),
+      },
+    },
+    MuiAppBar: {
+      styleOverrides: {
+        root: ({ theme }) => ({
+          backgroundColor: alpha(theme.palette.background.default, 0.78),
+          backgroundImage: "none",
+          backdropFilter: "blur(12px)",
+          boxShadow: "none",
+          borderBottom: "1px solid rgba(255,255,255,0.08)",
         }),
       },
     },
