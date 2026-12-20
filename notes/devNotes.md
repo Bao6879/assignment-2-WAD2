@@ -73,3 +73,7 @@ Idk how I didn't notice the folder was called gods instead of god until now. Sma
 Done phase 6. 1h25 minutes. Blazing. Eh, simple, that's probably why. Onto 7?
 
 Nah, tmr. It's the actual front end. Only took 7 phases of straight API.
+
+### 20/12/2026
+
+Yeah skipped a few days. But I'm back. Let's hope for no more long breaks like that.
