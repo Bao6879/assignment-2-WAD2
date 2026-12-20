@@ -81,3 +81,9 @@ Yeah skipped a few days. But I'm back. Let's hope for no more long breaks like t
 Tokens are stored in the local storage. The page is a constant dark theme because it's easier on the eyes, and the universe background is also semi-dark themed. Everyone can navigate around, but only users can comment or do CRUD.
 
 Very nice that Claude was able to whip up demos, which is how I have a concrete vision for what it would look like in a day. Otherwise, I'd still probably be tweaking it right now. Went through 8 iterations of demos.
+
+Turns out there's still a couple of tasky stuff around. I'm keeping them around for reference.
+
+Key convention: ['universes', filters] for a list, and ['universes', id] for one record. ['me'] for the logged in god.
+
+Phase 7 done. There's now a login, log out,... that works.

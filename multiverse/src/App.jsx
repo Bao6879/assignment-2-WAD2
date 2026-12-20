@@ -1,6 +1,5 @@
 import { BrowserRouter, Route, Routes, Navigate } from "react-router";
-import LoginPage from "./pages/loginPage";
-import SignupPage from "./pages/signupPage";
+import AuthPage from "./pages/AuthPage";
 import AuthContextProvider from "./contexts/authContext";
 import ProtectedRoutes from "./protectedRoutes";
 import Header from "./components/SiteHeader";
@@ -23,8 +22,8 @@ const App = () => {
           <Route path="/systems/:id" element={<NotFound />} />
           <Route path="/civilizations" element={<NotFound />} />
           <Route path="/events" element={<NotFound />} />
-          <Route path="/login" element={<LoginPage />} />
-          <Route path="/signup" element={<SignupPage />} />
+          <Route path="/login" element={<AuthPage />} />
+          <Route path="/signup" element={<AuthPage />} />
           <Route element={<ProtectedRoutes />}>
             <Route path="/account" element={<NotFound />} />
             <Route path="/account/universes" element={<NotFound />} />

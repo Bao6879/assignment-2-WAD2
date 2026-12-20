@@ -5,7 +5,7 @@ import { login, signup, getMe } from "../../api/helper";
 export const AuthContext = createContext(null); //eslint-disable-line
 
 const AuthContextProvider = (props) => {
-  const [token, setToken] = useState(localStorage.getItem("token")); //eslint-disable-line
+  const [token, setToken] = useState(localStorage.getItem("token"));
   const queryClent = useQueryClient();
 
   const { data, error, isPending } = useQuery({
@@ -18,7 +18,7 @@ const AuthContextProvider = (props) => {
   useEffect(() => {
     if (error && error.status === 401) {
       localStorage.removeItem("token");
-      setToken(null);
+      setToken(null); //eslint-disable-line
     }
   }, [error]);
 
@@ -63,7 +63,7 @@ const AuthContextProvider = (props) => {
         logout,
       }}
     >
-      {props.children} {/* eslint-disable-line */}
+      {props.children}
     </AuthContext.Provider>
   );
 };
