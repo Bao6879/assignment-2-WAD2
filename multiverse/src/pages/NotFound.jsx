@@ -1,10 +1,10 @@
 import { Button, Paper } from "@mui/material";
 import { Link } from "react-router";
 
-const NotFound = () => {
+const NotFound = ({ title }) => {
   return (
     <Paper>
-      This URL is wrong.
+      This URL is {title}.
       <br />
       Or?
       <Button component={Link} to="/">

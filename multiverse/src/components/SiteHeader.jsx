@@ -1,4 +1,4 @@
-import { useContext } from "react";
+import { useContext, useState } from "react";
 import { useNavigate, Link, useLocation } from "react-router";
 import { AuthContext } from "../contexts/authContext";
 import darkTheme from "../theme";
@@ -8,23 +8,14 @@ const Header = () => {
   const context = useContext(AuthContext);
   const [dotX, setDotX] = useState(0);
   const navigate = useNavigate();
-  const pathname = useLocation();
-
-  const linksStyle = {
-    color: "#b9b9cc",
-    fontWeight: "bold",
-    transition: "all 0.2s ease-in-out",
-    onHover: {
-      color: darkTheme.palette.accent,
-    },
-  };
+  const pathname = useLocation().pathname;
 
   const links = [
     { label: "GODS", to: "/pantheon", prefixes: ["/pantheon", "/gods"] },
     {
       label: "MULTIVERSE",
-      to: "/multiverse",
-      prefixes: ["/universes", "/galaxies", "systems"],
+      to: "/",
+      prefixes: ["/universes", "/galaxies", "/systems"],
     },
     {
       label: "CIVILIZATIONS",
@@ -39,7 +30,7 @@ const Header = () => {
   for (let i in links) {
     let on = false;
     if (links[i].to === pathname) on = true;
-    for (j in links[i].prefixes)
+    for (let j in links[i].prefixes)
       if (pathname.startsWith(links[i].prefixes[j])) on = true;
     navItems.push(
       <Button
@@ -50,6 +41,14 @@ const Header = () => {
           setDotX(
             e.currentTarget.offsetLeft + e.currentTarget.offsetWidth / 2 - 3,
           );
+        }}
+        sx={{
+          fontWeight: "bold",
+          transition: "all 0.2s ease-in-out",
+          color: on ? darkTheme.palette.accent : "#b9b9cc",
+          "&:hover": {
+            color: darkTheme.palette.accent,
+          },
         }}
       >
         {links[i].label}
@@ -89,18 +88,7 @@ const Header = () => {
                 pb: 1.5,
               }}
             >
-              {context.isAuthenticated ? (
-                navItems
-              ) : (
-                <>
-                  <Button color="inherit" component={Link} to="/login">
-                    Login
-                  </Button>
-                  <Button color="inherit" component={Link} to="/signup">
-                    Signup
-                  </Button>
-                </>
-              )}
+              {navItems}
               <Box
                 sx={{
                   position: "absolute",
@@ -112,6 +100,7 @@ const Header = () => {
                   transform: "translateX(" + dotX + "px)",
                   transition: "all 0.2s ease-in-out",
                   pointerEvents: "none",
+                  backgroundColor: darkTheme.palette.accent,
                 }}
               />
             </Box>
@@ -124,14 +113,14 @@ const Header = () => {
                   component={Link}
                   to="/account"
                   sx={{
-                    color: (theme) => theme.palette.rank[context.god.rank],
+                    color: darkTheme.palette.rank[context.god.rank],
                   }}
                 >
                   {context.god.name}
                 </Button>
                 <Button
                   onClick={() => {
-                    (context.logout(), navigate("/"));
+                    (navigate("/"), context.logout());
                   }}
                 >
                   Log out
@@ -147,7 +136,6 @@ const Header = () => {
           </Box>
         </Toolbar>
       </AppBar>
-      <Toolbar />
     </>
   );
 };

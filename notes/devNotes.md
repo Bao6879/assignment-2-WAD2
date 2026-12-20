@@ -77,3 +77,7 @@ Nah, tmr. It's the actual front end. Only took 7 phases of straight API.
 ### 20/12/2026
 
 Yeah skipped a few days. But I'm back. Let's hope for no more long breaks like that.
+
+Tokens are stored in the local storage. The page is a constant dark theme because it's easier on the eyes, and the universe background is also semi-dark themed. Everyone can navigate around, but only users can comment or do CRUD.
+
+Very nice that Claude was able to whip up demos, which is how I have a concrete vision for what it would look like in a day. Otherwise, I'd still probably be tweaking it right now. Went through 8 iterations of demos.
