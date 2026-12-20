@@ -7,15 +7,13 @@ import ProfilePage from "./pages/profilePage";
 import AuthContextProvider from "./contexts/authContext";
 import ProtectedRoutes from "./protectedRoutes";
 import Header from "./components/SiteHeader";
-import Grid from "@mui/material/Grid";
-import Typography from "@mui/material/Typography";
-import Container from "@mui/material/Container";
+import Background from "./components/Background";
 import "./App.css";
-
 const App = () => {
   return (
     <BrowserRouter>
       <AuthContextProvider>
+        <Background />
         <Header />
         <Routes>
           <Route path="/" element={<StartPage />} />
