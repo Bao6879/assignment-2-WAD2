@@ -11,7 +11,7 @@ const UniverseList = ({ universes, registry, view, emptyMessage }) => {
         let number = 0;
         for (let i = 0; i < registry.length; i++)
           if (u._id === registry[i]._id) {
-            number = i;
+            number = i + 1;
             break;
           }
         return <UniverseCard {...u} view={view} number={number} />;
@@ -23,7 +23,7 @@ const UniverseList = ({ universes, registry, view, emptyMessage }) => {
         let number = 0;
         for (let i = 0; i < registry.length; i++)
           if (u._id === registry[i]._id) {
-            number = i;
+            number = i + 1;
             break;
           }
         return <UniverseCard {...u} view={view} number={number} />;
