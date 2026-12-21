@@ -11,6 +11,12 @@ export const STATUS_COLOR = {
   "In Big Rip": "#ff9f43",
   "Early Big Rip": "#ffc857",
   Dying: "#c084fc",
+  "Late Heat Death": "#4a7fc1",
+  "In Heat Death": "#5aa9e6",
+  "Late Big Rip": "#ff7b3a",
+  "Early Vacuum Decay": "#ff9ad5",
+  "In Vacuum Decay": "#ff5fc0",
+  "Late Vacuum Decay": "#e0338f",
   Forming: "#5ec8ff",
   Dead: dim,
 };

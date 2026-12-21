@@ -17,7 +17,6 @@ import {
   statsSx,
   statLabelSx,
   statNumberSx,
-  gridSx,
   tileSx,
   tileSimSx,
   tileBodySx,
@@ -35,27 +34,37 @@ const UniverseCard = ({
   civilizationCount,
   eventCount,
   godData,
-  owner,
   number,
   view,
   _id,
 }) => {
-  const realValue = { c: 299792458, G: 6.6743e-11 };
+  const realValue = { c: 299792458, G: 6.6743e-11, B: 1, T: 1, D: 1, M: 1 };
+  const rankColour = darkTheme.palette.rank[godData.rank];
+  function ratioKind(value, usual) {
+    if (Math.abs(Math.log10(value / usual)) < 0.02) return "same";
+    return value > usual ? "up" : "down";
+  }
   return view === "detailed" ? (
-    <Box sx={rowSx(godData.rank)} component={Link} to={`/universe/${_id}`}>
-      <Box sx={cardSx(godData.rank)}>
+    <Box
+      sx={{ ...rowSx(rankColour), textDecoration: "none", color: "inherit" }}
+      component={Link}
+      to={`/universes/${_id}`}
+    >
+      <Box sx={cardSx(rankColour)}>
         <Box sx={numSx}>#{number}</Box>
         <Typography variant="h2" sx={nameSx}>
           {name}
         </Typography>
         <Box sx={{ ...ownerSx, color: darkTheme.palette.rank[godData.rank] }}>
-          Owned by {owner}, rank {godData.rank}
+          Owned by {godData.name}, rank {godData.rank}
         </Box>
         <Box sx={chipsSx}>
           <Box
             sx={{
               ...chipSx,
               color: STATUS_COLOR[status],
+              fontWeight: 700,
+              borderColor: STATUS_COLOR[status] + "55",
             }}
           >
             Status: {status}
@@ -63,20 +72,38 @@ const UniverseCard = ({
           <Box sx={chipSx}>
             Created {formatScientific(creationDate)} years after the Creation
           </Box>
-          <Box sx={constsSx}>
-            {physicalConstants.map((k) => (
+        </Box>
+        <Box sx={constsSx}>
+          {physicalConstants.map((k) => {
+            const kind = ratioKind(k.value, realValue[k.name]);
+            return (
               <Box sx={kSx}>
-                <Box sx={kLabelSx}>{k.name}</Box>
-                <Box sx={ratioColor}>
-                  {k.name === "c" || k.name === "G"
-                    ? formatScientific(k.value / realValue[k.name])
-                    : formatScientific(k.value)}
+                <Box component="span" sx={kLabelSx}>
+                  {k.name}
+                </Box>
+                <Box component="span" sx={{ color: ratioColor[kind] }}>
+                  {formatScientific(k.value / realValue[k.name])}
                 </Box>
               </Box>
-            ))}
+            );
+          })}
+        </Box>
+        <Box sx={statsSx}>
+          <Box sx={statLabelSx}>
+            <Box sx={statNumberSx}>{galaxyCount}</Box>
+            Galaxies
           </Box>
-          <Box sx={statsSx}>
-            <Box sx={statLabelSx}></Box>
+          <Box sx={statLabelSx}>
+            <Box sx={statNumberSx}>{systemCount}</Box>
+            Star Systems
+          </Box>
+          <Box sx={statLabelSx}>
+            <Box sx={statNumberSx}>{civilizationCount}</Box>
+            Civilizations
+          </Box>
+          <Box sx={statLabelSx}>
+            <Box sx={statNumberSx}>{eventCount}</Box>
+            Events
           </Box>
         </Box>
       </Box>
@@ -84,10 +111,32 @@ const UniverseCard = ({
     </Box>
   ) : (
     <Box
-      sx={tileSx(godData.rank)}
+      sx={{ ...tileSx(rankColour), textDecoration: "none", color: "inherit" }}
       component={Link}
-      to={`/universe/${_id}`}
-    ></Box>
+      to={`/universes/${_id}`}
+    >
+      <Box sx={tileSimSx}>Simulation here</Box>
+      <Box sx={tileBodySx}>
+        <Typography variant="h3" sx={{ fontSize: 16, m: "0 0 2px" }}>
+          {name}
+        </Typography>
+        <Typography sx={{ fontSize: 12, m: "0 0 2px" }}>
+          Owned by: {godData.name}
+        </Typography>
+        <Box sx={tileMetaSx}>
+          <Box
+            sx={{
+              color: STATUS_COLOR[status],
+            }}
+          >
+            Status: {status}
+          </Box>
+          <Box>
+            {galaxyCount} gal, {eventCount} ev
+          </Box>
+        </Box>
+      </Box>
+    </Box>
   );
 };
 
