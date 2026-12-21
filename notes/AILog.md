@@ -11,3 +11,4 @@ Specific:
 - Copied the passwords and logins of the seeded logins into a file so I could hash the passwords. The file was deleted afterwards.
 - Test each phase. Logging in as the different gods, with proper/improper authentication to check the return statuses. Done by starting a scratch server and wrunning tests against my API.
 - Wrote the CSS code for the universe cards.
+- setParam helper from Claude's example.

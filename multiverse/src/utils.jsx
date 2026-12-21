@@ -33,3 +33,10 @@ export function getGodStyle(name, fullTitle, rank, honoraryCouncil) {
     </Typography>
   );
 }
+
+export function setParam(searchParams, setSearchParams, key, value) {
+  const next = new URLSearchParams(searchParams);
+  if (value) next.set(key, value);
+  else next.delete(key);
+  setSearchParams(next);
+}

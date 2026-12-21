@@ -1,0 +1,35 @@
+import { Box } from "@mui/material";
+import UniverseCard from "./UniverseCard";
+import { gridSx } from "../aiCSS/universeCard";
+
+const UniverseList = ({ universes, registry, view, emptyMessage }) => {
+  return universes.length === 0 ? (
+    <p>{emptyMessage}</p>
+  ) : view === "compact" ? (
+    <Box sx={gridSx}>
+      {universes.map((u) => {
+        let number = 0;
+        for (let i = 0; i < registry.length; i++)
+          if (u._id === registry[i]._id) {
+            number = i;
+            break;
+          }
+        return <UniverseCard {...u} view={view} number={number} />;
+      })}
+    </Box>
+  ) : (
+    <Box>
+      {universes.map((u) => {
+        let number = 0;
+        for (let i = 0; i < registry.length; i++)
+          if (u._id === registry[i]._id) {
+            number = i;
+            break;
+          }
+        return <UniverseCard {...u} view={view} number={number} />;
+      })}
+    </Box>
+  );
+};
+
+export default UniverseList;

@@ -89,3 +89,5 @@ Key convention: ['universes', filters] for a list, and ['universes', id] for one
 Phase 7 done. There's now a login, log out,... that works.
 
 Phase 8. Gotta make up for lost time somehow. Expected 7-10h for the full version. I'll try to do half today.
+
+Yeah, I was NOT about to handwrite CSS. If it's not allowed, I'll revert it. Fingers crossed.
