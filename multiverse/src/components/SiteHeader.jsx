@@ -1,14 +1,38 @@
-import { useContext, useState } from "react";
-import { useNavigate, Link, useLocation } from "react-router";
+import { useContext, useState, useEffect } from "react";
+import { useNavigate, Link, useLocation, useSearchParams } from "react-router";
 import { AuthContext } from "../contexts/authContext";
 import darkTheme from "../theme";
 import { AppBar, Toolbar, Box, Typography, Button } from "@mui/material";
+import {
+  searchWrapSx,
+  searchIconSx,
+  searchInputSx,
+  hbtnSx,
+  badgeSx,
+  toggleSx,
+  toggleBtnSx,
+} from "../aiCSS/multiversePage";
+import SearchIcon from "@mui/icons-material/Search";
+import FilterAltIcon from "@mui/icons-material/FilterAlt";
+import { setParam } from "../utils";
 
 const Header = () => {
   const context = useContext(AuthContext);
   const [dotX, setDotX] = useState(0);
   const navigate = useNavigate();
   const pathname = useLocation().pathname;
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  const urlName = searchParams.get("name") ? searchParams.get("name") : "";
+  const [text, setText] = useState(urlName);
+  const view = searchParams.get("view");
+  useEffect(() => {
+    setText(urlName);
+  }, [urlName]);
+
+  let count = 0;
+  if (searchParams.get("status")) count++;
+  if (searchParams.get("godId")) count++;
 
   const links = [
     { label: "GODS", to: "/pantheon", prefixes: ["/pantheon", "/gods"] },
@@ -105,6 +129,63 @@ const Header = () => {
               />
             </Box>
           </Box>
+
+          {pathname === "/" ? (
+            <Box
+              sx={{ display: "flex", alignItems: "center", gap: 2, flex: 1 }}
+            >
+              <Box sx={searchWrapSx}>
+                <SearchIcon sx={searchIconSx} />
+                <Box
+                  component={"input"}
+                  value={text}
+                  sx={searchInputSx}
+                  onChange={(e) => setText(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter")
+                      setParam(searchParams, setSearchParams, "name", text);
+                  }}
+                  placeholder="Search for stuff..."
+                ></Box>
+              </Box>
+              <Button
+                sx={hbtnSx(searchParams.get("filters") === "open")}
+                onClick={() =>
+                  setParam(
+                    searchParams,
+                    setSearchParams,
+                    "filters",
+                    searchParams.get("filters") === "open" ? "" : "open",
+                  )
+                }
+              >
+                <FilterAltIcon /> Filter
+                {count > 0 && (
+                  <Box component="span" sx={badgeSx}>
+                    {count}
+                  </Box>
+                )}
+              </Button>
+              <Box sx={toggleSx}>
+                <Button
+                  onClick={() =>
+                    setParam(searchParams, setSearchParams, "view", "detailed")
+                  }
+                  sx={toggleBtnSx(view !== "compact")}
+                >
+                  Detailed
+                </Button>
+                <Button
+                  onClick={() =>
+                    setParam(searchParams, setSearchParams, "view", "compact")
+                  }
+                  sx={toggleBtnSx(view === "compact")}
+                >
+                  Compact
+                </Button>
+              </Box>
+            </Box>
+          ) : null}
 
           <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
             {context.isAuthenticated ? (

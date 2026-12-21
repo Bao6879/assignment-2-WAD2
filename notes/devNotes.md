@@ -91,3 +91,7 @@ Phase 7 done. There's now a login, log out,... that works.
 Phase 8. Gotta make up for lost time somehow. Expected 7-10h for the full version. I'll try to do half today.
 
 Yeah, I was NOT about to handwrite CSS. If it's not allowed, I'll revert it. Fingers crossed.
+
+### 21/12/2026:
+
+It's 1 AM, and I'm still doing phase 8. Claude is NOT cooperating. It keeps speaking in riddles, which makes debugging and coding a lot harder. I've asked it to not to that, and I'll see if that actually works. Either way, got the site and filter stuff in the site header.
