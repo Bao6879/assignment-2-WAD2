@@ -1,4 +1,4 @@
-import NotFound from "./NotFound";
+import NotFound from "../pages/NotFound";
 
 const QueryWrapper = ({ query, children }) => {
   if (query.isLoading) return <p>Loading...</p>;

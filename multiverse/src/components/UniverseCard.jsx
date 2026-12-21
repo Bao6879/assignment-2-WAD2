@@ -95,11 +95,11 @@ const UniverseCard = ({
           </Box>
           <Box sx={statLabelSx}>
             <Box sx={statNumberSx}>{systemCount}</Box>
-            Star Systems
+            Systems
           </Box>
           <Box sx={statLabelSx}>
             <Box sx={statNumberSx}>{civilizationCount}</Box>
-            Civilizations
+            Civs
           </Box>
           <Box sx={statLabelSx}>
             <Box sx={statNumberSx}>{eventCount}</Box>

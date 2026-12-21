@@ -26,10 +26,10 @@ function toQuery(filters) {
       filters[key] !== null &&
       filters[key] !== undefined
     ) {
-      query += `${key}=${filters[key]}&`;
+      query += `${key}=${encodeURIComponent(filters[key])}&`;
     }
   }
-  return encodeURIComponent(query.slice(0, -1));
+  return query.slice(0, -1);
 }
 
 export async function login(fields) {
