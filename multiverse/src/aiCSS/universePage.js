@@ -31,7 +31,7 @@ export const titleSx = {
 };
 export const factsSx = {
   display: "grid",
-  gridTemplateColumns: "repeat2, 1fr)",
+  gridTemplateColumns: "repeat(2, 1fr)",
   gap: "8px",
   mt: "14px",
 };

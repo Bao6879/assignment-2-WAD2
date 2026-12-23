@@ -1,15 +1,136 @@
+import { Box, Paper, Tab, Tabs } from "@mui/material";
+import { getGalaxies, getCelestialObjects } from "../../api/helper";
 import { useQuery } from "@tanstack/react-query";
+import {
+  groupSx,
+  itemSx,
+  listSx,
+  nameSx,
+  sideSx,
+  subSx,
+} from "../aiCSS/universeTab";
+import QueryWrapper from "./QueryWrapper";
+import { Link, useSearchParams } from "react-router";
+import { STATUS_COLOR } from "../aiCSS/universeCard";
+import { formatScientific, setParam } from "../utils";
 
 const UniverseTabs = ({ universe }) => {
-  const universeQuery = useQuery({
-    queryKey: ["universes", id],
-    queryFn: () => getUniverse(id),
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  const galaxiesQuery = useQuery({
+    queryKey: ["galaxies", { universeId: universe._id }],
+    queryFn: () => getGalaxies({ universeId: universe._id }),
   });
 
-  const registryQuery = useQuery({
-    queryKey: ["universes", {}],
-    queryFn: () => getUniverses(),
+  const objectsQuery = useQuery({
+    queryKey: ["celestialObjects", { universeId: universe._id }],
+    queryFn: () => getCelestialObjects({ universeId: universe._id }),
   });
+
+  const tab = searchParams.get("tab") || "galaxies";
+
+  return (
+    <QueryWrapper query={galaxiesQuery}>
+      {(galaxies) => (
+        <QueryWrapper query={objectsQuery}>
+          {(objects) => {
+            const galaxyLabel = "Galaxies (" + galaxies.length + ")";
+            const objectLabel = "Objects (" + objects.length + ")";
+            const groups = [],
+              placed = [];
+            for (let i in universe.galaxySuperclusters) {
+              for (let gc of universe.galaxySuperclusters[i].galaxyClusters) {
+                const members = [];
+                for (let j in galaxies) {
+                  if (galaxies[j].clusterName === gc.name) {
+                    members.push(galaxies[j]);
+                    placed.push(galaxies[j]._id);
+                  }
+                }
+                if (members.length > 0)
+                  groups.push({
+                    title:
+                      universe.galaxySuperclusters[i].name + " > " + gc.name,
+                    members: members,
+                  });
+              }
+            }
+            let flag = false;
+            for (let i in galaxies) {
+              if (!placed.includes(galaxies[i]._id)) {
+                if (!flag) {
+                  groups.push({
+                    title: "Unsorted",
+                    members: [],
+                  });
+                  flag = true;
+                }
+                groups[groups.length - 1].members.push(galaxies[i]);
+              }
+            }
+            return (
+              <Paper sx={{ mt: 3, maxWidth: 470 }}>
+                <Tabs
+                  variant="fullWidth"
+                  value={tab}
+                  onChange={(e, clicked) =>
+                    setParam(searchParams, setSearchParams, "tab", clicked)
+                  }
+                >
+                  <Tab value="galaxies" label={galaxyLabel} />
+                  <Tab value="objects" label={objectLabel} />
+                </Tabs>
+                <Box sx={listSx}>
+                  {tab === "galaxies"
+                    ? groups.map((g) => {
+                        return (
+                          <Box>
+                            <Box sx={groupSx}>{g.title}</Box>
+                            {g.members.map((galaxy) => (
+                              <Box
+                                component={Link}
+                                to={"/galaxies/" + galaxy._id}
+                                sx={itemSx}
+                              >
+                                <Box sx={nameSx}>{galaxy.name}</Box>
+                                <Box
+                                  sx={{
+                                    ...sideSx,
+                                    color: STATUS_COLOR[galaxy.status],
+                                  }}
+                                >
+                                  {" "}
+                                  {galaxy.status}
+                                </Box>
+                                <Box sx={subSx}>
+                                  {galaxy.type},{" "}
+                                  {formatScientific(galaxy.age, 2)} years, core:{" "}
+                                  {galaxy.centerBlackHole.name}
+                                </Box>
+                              </Box>
+                            ))}
+                          </Box>
+                        );
+                      })
+                    : objects.map((object) => (
+                        <Box sx={itemSx}>
+                          <Box sx={nameSx}>{object.name}</Box>
+                          <Box sx={sideSx}>
+                            {formatScientific(object.mass)} SM
+                          </Box>
+                          <Box sx={subSx}>
+                            {object.type}, {formatScientific(object.age)} years
+                          </Box>
+                        </Box>
+                      ))}
+                </Box>
+              </Paper>
+            );
+          }}
+        </QueryWrapper>
+      )}
+    </QueryWrapper>
+  );
 };
 
 export default UniverseTabs;

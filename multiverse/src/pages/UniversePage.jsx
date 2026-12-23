@@ -19,6 +19,7 @@ import { chipsSx, chipSx, numSx, STATUS_COLOR } from "../aiCSS/universeCard";
 import { formatScientific, getGodStyle } from "../utils";
 import Ruler from "../components/Ruler";
 import darkTheme from "../theme";
+import UniverseTabs from "../components/UniverseTabs";
 
 const UniversePage = () => {
   const { id } = useParams();
@@ -126,6 +127,7 @@ const UniversePage = () => {
                     })}
                   </Box>
                 </Paper>
+                <UniverseTabs universe={universe}></UniverseTabs>
               </PageBackerAddon>
             );
           }}
