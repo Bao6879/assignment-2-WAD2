@@ -1,17 +1,24 @@
 import { Box, Button, Paper, Typography } from "@mui/material";
 import { getUniverse, getUniverses } from "../../api/helper";
+import { useParams, Link } from "react-router";
+import { useQuery } from "@tanstack/react-query";
 import PageBackerAddon from "../components/PageBackerAddon";
 import QueryWrapper from "../components/QueryWrapper";
 import {
   bannerSx,
+  CONST_UNIT,
+  CONST_LABEL,
   factNumberSx,
   factsSx,
   factSx,
   linksSx,
   rulersSx,
+  titleSx,
 } from "../aiCSS/universePage";
-import { chipsSx, chipSx, numSx } from "../aiCSS/universeCard";
+import { chipsSx, chipSx, numSx, STATUS_COLOR } from "../aiCSS/universeCard";
 import { formatScientific, getGodStyle } from "../utils";
+import Ruler from "../components/Ruler";
+import darkTheme from "../theme";
 
 const UniversePage = () => {
   const { id } = useParams();
@@ -34,7 +41,7 @@ const UniversePage = () => {
             let index = 0,
               entry;
             for (let i = 0; i < registry.length; i++) {
-              if (registry[i].id === id) {
+              if (registry[i]._id === id) {
                 index = i + 1;
                 entry = registry[i];
                 break;
@@ -48,56 +55,76 @@ const UniversePage = () => {
               <PageBackerAddon backTo="/" backLabel="Multiverse">
                 <Paper sx={bannerSx}>
                   <Box>
-                    <Box sx={numSx}>
-                      <Typography variant="h1">{entry.name}</Typography>
-                      {getGodStyle(
-                        god.name,
-                        god.fullTitle,
-                        god.rank,
-                        god.honoraryCouncil,
-                      )}
-                      <Box sx={chipsSx}>
-                        <Box
-                          sx={{
-                            ...chipSx,
-                            color: STATUS_COLOR[universe.status],
-                            fontWeight: 700,
-                            borderColor: STATUS_COLOR[universe.status] + "55",
-                          }}
-                        >
-                          {universe.status}
-                        </Box>
-                        <Box sx={chipSx}>
-                          Created {formatScientific(universe.creationDate)} A.C.
-                        </Box>
+                    <Box sx={numSx}> Universe #{index}</Box>
+                    <Typography sx={titleSx}>{entry.name}</Typography>
+                    {getGodStyle(
+                      god.name,
+                      god.fullTitle,
+                      god.rank,
+                      god.honoraryCouncil,
+                    )}
+                    <Box sx={chipsSx}>
+                      <Box
+                        sx={{
+                          ...chipSx,
+                          color: STATUS_COLOR[universe.status],
+                          fontWeight: 700,
+                          borderColor: STATUS_COLOR[universe.status] + "55",
+                        }}
+                      >
+                        {universe.status}
                       </Box>
-                      <Box sx={factsSx}>
-                        <Box sx={factSx}>
-                          <Box sx={factNumberSx}>{entry.galaxyCount}</Box>
-                          Galaxies
-                        </Box>
-                        <Box sx={factSx}>
-                          <Box sx={factNumberSx}>{entry.systemCount}</Box>
-                          Systems
-                        </Box>
-                      </Box>
-                      <Box sx={linksSx}>
-                        <Button
-                          component={Link}
-                          to={`/civilizations?universeId=${universe.id}`}
-                        >
-                          Visit {entry.civilizationCount} civilizations!
-                        </Button>
-                        <Button
-                          component={Link}
-                          to={`/events?universeId=${universe.id}`}
-                        >
-                          See {entry.eventCount} events!
-                        </Button>
+                      <Box sx={chipSx}>
+                        Created {formatScientific(universe.creationDate)} A.C.
                       </Box>
                     </Box>
+                    <Box sx={factsSx}>
+                      <Box sx={factSx}>
+                        <Box sx={factNumberSx}>{entry.galaxyCount}</Box>
+                        Galaxies
+                      </Box>
+                      <Box sx={factSx}>
+                        <Box sx={factNumberSx}>{entry.systemCount}</Box>
+                        Systems
+                      </Box>
+                    </Box>
+                    <Box sx={linksSx}>
+                      <Button
+                        component={Link}
+                        to={`/civilizations?universeId=${universe._id}`}
+                      >
+                        Visit {entry.civilizationCount} civilizations!
+                      </Button>
+                      <Button
+                        component={Link}
+                        to={`/events?universeId=${universe._id}`}
+                      >
+                        See {entry.eventCount} events!
+                      </Button>
+                    </Box>
                   </Box>
-                  <Box sx={rulersSx}></Box>
+                  <Box sx={rulersSx}>
+                    {universe.physicalConstants.map((k) => {
+                      const all = [];
+                      for (let i in registry) {
+                        for (let j in registry[i].physicalConstants) {
+                          if (registry[i].physicalConstants[j].name === k.name)
+                            all.push(registry[i].physicalConstants[j].value);
+                        }
+                      }
+                      return (
+                        <Ruler
+                          key={k.name}
+                          name={k.name}
+                          label={CONST_LABEL[k.name]}
+                          unit={CONST_UNIT[k.name]}
+                          value={k.value}
+                          all={all}
+                          colour={darkTheme.palette.rank[god.rank]}
+                        ></Ruler>
+                      );
+                    })}
+                  </Box>
                 </Paper>
               </PageBackerAddon>
             );

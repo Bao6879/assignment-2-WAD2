@@ -1,3 +1,20 @@
+export const CONST_LABEL = {
+  c: "Speed of light",
+  G: "Gravity",
+  B: "Brightness",
+  T: "Time",
+  D: "Distance",
+  M: "Mass",
+};
+export const CONST_UNIT = {
+  c: "m/s",
+  G: "m³/kg·s²",
+  B: "",
+  T: "",
+  D: "",
+  M: "",
+};
+
 export const bannerSx = {
   display: "grid",
   gridTemplateColumns: { xs: "1fr", md: "330px 1fr" },
@@ -14,7 +31,7 @@ export const titleSx = {
 };
 export const factsSx = {
   display: "grid",
-  gridTemplateColumns: "repeat(3, 1fr)",
+  gridTemplateColumns: "repeat2, 1fr)",
   gap: "8px",
   mt: "14px",
 };
