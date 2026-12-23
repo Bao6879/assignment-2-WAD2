@@ -11,6 +11,20 @@ export const panelSx = {
   overflow: "auto",
   borderRadius: "16px",
 };
+export const sigilSx = (colour, size) => ({
+  width: size,
+  height: size,
+  flexShrink: 0,
+  borderRadius: "50%",
+  border: `2px solid ${colour}`,
+  color: colour,
+  boxShadow: `0 0 8px ${colour}`,
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "center",
+  fontWeight: 800,
+  fontSize: size / 2.4,
+});
 export const recordRowSx = (selected, hue) => ({
   display: "grid",
   gridTemplateColumns: "190px 1fr auto",

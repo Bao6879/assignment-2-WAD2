@@ -49,3 +49,11 @@ export function starColor(type) {
       ? "#dfe8ff"
       : STAR_COLOR[type[0]];
 }
+
+export function sigilHue(id) {
+  let hash = 0;
+  for (let i in id) {
+    hash = (hash * 12345 + id.charCodeAt(i) * 54321) % 1000000000;
+  }
+  return (hash * 9182737465) % 360;
+}
