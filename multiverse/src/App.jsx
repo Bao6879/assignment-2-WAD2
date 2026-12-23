@@ -1,6 +1,7 @@
 import { BrowserRouter, Route, Routes, Navigate } from "react-router";
 import AuthPage from "./pages/AuthPage";
 import MultiversePage from "./pages/MultiversePage";
+import UniversePage from "./pages/UniversePage";
 import AuthContextProvider from "./contexts/authContext";
 import ProtectedRoutes from "./protectedRoutes";
 import Header from "./components/SiteHeader";
@@ -18,7 +19,7 @@ const App = () => {
           <Route path="/pantheon/minor" element={<NotFound />} />
           <Route path="/gods/:id" element={<NotFound />} />
           <Route path="/" element={<MultiversePage />} />
-          <Route path="/universes/:id" element={<NotFound />} />
+          <Route path="/universes/:id" element={<UniversePage />} />
           <Route path="/galaxies/:id" element={<NotFound />} />
           <Route path="/systems/:id" element={<NotFound />} />
           <Route path="/civilizations" element={<NotFound />} />

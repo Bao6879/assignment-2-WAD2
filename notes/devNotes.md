@@ -97,3 +97,7 @@ Yeah, I was NOT about to handwrite CSS. If it's not allowed, I'll revert it. Fin
 It's 1 AM, and I'm still doing phase 8. Claude is NOT cooperating. It keeps speaking in riddles, which makes debugging and coding a lot harder. I've asked it to not to that, and I'll see if that actually works. Either way, got the site and filter stuff in the site header.
 
 It's 2 AM, and I've decided to pause for a bit. I might do the rest of phase 8 tmr. Btw, phase 7 estimated 4-6h, and it took 3h18. Pretty close. Phase 8 right now is already about 3h37, so that's not looking great. NOT looking forward to coding phase 12, though I am looking forward to see how it turns out.
+
+### 23/12/2026:
+
+Another break. Great. No comment.
