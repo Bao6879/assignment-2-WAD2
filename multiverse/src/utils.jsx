@@ -1,5 +1,6 @@
 import { Typography } from "@mui/material";
 import darkTheme from "./theme";
+import { STAR_COLOR } from "./aiCSS/galaxyPage";
 
 export function formatScientific(number) {
   let num = parseFloat(number);
@@ -39,4 +40,12 @@ export function setParam(searchParams, setSearchParams, key, value) {
   if (value) next.set(key, value);
   else next.delete(key);
   setSearchParams(next);
+}
+
+export function starColor(type) {
+  return type === "Black Dwarf"
+    ? "#4a4a5c"
+    : type[0] === "D"
+      ? "#dfe8ff"
+      : STAR_COLOR[type[0]];
 }

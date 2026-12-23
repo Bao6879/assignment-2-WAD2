@@ -1,4 +1,5 @@
-import { useParams } from "react-router";
+import { useParams, Link } from "react-router";
+import { useQuery } from "@tanstack/react-query";
 import {
   getCelestialObjects,
   getCivilizations,
@@ -7,7 +8,6 @@ import {
   getGalaxy,
   getStarSystems,
   getUniverse,
-  getUniverses,
 } from "../../api/helper";
 import QueryWrapper from "../components/QueryWrapper";
 import darkTheme from "../theme";
@@ -46,8 +46,11 @@ const GalaxyPage = () => {
   });
 
   const universeQuery = useQuery({
-    queryKey: ["universes", galaxyQuery.data.universeId],
-    queryFn: () => getUniverse({ universeId: galaxyQuery.data.universeId }),
+    queryKey: [
+      "universes",
+      galaxyQuery.data ? galaxyQuery.data.universeId : "",
+    ],
+    queryFn: () => getUniverse(galaxyQuery.data.universeId),
     enabled: !!galaxyQuery.data,
   });
 
@@ -82,7 +85,7 @@ const GalaxyPage = () => {
       {(galaxy) => (
         <QueryWrapper query={galaxiesQuery}>
           {(galaxies) => {
-            const universeName = universe.name ? universe.name : "Missing";
+            const universeName = universe ? universe.name : "Missing";
             const color =
               universe && universe.godData
                 ? darkTheme.palette.rank[universe.godData.rank]
@@ -132,13 +135,13 @@ const GalaxyPage = () => {
                     <Box sx={linksSx}>
                       <Button
                         component={Link}
-                        to={`/civilizations?galaxyId=${galaxy.id}`}
+                        to={`/civilizations?galaxyId=${galaxy._id}`}
                       >
                         Civilizations...
                       </Button>
                       <Button
                         component={Link}
-                        to={`/events?galaxyId=${galaxy.id}`}
+                        to={`/events?galaxyId=${galaxy._id}`}
                       >
                         Events...
                       </Button>
@@ -194,7 +197,12 @@ const GalaxyPage = () => {
                     </Box>
                   </Box>
                 </Paper>
-                <GalaxyTabs></GalaxyTabs>
+                <GalaxyTabs
+                  systems={starSystems}
+                  objects={celestialObjects}
+                  events={events}
+                  civs={civilizations}
+                ></GalaxyTabs>
               </PageBackerAddon>
             );
           }}
@@ -203,4 +211,4 @@ const GalaxyPage = () => {
     </QueryWrapper>
   );
 };
-export default Galaxy;
+export default GalaxyPage;

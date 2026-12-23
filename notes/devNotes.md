@@ -103,3 +103,5 @@ It's 2 AM, and I've decided to pause for a bit. I might do the rest of phase 8 t
 Another break. Great. No comment.
 
 Trying to lock in.
+
+Thankfully the galaxy page is mostly just copying things over.
