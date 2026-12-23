@@ -1,0 +1,106 @@
+import { useSearchParams } from "react-router";
+import { Paper, Tabs, Tab, Box } from "@mui/material";
+import {
+  groupSx,
+  itemSx,
+  listSx,
+  nameSx,
+  sideSx,
+  subSx,
+} from "../aiCSS/universeTab";
+import { PLANET_COLOR, subLineSx } from "../aiCSS/systemPage";
+import { formatScientific, setParam } from "../utils";
+
+const SystemTabs = ({ stars }) => {
+  const [searchParams, setSearchParams] = useSearchParams();
+  const tab = searchParams.get("tab") || "planets";
+
+  let planetTotal = 0,
+    asteroidTotal = 0;
+  for (let s of stars) {
+    planetTotal += s.planets.length;
+    asteroidTotal += s.asteroids.length;
+  }
+
+  const planetLabel = "Planets (" + planetTotal + ")";
+  const asteroidLabel = "Asteroids (" + asteroidTotal + ")";
+
+  return (
+    <Paper sx={{ mt: 3, maxWidth: 470 }}>
+      <Tabs
+        variant="fullWidth"
+        value={tab}
+        onChange={(e, clicked) =>
+          setParam(searchParams, setSearchParams, "tab", clicked)
+        }
+      >
+        <Tab value="planets" label={planetLabel} />
+        <Tab value="asteroids" label={asteroidLabel} />
+      </Tabs>
+
+      <Box sx={listSx}>
+        {tab === "planets" ? (
+          planetTotal === 0 ? (
+            <Box sx={groupSx}>No planets recorded</Box>
+          ) : (
+            stars.map((star) => (
+              <Box>
+                {star.planets.map((planet) => (
+                  <Box sx={itemSx}>
+                    <Box sx={nameSx}>
+                      <Box
+                        component="span"
+                        sx={{ color: PLANET_COLOR[planet.type] }}
+                      >
+                        .O {planet.name}
+                      </Box>
+                    </Box>
+                    <Box sx={sideSx}>
+                      {formatScientific(planet.avgDist / 149600000)} AU
+                    </Box>
+                    <Box sx={subSx}>
+                      {planet.type}, 1 year: {planet.timeStarRot} days, 1 day:{" "}
+                      {planet.timeSelfRot} hours
+                    </Box>
+                    {planet.moons.map((moon) => (
+                      <Box sx={subLineSx}>
+                        {moon.name}, {formatScientific(moon.avgDist)} km,{" "}
+                        {moon.timeRot} d
+                      </Box>
+                    ))}
+                  </Box>
+                ))}
+              </Box>
+            ))
+          )
+        ) : asteroidTotal === 0 ? (
+          <Box sx={groupSx}>No asteroids recorded</Box>
+        ) : (
+          stars.map((star) => (
+            <Box>
+              {star.asteroids.map((asteroid) => (
+                <Box sx={itemSx}>
+                  <Box sx={nameSx}>{asteroid.name}</Box>
+                  <Box sx={sideSx}>
+                    {formatScientific(
+                      Math.cbrt(
+                        star.mass * (asteroid.timeStarRot / 365.25) ** 2,
+                      ),
+                    )}{" "}
+                    AU
+                  </Box>
+                  <Box sx={subSx}>
+                    orbit: {asteroid.timeStarRot} days, mass:{" "}
+                    {formatScientific(asteroid.mass)} t
+                  </Box>
+                </Box>
+              ))}
+            </Box>
+          ))
+        )}
+      </Box>
+    </Paper>
+  );
+};
+
+export default SystemTabs;

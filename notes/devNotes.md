@@ -105,3 +105,5 @@ Another break. Great. No comment.
 Trying to lock in.
 
 Thankfully the galaxy page is mostly just copying things over.
+
+OH MY GOD THERE'S STILL 3 MORE PAGES LEFT WHY DID I MAKE SO MANY PAGES

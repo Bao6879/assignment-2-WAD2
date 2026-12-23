@@ -14,7 +14,6 @@ import { civHomeSx } from "../aiCSS/galaxyPage";
 
 const GalaxyTabs = ({ systems, objects, civs, events }) => {
   const [searchParams, setSearchParams] = useSearchParams();
-
   const tab = searchParams.get("tab") || "systems";
   const systemLabel = "Star systems (" + systems.length + ")";
   const objectLabel = "Objects (" + objects.length + ")";

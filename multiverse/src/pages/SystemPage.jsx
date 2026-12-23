@@ -1,4 +1,4 @@
-import { useParams } from "react-router";
+import { useParams, Link } from "react-router";
 import { useQuery } from "@tanstack/react-query";
 import {
   getStarSystem,
@@ -9,7 +9,7 @@ import {
   getUniverse,
 } from "../../api/helper";
 import PageBackerAddon from "../components/PageBackerAddon";
-import { Button, Paper, Typography } from "@mui/material";
+import { Button, Paper, Typography, Box } from "@mui/material";
 import {
   bannerSx,
   factNumberSx,
@@ -22,6 +22,9 @@ import { civHomeSx } from "../aiCSS/galaxyPage";
 import { formatScientific, starColor } from "../utils";
 import { fourFactsSx, singleColumnSx } from "../aiCSS/systemPage";
 import SystemTabs from "../components/SystemTabs";
+import Ruler from "../components/Ruler";
+import QueryWrapper from "../components/QueryWrapper";
+import darkTheme from "../theme";
 
 const SystemPage = () => {
   const { id } = useParams();
@@ -78,8 +81,8 @@ const SystemPage = () => {
                 : "#ffffff";
             const backTo = galaxy ? `/galaxies/${galaxy._id}` : "/";
             const backLabel = galaxy ? galaxy.name : "Multiverse";
-            const civNames = [],
-              planetCount = 0,
+            const civNames = [];
+            let planetCount = 0,
               moonCount = 0,
               asteroidCount = 0;
             for (const civ of civilizations) {
@@ -93,11 +96,20 @@ const SystemPage = () => {
               }
             }
 
+            const masses = [],
+              ages = [];
+            for (let i in systems) {
+              for (let j in systems[i].stars) {
+                masses.push(systems[i].stars[j].mass);
+                ages.push(systems[i].stars[j].age);
+              }
+            }
+
             return (
               <PageBackerAddon backTo={backTo} backLabel={backLabel}>
                 <Paper sx={bannerSx}>
                   <Box>
-                    <Box sx={numSx}>Star System in {galaxy.name}</Box>
+                    <Box sx={numSx}>Star System in {galaxyName}</Box>
                     <Typography sx={titleSx}>{system.name}</Typography>
                     <Box>
                       {civNames.length > 0 ? (
@@ -141,18 +153,18 @@ const SystemPage = () => {
                       </Box>
                     </Box>
                     <Box sx={linksSx}>
-                      {civilizations.size > 0 ? (
+                      {civilizations.length > 0 ? (
                         <Button
                           component={Link}
-                          to={`/civilizations?homeSystemId=${system.id}`}
+                          to={`/civilizations?homeSystemId=${system._id}`}
                         >
                           Civilizations here...
                         </Button>
                       ) : null}
-                      {events.size > 0 ? (
+                      {events.length > 0 ? (
                         <Button
                           component={Link}
-                          to={`/events?homeSystemId=${system.id}`}
+                          to={`/events?starSystemId=${system._id}`}
                         >
                           {" "}
                           Events here...
@@ -160,7 +172,24 @@ const SystemPage = () => {
                       ) : null}
                     </Box>
                   </Box>
-                  <Box sx={singleColumnSx}></Box>
+                  <Box sx={singleColumnSx}>
+                    <Ruler
+                      name="Mass"
+                      label={system.stars.length > 1 ? "primary star" : "star"}
+                      unit="SM"
+                      value={system.stars[0].mass}
+                      all={masses}
+                      colour={color}
+                    ></Ruler>
+                    <Ruler
+                      name="Age"
+                      label={system.stars.length > 1 ? "primary star" : "star"}
+                      unit="years"
+                      value={system.stars[0].age}
+                      all={ages}
+                      colour={color}
+                    ></Ruler>
+                  </Box>
                 </Paper>
                 <SystemTabs stars={system.stars}></SystemTabs>
               </PageBackerAddon>
