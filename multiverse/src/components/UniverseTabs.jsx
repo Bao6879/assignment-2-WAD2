@@ -1,4 +1,4 @@
-import { Box, Paper, Tab, Tabs } from "@mui/material";
+import { Box, Button, Paper, Tab, Tabs } from "@mui/material";
 import { getGalaxies, getCelestialObjects } from "../../api/helper";
 import { useQuery } from "@tanstack/react-query";
 import {
@@ -13,9 +13,11 @@ import QueryWrapper from "./QueryWrapper";
 import { Link, useSearchParams } from "react-router";
 import { STATUS_COLOR } from "../aiCSS/universeCard";
 import { formatScientific, setParam } from "../utils";
+import EditToolbar from "./EditToolbar";
 
 const UniverseTabs = ({ universe }) => {
   const [searchParams, setSearchParams] = useSearchParams();
+  const [form, setForm] = useState(null);
 
   const galaxiesQuery = useQuery({
     queryKey: ["galaxies", { universeId: universe._id }],
@@ -68,8 +70,17 @@ const UniverseTabs = ({ universe }) => {
                 groups[groups.length - 1].members.push(galaxies[i]);
               }
             }
-            return (
+            return form ? (
+              <p> lel</p>
+            ) : (
               <Paper sx={{ mt: 3, maxWidth: 470 }}>
+                <EditToolbar>
+                  <Button onClick={() => setForm("universe")}>
+                    Edit universe
+                  </Button>
+                  <Button onClick={() => setForm("galaxy")}>Add galaxy</Button>
+                  <Button onClick={() => setForm("object")}>Add object</Button>
+                </EditToolbar>
                 <Tabs
                   variant="fullWidth"
                   value={tab}

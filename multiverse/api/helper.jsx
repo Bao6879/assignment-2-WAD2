@@ -1,3 +1,5 @@
+import EventPage from "../src/pages/EventPage";
+
 async function request(method, path, body) {
   const headers = { "Content-Type": "application/json" };
   const token = localStorage.getItem("token");
@@ -90,4 +92,52 @@ export async function getGods(filters) {
 
 export async function getGod(id) {
   return request("GET", `/gods/${id}`);
+}
+
+export async function createUniverse(fields) {
+  return request("POST", "/universes", fields);
+}
+
+export async function updateUniverse(id, fields) {
+  return request("PUT", "/universes/" + id, fields);
+}
+
+export async function deleteUniverse(id) {
+  return request("DELETE", "/universes/" + id);
+}
+
+export async function createGalaxy(fields) {
+  return request("POST", "/galaxies", fields);
+}
+
+export async function updateGalaxy(id, fields) {
+  return request("PUT", "/galaxies/" + id, fields);
+}
+
+export async function deleteGalaxy(id) {
+  return request("DELETE", "/galaxies/" + id);
+}
+
+export async function createStarSystem(fields) {
+  return request("POST", "/starSystems", fields);
+}
+
+export async function updateStarSystem(id, fields) {
+  return request("PUT", "/starSystems/" + id, fields);
+}
+
+export async function deleteStarSystem(id) {
+  return request("DELETE", "/starSystems/" + id);
+}
+
+export async function createCelestialObject(fields) {
+  return request("POST", "/celestialObjects", fields);
+}
+
+export async function updateCelestialObject(id, fields) {
+  return request("PUT", "/celestialObjects/" + id, fields);
+}
+
+export async function deleteCelestialObject(id) {
+  return request("DELETE", "/celestialObjects/" + id);
 }

@@ -11,15 +11,23 @@ import {
 import { Link } from "react-router";
 import { starColor, formatScientific, setParam } from "../utils";
 import { civHomeSx } from "../aiCSS/galaxyPage";
+import { useState } from "react";
 
 const GalaxyTabs = ({ systems, objects, civs, events }) => {
   const [searchParams, setSearchParams] = useSearchParams();
+  const [form, setForm] = useState(null);
   const tab = searchParams.get("tab") || "systems";
   const systemLabel = "Star systems (" + systems.length + ")";
   const objectLabel = "Objects (" + objects.length + ")";
 
-  return (
+  return form ? (
+    <p> lel</p>
+  ) : (
     <Paper sx={{ mt: 3, maxWidth: 470 }}>
+      <EditToolbar>
+        <Button onClick={() => setForm("galaxy")}>Edit galaxy</Button>
+        <Button onClick={() => setForm("system")}>Add star system</Button>
+      </EditToolbar>
       <Tabs
         variant="fullWidth"
         value={tab}

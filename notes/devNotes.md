@@ -121,3 +121,5 @@ I had to style up a demo with the pantheon real quick before I started. But it's
 The god page is really simple looking. Mainly cuz I didn't want to make more CSS.
 
 PHASE 8 DONE. It's 4 PM. About 11.5 hours. Phase 9 time.
+
+Forms. It's the C in CRUD.

@@ -304,8 +304,12 @@ router.put("/:id", authenticate, canWrite, async (req, res) => {
   await selected.save();
   for (let galaxySupercluster of req.body.galaxySuperclusters) {
     for (let galaxyCluster of galaxySupercluster.galaxyClusters) {
-      if (!galaxyCluster._id) continue;
-      if (galaxyCluster._id in ogClusters) {
+      if (!galaxyCluster._id) {
+        for (let i in ogClusters) {
+          if (galaxyCluster.name === ogClusters[i]) delete ogClusters[i];
+        }
+        continue;
+      } else if (galaxyCluster._id in ogClusters) {
         if (galaxyCluster.name !== ogClusters[galaxyCluster._id]) {
           await Galaxy.updateMany(
             {

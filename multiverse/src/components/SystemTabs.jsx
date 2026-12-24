@@ -10,9 +10,11 @@ import {
 } from "../aiCSS/universeTab";
 import { PLANET_COLOR, subLineSx } from "../aiCSS/systemPage";
 import { formatScientific, setParam } from "../utils";
+import { useState } from "react";
 
 const SystemTabs = ({ stars }) => {
   const [searchParams, setSearchParams] = useSearchParams();
+  const [form, setForm] = useState(null);
   const tab = searchParams.get("tab") || "planets";
 
   let planetTotal = 0,
@@ -25,8 +27,13 @@ const SystemTabs = ({ stars }) => {
   const planetLabel = "Planets (" + planetTotal + ")";
   const asteroidLabel = "Asteroids (" + asteroidTotal + ")";
 
-  return (
+  return form ? (
+    <p> lel</p>
+  ) : (
     <Paper sx={{ mt: 3, maxWidth: 470 }}>
+      <EditToolbar>
+        <Button onClick={() => setForm("system")}>Edit star system</Button>
+      </EditToolbar>
       <Tabs
         variant="fullWidth"
         value={tab}

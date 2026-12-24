@@ -57,3 +57,36 @@ export function sigilHue(id) {
   }
   return (hash * 9182737465) % 360;
 }
+
+export async function refreshAll(queryClient, refetchType) {
+  return Promise.all([
+    queryClient.invalidateQueries({
+      queryKey: ["universes"],
+      refetchType: refetchType,
+    }),
+    queryClient.invalidateQueries({
+      queryKey: ["god"],
+      refetchType: refetchType,
+    }),
+    queryClient.invalidateQueries({
+      queryKey: ["galaxies"],
+      refetchType: refetchType,
+    }),
+    queryClient.invalidateQueries({
+      queryKey: ["starSystems"],
+      refetchType: refetchType,
+    }),
+    queryClient.invalidateQueries({
+      queryKey: ["celestialObjects"],
+      refetchType: refetchType,
+    }),
+    queryClient.invalidateQueries({
+      queryKey: ["civilizations"],
+      refetchType: refetchType,
+    }),
+    queryClient.invalidateQueries({
+      queryKey: ["events"],
+      refetchType: refetchType,
+    }),
+  ]);
+}
