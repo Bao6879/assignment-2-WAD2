@@ -1,13 +1,28 @@
-const GodCard = ({ god }) => {
+import { Box } from "@mui/material";
+import { Link } from "react-router";
+import darkTheme from "../theme";
+import {
+  gAlsoSx,
+  gBioSx,
+  gCreditSx,
+  gImgSx,
+  gLetterSx,
+  gLinksSx,
+  gNameSx,
+  godCardSx,
+  gPicSx,
+  gPillSx,
+  gTextSx,
+  gTitleSx,
+} from "../aiCSS/pantheonPage";
+
+const GodCard = ({ god, big }) => {
   const parts = god.fullTitle.split(", ");
   const main = parts.pop();
   const others = parts.join(", ");
 
   return (
-    <Box
-      sx={godCardSx(darkTheme.palette.rank[god.rank], god.rank === 1)}
-      key={god._id}
-    >
+    <Box sx={godCardSx(darkTheme.palette.rank[god.rank], big)} key={god._id}>
       <Box sx={gPicSx}>
         {god.image ? (
           <>
@@ -15,16 +30,16 @@ const GodCard = ({ god }) => {
             <Box sx={gCreditSx}>{god.imageCredit}</Box>
           </>
         ) : (
-          <Box sx={gLetterSx(darkTheme.palette.rank[god.rank], god.rank === 1)}>
+          <Box sx={gLetterSx(darkTheme.palette.rank[god.rank], big)}>
             {god.name[0]}
           </Box>
         )}
       </Box>
-      <Box sx={gTextSx(god.rank === 1)}>
+      <Box sx={gTextSx(big)}>
         <Box
           component={Link}
           to={"/gods/" + god._id}
-          sx={gTitleSx(darkTheme.palette.rank[god.rank], god.rank === 1)}
+          sx={gTitleSx(darkTheme.palette.rank[god.rank], big)}
         >
           {main}
         </Box>

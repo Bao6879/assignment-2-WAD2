@@ -36,7 +36,7 @@ const PantheonPage = () => {
         gods = tmp;
         const page = Number(searchParams.get("page")) || 1;
         const count = Math.ceil(gods.length / 12);
-        let gods =
+        gods =
           pathname === "/pantheon/minor"
             ? gods.slice((page - 1) * 12, page * 12)
             : gods;
@@ -67,7 +67,7 @@ const PantheonPage = () => {
             </Box>
             <Box sx={gGridSx}>
               {gods.map((god) => (
-                <GodCard key={god._id} god={god} />
+                <GodCard key={god._id} god={god} big={god.rank === 1} />
               ))}
             </Box>
             {pathname === "/pantheon/minor" ? (

@@ -7,6 +7,7 @@ import GalaxyPage from "./pages/GalaxyPage";
 import CivilizationPage from "./pages/CivilizationPage";
 import EventPage from "./pages/EventPage";
 import PantheonPage from "./pages/PantheonPage";
+import GodPage from "./pages/GodPage";
 import AuthContextProvider from "./contexts/authContext";
 import ProtectedRoutes from "./protectedRoutes";
 import Header from "./components/SiteHeader";
@@ -22,7 +23,7 @@ const App = () => {
         <Routes>
           <Route path="/pantheon" element={<PantheonPage />} />
           <Route path="/pantheon/minor" element={<PantheonPage />} />
-          <Route path="/gods/:id" element={<NotFound />} />
+          <Route path="/gods/:id" element={<GodPage />} />
           <Route path="/" element={<MultiversePage />} />
           <Route path="/universes/:id" element={<UniversePage />} />
           <Route path="/galaxies/:id" element={<GalaxyPage />} />
