@@ -12,3 +12,6 @@ Specific:
 - Test each phase. Logging in as the different gods, with proper/improper authentication to check the return statuses. Done by starting a scratch server and wrunning tests against my API.
 - Wrote the CSS code for the universe cards.
 - setParam helper from Claude's example.
+- Outlined how pages and components should be nested, which I then wrote.
+- Gave short snippets (a few lines) for some logic and fixes, such as lookups, filtering and sorting.
+- Explained things I didn't understand, like search params and hooks.

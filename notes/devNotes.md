@@ -119,3 +119,5 @@ Still not too sleepy, but more tired. I think phase 8 alone has taken up about 1
 I had to style up a demo with the pantheon real quick before I started. But it's done, albeit a simple version. Might go fix it in phase 14.
 
 The god page is really simple looking. Mainly cuz I didn't want to make more CSS.
+
+PHASE 8 DONE. It's 4 PM. About 11.5 hours. Phase 9 time.

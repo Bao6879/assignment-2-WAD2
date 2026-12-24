@@ -1,4 +1,4 @@
-import { BrowserRouter, Route, Routes, Navigate } from "react-router";
+import { BrowserRouter, Route, Routes } from "react-router";
 import AuthPage from "./pages/AuthPage";
 import MultiversePage from "./pages/MultiversePage";
 import UniversePage from "./pages/UniversePage";

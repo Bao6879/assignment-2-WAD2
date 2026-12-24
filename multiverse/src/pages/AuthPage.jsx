@@ -37,7 +37,7 @@ const AuthPage = () => {
       test: (s) => /[!@#$%^&*()_+~`|}{:;?><,./-]/.test(s),
     },
   ];
-  let pending = false;
+  let pending;
   if (signupMode) pending = context.signupMutation.isPending;
   else pending = context.loginMutation.isPending;
 

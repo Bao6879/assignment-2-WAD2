@@ -21,11 +21,7 @@ async function request(method, path, body) {
 function toQuery(filters) {
   let query = "?";
   for (const key in filters) {
-    if (
-      filters.hasOwnProperty(key) &&
-      filters[key] !== null &&
-      filters[key] !== undefined
-    ) {
+    if (filters[key] !== null && filters[key] !== undefined) {
       query += `${key}=${encodeURIComponent(filters[key])}&`;
     }
   }

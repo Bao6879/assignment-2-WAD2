@@ -25,7 +25,7 @@ import {
   TIER_COLOR,
   tierSx,
 } from "../aiCSS/registry";
-import { sigilHue, setParam, formatScientific, romanTier } from "../utils";
+import { setParam, formatScientific, romanTier } from "../utils";
 import Sigil from "../components/Sigil";
 import PageBackerAddon from "../components/PageBackerAddon";
 import FilterChips from "../components/FilterChips";

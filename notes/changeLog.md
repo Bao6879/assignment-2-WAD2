@@ -25,3 +25,7 @@ Added comment section for universes, events, and civilizations. Reply, likes, di
 ### 20/12/2026:
 
 Login, signup page finished.
+
+### 24/12/2026:
+
+Added all the pages except for the comment related and account related ones. Universe, galaxy, star, civilization, event, pantheon, god pages are all done. Filtering and searching works where it should, and custom dark theme with a space background works.
