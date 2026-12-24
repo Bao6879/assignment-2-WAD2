@@ -1,4 +1,10 @@
-import { Box } from "@mui/material";
+import { Box, Button, Collapse, MenuItem, Paper, Select } from "@mui/material";
+import {
+  clearSx,
+  fLabelSx,
+  fpanelSx,
+  fSelectSx,
+} from "../aiCSS/multiversePage";
 import {
   getCivilizations,
   getGalaxies,
@@ -120,11 +126,43 @@ const CivilizationPage = () => {
           ? systemById[filters.homeSystemId].name
           : "missing"),
     });
+  const sortBy = ["Kardashev", "Population", "Name"];
+
+  function handleClear() {
+    const next = new URLSearchParams(searchParams);
+    next.delete("status");
+    next.delete("universeId");
+    setSearchParams(next);
+  }
 
   return (
     <QueryWrapper query={shownQuery}>
       {(shown) => {
-        shown = [...shown].sort((a, b) => b.kardashevLevel - a.kardashevLevel);
+        const name = (searchParams.get("name") || "").toLowerCase();
+        const status = (searchParams.get("status") || "").toLowerCase();
+        const tmp = [];
+        for (let i in shown)
+          if (
+            shown[i].name.toLowerCase().includes(name) &&
+            shown[i].status.toLowerCase() === status.toLowerCase()
+          )
+            tmp.push(i);
+        shown = tmp;
+
+        switch ((searchParams.get("sort") || "").toLowerCase()) {
+          case "population":
+            shown = [...shown].sort((a, b) => b.population - a.population);
+            break;
+          case "name":
+            shown = [...shown].sort((a, b) => a.name.localeCompare(b.name));
+            break;
+          default:
+            shown = [...shown].sort(
+              (a, b) => b.kardashevLevel - a.kardashevLevel,
+            );
+            break;
+        }
+
         let selected = shown[0];
         for (const i in shown) if (shown[i]._id === id) selected = shown[i];
         const rows = shown.map((civilization) => {
@@ -170,6 +208,91 @@ const CivilizationPage = () => {
         });
         return (
           <PageBackerAddon>
+            <Collapse in={searchParams.get("filters") === "open"}>
+              <Paper sx={fpanelSx}>
+                <Box sx={fLabelSx}>
+                  Status
+                  <Select
+                    size="small"
+                    sx={fSelectSx}
+                    value={
+                      searchParams.get("status")
+                        ? searchParams.get("status")
+                        : ""
+                    }
+                    onChange={(e) =>
+                      setParam(
+                        searchParams,
+                        setSearchParams,
+                        "status",
+                        e.target.value,
+                      )
+                    }
+                  >
+                    <MenuItem value="">Any Status</MenuItem>
+                    {Object.keys(CIV_STATUS_COLOR).map((s) => (
+                      <MenuItem key={s} value={s}>
+                        {s}
+                      </MenuItem>
+                    ))}
+                  </Select>
+                </Box>
+                <Box sx={fLabelSx}>
+                  Universe
+                  <Select
+                    size="small"
+                    sx={fSelectSx}
+                    value={
+                      searchParams.get("universeId")
+                        ? searchParams.get("universeId")
+                        : ""
+                    }
+                    onChange={(e) =>
+                      setParam(
+                        searchParams,
+                        setSearchParams,
+                        "universeId",
+                        e.target.value,
+                      )
+                    }
+                  >
+                    <MenuItem value="">Any Universe</MenuItem>
+                    {universes.map((universe) => (
+                      <MenuItem key={universe._id} value={universe._id}>
+                        {universe.name}
+                      </MenuItem>
+                    ))}
+                  </Select>
+                </Box>
+                <Box sx={fLabelSx}>
+                  Sort by
+                  <Select
+                    size="small"
+                    sx={fSelectSx}
+                    value={
+                      searchParams.get("sort") ? searchParams.get("sort") : ""
+                    }
+                    onChange={(e) =>
+                      setParam(
+                        searchParams,
+                        setSearchParams,
+                        "sort",
+                        e.target.value,
+                      )
+                    }
+                  >
+                    {sortBy.map((s) => (
+                      <MenuItem key={s} value={s}>
+                        {s}
+                      </MenuItem>
+                    ))}
+                  </Select>
+                </Box>
+                <Button sx={clearSx} onClick={handleClear}>
+                  Clear filters
+                </Button>
+              </Paper>
+            </Collapse>
             <Box sx={{ display: "flex", gap: 1, mb: 2 }}>
               <Box>Showing {shown.length} civilizations</Box>
               <FilterChips chips={chips}></FilterChips>

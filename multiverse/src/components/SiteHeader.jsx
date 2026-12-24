@@ -33,6 +33,8 @@ const Header = () => {
   let count = 0;
   if (searchParams.get("status")) count++;
   if (searchParams.get("godId")) count++;
+  if (searchParams.get("universeId")) count++;
+  if (searchParams.get("interestTier")) count++;
 
   const links = [
     { label: "GODS", to: "/pantheon", prefixes: ["/pantheon", "/gods"] },
@@ -130,7 +132,9 @@ const Header = () => {
             </Box>
           </Box>
 
-          {pathname === "/" ? (
+          {pathname === "/" ||
+          pathname === "/events" ||
+          pathname === "/civilizations" ? (
             <Box
               sx={{ display: "flex", alignItems: "center", gap: 2, flex: 1 }}
             >
@@ -166,24 +170,31 @@ const Header = () => {
                   </Box>
                 )}
               </Button>
-              <Box sx={toggleSx}>
-                <Button
-                  onClick={() =>
-                    setParam(searchParams, setSearchParams, "view", "detailed")
-                  }
-                  sx={toggleBtnSx(view !== "compact")}
-                >
-                  Detailed
-                </Button>
-                <Button
-                  onClick={() =>
-                    setParam(searchParams, setSearchParams, "view", "compact")
-                  }
-                  sx={toggleBtnSx(view === "compact")}
-                >
-                  Compact
-                </Button>
-              </Box>
+              {pathname === "/" ? (
+                <Box sx={toggleSx}>
+                  <Button
+                    onClick={() =>
+                      setParam(
+                        searchParams,
+                        setSearchParams,
+                        "view",
+                        "detailed",
+                      )
+                    }
+                    sx={toggleBtnSx(view !== "compact")}
+                  >
+                    Detailed
+                  </Button>
+                  <Button
+                    onClick={() =>
+                      setParam(searchParams, setSearchParams, "view", "compact")
+                    }
+                    sx={toggleBtnSx(view === "compact")}
+                  >
+                    Compact
+                  </Button>
+                </Box>
+              ) : null}
             </Box>
           ) : null}
 

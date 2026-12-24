@@ -1,4 +1,10 @@
-import { Box } from "@mui/material";
+import { Box, Button, Collapse, MenuItem, Paper, Select } from "@mui/material";
+import {
+  clearSx,
+  fLabelSx,
+  fpanelSx,
+  fSelectSx,
+} from "../aiCSS/multiversePage";
 import {
   getCivilizations,
   getGalaxies,
@@ -42,6 +48,9 @@ const EventPage = () => {
   if (searchParams.get("civilizationId"))
     filters.civilizationId = searchParams.get("civilizationId");
   if (searchParams.get("godId")) filters.godId = searchParams.get("godId");
+  if (searchParams.get("name")) filters.name = searchParams.get("name");
+  if (searchParams.get("interestTier"))
+    filters.interestTier = searchParams.get("interestTier");
 
   const shownQuery = useQuery({
     queryKey: ["events", filters],
@@ -141,14 +150,33 @@ const EventPage = () => {
     return universe ? universe.name : "Missing";
   }
 
+  const sortBy = ["Default", "Tier", "Name"];
+
+  function handleClear() {
+    const next = new URLSearchParams(searchParams);
+    next.delete("interestTier");
+    next.delete("universeId");
+    setSearchParams(next);
+  }
+
   return (
     <QueryWrapper query={shownQuery}>
       {(shown) => {
-        shown = [...shown].sort(
-          (a, b) =>
-            universeName(a).localeCompare(universeName(b)) ||
-            a.timestamp - b.timestamp,
-        );
+        switch ((searchParams.get("sort") || "").toLowerCase()) {
+          case "tier":
+            shown = [...shown].sort((a, b) => a.interestTier - b.interestTier);
+            break;
+          case "name":
+            shown = [...shown].sort((a, b) => a.name.localeCompare(b.name));
+            break;
+          default:
+            shown = [...shown].sort(
+              (a, b) =>
+                universeName(a).localeCompare(universeName(b)) ||
+                a.timestamp - b.timestamp,
+            );
+            break;
+        }
         let selected = shown[0];
         for (const i in shown) if (shown[i]._id === id) selected = shown[i];
         const rows = shown.map((event) => {
@@ -167,7 +195,7 @@ const EventPage = () => {
                 setParam(searchParams, setSearchParams, "id", event._id)
               }
             >
-              <Box sx={thumbSx(sigilHue(240))}>
+              <Box sx={thumbSx(240)}>
                 {sigils.length === 0 ? (
                   <Box sx={smallSx}> No Civilizations</Box>
                 ) : (
@@ -195,6 +223,91 @@ const EventPage = () => {
         });
         return (
           <PageBackerAddon>
+            <Collapse in={searchParams.get("filters") === "open"}>
+              <Paper sx={fpanelSx}>
+                <Box sx={fLabelSx}>
+                  Interest Tier
+                  <Select
+                    size="small"
+                    sx={fSelectSx}
+                    value={
+                      searchParams.get("interestTier")
+                        ? searchParams.get("interestTier")
+                        : ""
+                    }
+                    onChange={(e) =>
+                      setParam(
+                        searchParams,
+                        setSearchParams,
+                        "interestTier",
+                        e.target.value,
+                      )
+                    }
+                  >
+                    <MenuItem value="">Any Tier</MenuItem>
+                    {[1, 2, 3, 4, 5, 6, 7].map((s) => (
+                      <MenuItem key={s} value={s}>
+                        {romanTier(s)}
+                      </MenuItem>
+                    ))}
+                  </Select>
+                </Box>
+                <Box sx={fLabelSx}>
+                  Universe
+                  <Select
+                    size="small"
+                    sx={fSelectSx}
+                    value={
+                      searchParams.get("universeId")
+                        ? searchParams.get("universeId")
+                        : ""
+                    }
+                    onChange={(e) =>
+                      setParam(
+                        searchParams,
+                        setSearchParams,
+                        "universeId",
+                        e.target.value,
+                      )
+                    }
+                  >
+                    <MenuItem value="">Any Universe</MenuItem>
+                    {universes.map((universe) => (
+                      <MenuItem key={universe._id} value={universe._id}>
+                        {universe.name}
+                      </MenuItem>
+                    ))}
+                  </Select>
+                </Box>
+                <Box sx={fLabelSx}>
+                  Sort by
+                  <Select
+                    size="small"
+                    sx={fSelectSx}
+                    value={
+                      searchParams.get("sort") ? searchParams.get("sort") : ""
+                    }
+                    onChange={(e) =>
+                      setParam(
+                        searchParams,
+                        setSearchParams,
+                        "sort",
+                        e.target.value,
+                      )
+                    }
+                  >
+                    {sortBy.map((s) => (
+                      <MenuItem key={s} value={s}>
+                        {s}
+                      </MenuItem>
+                    ))}
+                  </Select>
+                </Box>
+                <Button sx={clearSx} onClick={handleClear}>
+                  Clear filters
+                </Button>
+              </Paper>
+            </Collapse>
             <Box sx={{ display: "flex", gap: 1, mb: 2 }}>
               <Box>Showing {shown.length} events</Box>
               <FilterChips chips={chips}></FilterChips>
