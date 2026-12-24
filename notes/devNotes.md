@@ -107,3 +107,5 @@ Trying to lock in.
 Thankfully the galaxy page is mostly just copying things over.
 
 OH MY GOD THERE'S STILL 3 MORE PAGES LEFT WHY DID I MAKE SO MANY PAGES
+
+Very sleepy. But I kinda had a long break after the 4h continuous work, so now I need to make up for lost time. Phase 8 is LITERALLY every single page. And then 9 will be all the forms and stuff. Not looking forward to that.

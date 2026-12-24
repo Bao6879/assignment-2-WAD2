@@ -1,5 +1,6 @@
 import { sigilSx } from "../aiCSS/registry";
 import { sigilHue } from "../utils";
+import { Box } from "@mui/material";
 
 const Sigil = ({ civ, size }) => {
   const color =
