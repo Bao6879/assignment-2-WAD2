@@ -5,6 +5,7 @@ import UniversePage from "./pages/UniversePage";
 import SystemPage from "./pages/SystemPage";
 import GalaxyPage from "./pages/GalaxyPage";
 import CivilizationPage from "./pages/CivilizationPage";
+import EventPage from "./pages/EventPage";
 import AuthContextProvider from "./contexts/authContext";
 import ProtectedRoutes from "./protectedRoutes";
 import Header from "./components/SiteHeader";
@@ -26,7 +27,7 @@ const App = () => {
           <Route path="/galaxies/:id" element={<GalaxyPage />} />
           <Route path="/systems/:id" element={<SystemPage />} />
           <Route path="/civilizations" element={<CivilizationPage />} />
-          <Route path="/events" element={<NotFound />} />
+          <Route path="/events" element={<EventPage />} />
           <Route path="/login" element={<AuthPage />} />
           <Route path="/signup" element={<AuthPage />} />
           <Route element={<ProtectedRoutes />}>

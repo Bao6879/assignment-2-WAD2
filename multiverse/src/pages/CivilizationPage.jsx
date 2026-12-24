@@ -26,9 +26,9 @@ import FilterChips from "../components/FilterChips";
 import SplitLayout from "../components/SplitLayout";
 import { useSearchParams } from "react-router";
 import { useQuery } from "@tanstack/react-query";
-import CivRecord from "../components/CivRecord";
+import CivRecord from "../components/CivilizationRecord";
 
-const CivPage = () => {
+const CivilizationPage = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const id = searchParams.get("id");
 
@@ -196,4 +196,4 @@ const CivPage = () => {
   );
 };
 
-export default CivPage;
+export default CivilizationPage;

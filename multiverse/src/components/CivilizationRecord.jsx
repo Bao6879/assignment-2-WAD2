@@ -18,7 +18,7 @@ import {
 import Sigil from "./Sigil";
 import { avgSx, barSx, markSx, trackSx } from "../aiCSS/ruler";
 
-const CivRecord = ({
+const CivilizationRecord = ({
   civilization,
   civilizations,
   systemById,
@@ -169,4 +169,4 @@ const CivRecord = ({
   );
 };
 
-export default CivRecord;
+export default CivilizationRecord;
