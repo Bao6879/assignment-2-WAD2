@@ -111,3 +111,5 @@ OH MY GOD THERE'S STILL 3 MORE PAGES LEFT WHY DID I MAKE SO MANY PAGES
 Very sleepy. But I kinda had a long break after the 4h continuous work, so now I need to make up for lost time. Phase 8 is LITERALLY every single page. And then 9 will be all the forms and stuff. Not looking forward to that.
 
 Less sleepy. It's 1AM. Events was fast because it was just civilization copied over and changed some stuff. Two more steps in phase 8.
+
+Still not too sleepy, but more tired. I think phase 8 alone has taken up about 10h. I'll finish the god stuff and cleanup tmr.

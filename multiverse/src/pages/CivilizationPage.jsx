@@ -144,9 +144,10 @@ const CivilizationPage = () => {
         for (let i in shown)
           if (
             shown[i].name.toLowerCase().includes(name) &&
-            shown[i].status.toLowerCase() === status.toLowerCase()
+            (shown[i].status.toLowerCase() === status.toLowerCase() ||
+              status === "")
           )
-            tmp.push(i);
+            tmp.push(shown[i]);
         shown = tmp;
 
         switch ((searchParams.get("sort") || "").toLowerCase()) {
