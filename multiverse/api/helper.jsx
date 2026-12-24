@@ -1,5 +1,3 @@
-import EventPage from "../src/pages/EventPage";
-
 async function request(method, path, body) {
   const headers = { "Content-Type": "application/json" };
   const token = localStorage.getItem("token");
