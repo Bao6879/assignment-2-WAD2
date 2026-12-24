@@ -27,6 +27,18 @@ const GodSchema = new Schema({
     lowercase: true,
     trim: true,
   },
+  image: {
+    type: String,
+    default: "",
+  },
+  imageCredit: {
+    type: String,
+    default: "",
+  },
+  bio: {
+    type: String,
+    default: "",
+  },
   password: {
     type: String,
     required: true,

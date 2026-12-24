@@ -113,3 +113,7 @@ Very sleepy. But I kinda had a long break after the 4h continuous work, so now I
 Less sleepy. It's 1AM. Events was fast because it was just civilization copied over and changed some stuff. Two more steps in phase 8.
 
 Still not too sleepy, but more tired. I think phase 8 alone has taken up about 10h. I'll finish the god stuff and cleanup tmr.
+
+### 24/12/2026:
+
+I had to style up a demo with the pantheon real quick before I started. But it's done, albeit a simple version. Might go fix it in phase 14.
