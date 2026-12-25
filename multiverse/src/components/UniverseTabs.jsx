@@ -16,6 +16,7 @@ import { formatScientific, setParam } from "../utils";
 import EditToolbar from "./EditToolbar";
 import { useState } from "react";
 import UniverseForm from "./UniverseForm";
+import GalaxyForm from "./GalaxyForm";
 
 const UniverseTabs = ({ universe, systemCount }) => {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -82,6 +83,11 @@ const UniverseTabs = ({ universe, systemCount }) => {
                     systemCount={systemCount}
                     objectCount={objects.length}
                   ></UniverseForm>
+                ) : form === "galaxy" ? (
+                  <GalaxyForm
+                    universe={universe}
+                    onClose={() => setForm(null)}
+                  ></GalaxyForm>
                 ) : form !== null ? (
                   <Button onClick={() => setForm(null)}>Cancel</Button>
                 ) : (

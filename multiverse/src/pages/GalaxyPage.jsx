@@ -200,6 +200,8 @@ const GalaxyPage = () => {
                 <GalaxyTabs
                   systems={starSystems}
                   objects={celestialObjects}
+                  galaxy={galaxy}
+                  universe={universe}
                   events={events}
                   civs={civilizations}
                 ></GalaxyTabs>

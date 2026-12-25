@@ -129,3 +129,5 @@ Tiny break. Even though I haven't done much yet. I just don't feel like it. Let 
 ### 25/12/2026:
 
 Didn't happen.
+
+Did the universe forms tho. Just copying them over now. This way of working is really exhausting. And boring. I'll scale down some of the later phases.

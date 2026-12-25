@@ -13,8 +13,9 @@ import { starColor, formatScientific, setParam } from "../utils";
 import { civHomeSx } from "../aiCSS/galaxyPage";
 import { useState } from "react";
 import EditToolbar from "./EditToolbar";
+import GalaxyForm from "./GalaxyForm";
 
-const GalaxyTabs = ({ systems, objects, civs, events }) => {
+const GalaxyTabs = ({ systems, objects, civs, events, galaxy, universe }) => {
   const [searchParams, setSearchParams] = useSearchParams();
   const [form, setForm] = useState(null);
   const tab = searchParams.get("tab") || "systems";
@@ -23,8 +24,16 @@ const GalaxyTabs = ({ systems, objects, civs, events }) => {
 
   return (
     <Paper sx={{ mt: 3, maxWidth: 470 }}>
-      {form ? (
-        <p> lel</p>
+      {form === "galaxy" && universe ? (
+        <GalaxyForm
+          systemCount={systems.length}
+          objectCount={objects.length}
+          universe={universe}
+          galaxy={galaxy}
+          onClose={() => setForm(null)}
+        ></GalaxyForm>
+      ) : form !== null ? (
+        <Button onClick={() => setForm(null)}>Cancel</Button>
       ) : (
         <>
           <EditToolbar>
