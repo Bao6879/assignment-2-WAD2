@@ -14,8 +14,10 @@ import { Link, useSearchParams } from "react-router";
 import { STATUS_COLOR } from "../aiCSS/universeCard";
 import { formatScientific, setParam } from "../utils";
 import EditToolbar from "./EditToolbar";
+import { useState } from "react";
+import UniverseForm from "./UniverseForm";
 
-const UniverseTabs = ({ universe }) => {
+const UniverseTabs = ({ universe, systemCount }) => {
   const [searchParams, setSearchParams] = useSearchParams();
   const [form, setForm] = useState(null);
 
@@ -70,71 +72,88 @@ const UniverseTabs = ({ universe }) => {
                 groups[groups.length - 1].members.push(galaxies[i]);
               }
             }
-            return form ? (
-              <p> lel</p>
-            ) : (
+            return (
               <Paper sx={{ mt: 3, maxWidth: 470 }}>
-                <EditToolbar>
-                  <Button onClick={() => setForm("universe")}>
-                    Edit universe
-                  </Button>
-                  <Button onClick={() => setForm("galaxy")}>Add galaxy</Button>
-                  <Button onClick={() => setForm("object")}>Add object</Button>
-                </EditToolbar>
-                <Tabs
-                  variant="fullWidth"
-                  value={tab}
-                  onChange={(e, clicked) =>
-                    setParam(searchParams, setSearchParams, "tab", clicked)
-                  }
-                >
-                  <Tab value="galaxies" label={galaxyLabel} />
-                  <Tab value="objects" label={objectLabel} />
-                </Tabs>
-                <Box sx={listSx}>
-                  {tab === "galaxies"
-                    ? groups.map((g) => {
-                        return (
-                          <Box>
-                            <Box sx={groupSx}>{g.title}</Box>
-                            {g.members.map((galaxy) => (
-                              <Box
-                                component={Link}
-                                to={"/galaxies/" + galaxy._id}
-                                sx={itemSx}
-                              >
-                                <Box sx={nameSx}>{galaxy.name}</Box>
-                                <Box
-                                  sx={{
-                                    ...sideSx,
-                                    color: STATUS_COLOR[galaxy.status],
-                                  }}
-                                >
-                                  {" "}
-                                  {galaxy.status}
-                                </Box>
-                                <Box sx={subSx}>
-                                  {galaxy.type},{" "}
-                                  {formatScientific(galaxy.age, 2)} years, core:{" "}
-                                  {galaxy.centerBlackHole.name}
-                                </Box>
+                {form === "universe" ? (
+                  <UniverseForm
+                    universe={universe}
+                    galaxies={galaxies}
+                    onClose={() => setForm(null)}
+                    systemCount={systemCount}
+                    objectCount={objects.length}
+                  ></UniverseForm>
+                ) : form !== null ? (
+                  <Button onClick={() => setForm(null)}>Cancel</Button>
+                ) : (
+                  <>
+                    <EditToolbar>
+                      <Button onClick={() => setForm("universe")}>
+                        Edit universe
+                      </Button>
+                      <Button onClick={() => setForm("galaxy")}>
+                        Add galaxy
+                      </Button>
+                      <Button onClick={() => setForm("object")}>
+                        Add object
+                      </Button>
+                    </EditToolbar>
+                    <Tabs
+                      variant="fullWidth"
+                      value={tab}
+                      onChange={(e, clicked) =>
+                        setParam(searchParams, setSearchParams, "tab", clicked)
+                      }
+                    >
+                      <Tab value="galaxies" label={galaxyLabel} />
+                      <Tab value="objects" label={objectLabel} />
+                    </Tabs>
+                    <Box sx={listSx}>
+                      {tab === "galaxies"
+                        ? groups.map((g) => {
+                            return (
+                              <Box>
+                                <Box sx={groupSx}>{g.title}</Box>
+                                {g.members.map((galaxy) => (
+                                  <Box
+                                    component={Link}
+                                    to={"/galaxies/" + galaxy._id}
+                                    sx={itemSx}
+                                  >
+                                    <Box sx={nameSx}>{galaxy.name}</Box>
+                                    <Box
+                                      sx={{
+                                        ...sideSx,
+                                        color: STATUS_COLOR[galaxy.status],
+                                      }}
+                                    >
+                                      {" "}
+                                      {galaxy.status}
+                                    </Box>
+                                    <Box sx={subSx}>
+                                      {galaxy.type},{" "}
+                                      {formatScientific(galaxy.age, 2)} years,
+                                      core: {galaxy.centerBlackHole.name}
+                                    </Box>
+                                  </Box>
+                                ))}
                               </Box>
-                            ))}
-                          </Box>
-                        );
-                      })
-                    : objects.map((object) => (
-                        <Box sx={itemSx}>
-                          <Box sx={nameSx}>{object.name}</Box>
-                          <Box sx={sideSx}>
-                            {formatScientific(object.mass)} SM
-                          </Box>
-                          <Box sx={subSx}>
-                            {object.type}, {formatScientific(object.age)} years
-                          </Box>
-                        </Box>
-                      ))}
-                </Box>
+                            );
+                          })
+                        : objects.map((object) => (
+                            <Box sx={itemSx}>
+                              <Box sx={nameSx}>{object.name}</Box>
+                              <Box sx={sideSx}>
+                                {formatScientific(object.mass)} SM
+                              </Box>
+                              <Box sx={subSx}>
+                                {object.type}, {formatScientific(object.age)}{" "}
+                                years
+                              </Box>
+                            </Box>
+                          ))}
+                    </Box>
+                  </>
+                )}
               </Paper>
             );
           }}

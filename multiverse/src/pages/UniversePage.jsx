@@ -127,7 +127,10 @@ const UniversePage = () => {
                     })}
                   </Box>
                 </Paper>
-                <UniverseTabs universe={universe}></UniverseTabs>
+                <UniverseTabs
+                  universe={universe}
+                  systemCount={entry.systemCount}
+                ></UniverseTabs>
               </PageBackerAddon>
             );
           }}

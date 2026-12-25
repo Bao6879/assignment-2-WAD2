@@ -125,3 +125,7 @@ PHASE 8 DONE. It's 4 PM. About 11.5 hours. Phase 9 time.
 Forms. It's the C in CRUD.
 
 Tiny break. Even though I haven't done much yet. I just don't feel like it. Let me try to rewire my brain into doing it, and I'll see if I can do phase 9 today.
+
+### 25/12/2026:
+
+Didn't happen.
