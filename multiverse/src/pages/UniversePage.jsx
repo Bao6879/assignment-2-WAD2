@@ -48,6 +48,7 @@ const UniversePage = () => {
                 break;
               }
             }
+            if (!entry) return <p>Loading</p>;
             let god = {};
             if (entry.godData) {
               god = entry.godData;

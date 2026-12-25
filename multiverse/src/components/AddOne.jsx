@@ -6,8 +6,8 @@ const AddOne = ({ label, onAdd }) => {
   const [open, setOpen] = useState(false);
   const [text, setText] = useState("");
 
-  return open ? (
-    <Button sx={addButtonSx} type="button" click={open}>
+  return !open ? (
+    <Button sx={addButtonSx} type="button" onClick={() => setOpen(true)}>
       {label}
     </Button>
   ) : (
@@ -15,19 +15,19 @@ const AddOne = ({ label, onAdd }) => {
       size="small"
       autoFocus
       value={text}
-      onChange={() => setText(value)}
+      onChange={(e) => setText(e.target.value)}
       onKeyDown={(e) => {
         if (e.key === "Enter") {
           e.preventDefault();
           if (text.trim()) {
             onAdd(text.trim());
             setText("");
-            onclose();
+            setOpen(false);
           }
         } else if (e.key === "Escape") {
           e.stopPropagation();
           setText("");
-          onclose();
+          setOpen(false);
         }
       }}
     ></TextField>

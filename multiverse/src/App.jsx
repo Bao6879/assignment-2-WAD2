@@ -14,6 +14,7 @@ import Header from "./components/SiteHeader";
 import Background from "./components/Background";
 import NotFound from "./pages/NotFound";
 import "./App.css";
+import MyUniversesPage from "./pages/MyUniversesPage";
 const App = () => {
   return (
     <BrowserRouter>
@@ -34,7 +35,7 @@ const App = () => {
           <Route path="/signup" element={<AuthPage />} />
           <Route element={<ProtectedRoutes />}>
             <Route path="/account" element={<NotFound />} />
-            <Route path="/account/universes" element={<NotFound />} />
+            <Route path="/account/universes" element={<MyUniversesPage />} />
             <Route
               path="/watchlist"
               element={<NotFound title="Actually nothing" />}

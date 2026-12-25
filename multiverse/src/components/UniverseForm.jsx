@@ -10,6 +10,8 @@ import {
 import { useState } from "react";
 import {
   chipRowSx,
+  dangerSx,
+  deleteButtonSx,
   fieldGridSx,
   formBodySx,
   formFootSx,
@@ -22,7 +24,11 @@ import {
 } from "../aiCSS/forms";
 import { CONST_LABEL } from "../aiCSS/universePage";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { createUniverse, updateUniverse } from "../../api/helper";
+import {
+  createUniverse,
+  deleteUniverse,
+  updateUniverse,
+} from "../../api/helper";
 import { refreshAll } from "../utils";
 import { useNavigate } from "react-router";
 import AddOne from "./AddOne";
@@ -80,16 +86,19 @@ const UniverseForm = ({
   const updateMutation = useMutation({
     mutationFn: (fields) => updateUniverse(universe._id, fields),
   });
+  const deleteMutation = useMutation({
+    mutationFn: () => deleteUniverse(universe._id),
+  });
 
   function deleteSupercluster(i) {
     let tmp = structuredClone(superclusters);
-    tmp = tmp.splice(i, 1);
+    tmp.splice(i, 1);
     setSuperclusters(tmp);
   }
 
   function deleteCluster(i, j) {
     let tmp = structuredClone(superclusters);
-    tmp = tmp[i].splice(j, 1);
+    tmp[i].galaxyClusters.splice(j, 1);
     setSuperclusters(tmp);
   }
 
@@ -101,21 +110,36 @@ const UniverseForm = ({
       }
     }
     let tmp = structuredClone(superclusters);
-    tmp.push({ name: name, clusters: [] });
+    tmp.push({ name: name, galaxyClusters: [] });
     setSuperclusters(tmp);
   }
 
   function addCluster(name, i) {
-    for (let j in superclusters[i].clusters) {
-      if (superclusters[i].clusters[j].name === name) {
-        setMessage("Cluster already exists");
-        return;
+    for (let i in superclusters) {
+      for (let j in superclusters[i].galaxyClusters) {
+        if (superclusters[i].galaxyClusters[j].name === name) {
+          setMessage("Cluster already exists");
+          return;
+        }
       }
     }
 
     let tmp = structuredClone(superclusters);
-    tmp[i].clusters.push({ name: name });
+    tmp[i].galaxyClusters.push({ name: name });
     setSuperclusters(tmp);
+  }
+
+  async function handleDelete(e) {
+    e.preventDefault();
+
+    try {
+      await deleteMutation.mutateAsync({ id: universe._id });
+      await refreshAll(queryClient, "none");
+      navigate("/");
+    } catch (error) {
+      if (error.data && error.data.errors) setFieldErrors(error.data.errors);
+      else setMessage(error.message);
+    }
   }
 
   async function handleSubmit(e) {
@@ -164,10 +188,10 @@ const UniverseForm = ({
   const clusterNames = [];
   let galaxyDeleteCount = 0;
   for (let i in superclusters)
-    for (let j in superclusters[i].clusters)
-      clusterNames.push(superclusters[i].clusters[j].name);
+    for (let j in superclusters[i].galaxyClusters)
+      clusterNames.push(superclusters[i].galaxyClusters[j].name);
   for (let i in galaxies)
-    if (clusterNames.includes(galaxies[i].clusterName)) galaxyDeleteCount++;
+    if (!clusterNames.includes(galaxies[i].clusterName)) galaxyDeleteCount++;
 
   return (
     <Box
@@ -190,8 +214,8 @@ const UniverseForm = ({
           <Typography sx={warningSx}>
             {galaxyDeleteCount > 0
               ? "Saving will delete " +
-                { galaxyDeleteCount } +
-                "galaxies and their systems and objects"
+                galaxyDeleteCount +
+                " galaxies and their systems and objects"
               : ""}
           </Typography>
           <TextField
@@ -246,11 +270,14 @@ const UniverseForm = ({
               <Chip
                 label={s.name}
                 variant="outlined"
-                onDelete={deleteSupercluster(i)}
+                onDelete={() => deleteSupercluster(i)}
               ></Chip>
               <Box sx={chipRowSx}>
                 {s.galaxyClusters.map((c, j) => (
-                  <Chip label={c.name} onDelete={deleteCluster(i, j)}></Chip>
+                  <Chip
+                    label={c.name}
+                    onDelete={() => deleteCluster(i, j)}
+                  ></Chip>
                 ))}
                 <AddOne
                   label="Add cluster"
@@ -264,6 +291,33 @@ const UniverseForm = ({
             onAdd={(name) => addSupercluster(name)}
           ></AddOne>
         </Box>
+        {universe ? (
+          <Box sx={dangerSx}>
+            {confirming ? (
+              <>
+                <Typography>
+                  Delete {universe.name}? ALL {galaxies.length} galaxies,{" "}
+                  {systemCount} systems, and {objectCount} objects will be
+                  deleted PERMANENTLY!
+                </Typography>
+                <Button onClick={handleDelete} type="button">
+                  Delete
+                </Button>
+                <Button onClick={() => setConfirming(false)} type="button">
+                  Cancel
+                </Button>
+              </>
+            ) : (
+              <Button
+                sx={deleteButtonSx}
+                onClick={() => setConfirming(true)}
+                type="button"
+              >
+                Delete universe
+              </Button>
+            )}
+          </Box>
+        ) : null}
       </Box>
       <Box sx={formFootSx}>
         {message !== "" ? <Alert severity="error">{message}</Alert> : null}
