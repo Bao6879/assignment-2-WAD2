@@ -72,3 +72,8 @@ export const dangerSx = {
   fontSize: 13,
 };
 export const deleteButtonSx = { color: red, border: `1px solid ${red}66` };
+export const nestSx = {
+  borderLeft: "2px solid rgba(255,255,255,.08)",
+  pl: "12px",
+  mt: "12px",
+};

@@ -76,7 +76,8 @@ const ObjectForm = ({ celestialObject, onClose, galaxies }) => {
 
     try {
       await deleteMutation.mutateAsync({ id: celestialObject._id });
-      await refreshAll(queryClient, "none");
+      await refreshAll(queryClient, "active");
+      onClose();
     } catch (error) {
       if (error.data && error.data.errors) setFieldErrors(error.data.errors);
       else setMessage(error.message);
@@ -171,7 +172,6 @@ const ObjectForm = ({ celestialObject, onClose, galaxies }) => {
           ></TextField>
           <TextField
             sx={wideSx}
-            autoFocus
             label="Age"
             value={age}
             error={fieldErrors.age !== undefined}
@@ -180,7 +180,6 @@ const ObjectForm = ({ celestialObject, onClose, galaxies }) => {
           ></TextField>
           <TextField
             sx={wideSx}
-            autoFocus
             label="Mass"
             value={mass}
             error={fieldErrors.mass !== undefined}
