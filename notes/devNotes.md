@@ -131,3 +131,5 @@ Tiny break. Even though I haven't done much yet. I just don't feel like it. Let 
 Didn't happen.
 
 Did the universe forms tho. Just copying them over now. This way of working is really exhausting. And boring. I'll scale down some of the later phases.
+
+Added forms for creating, deleting, and editing universes, galaxies, star systems, and celestial objects. Did the rest, essentially. Less tired, and it took about 4h11m, against the 11h estimate.

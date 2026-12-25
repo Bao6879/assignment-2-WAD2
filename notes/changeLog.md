@@ -29,3 +29,7 @@ Login, signup page finished.
 ### 24/12/2026:
 
 Added all the pages except for the comment related and account related ones. Universe, galaxy, star, civilization, event, pantheon, god pages are all done. Filtering and searching works where it should, and custom dark theme with a space background works.
+
+### 25/12/2026:
+
+Added forms for creating, deleting, and editing universes, galaxies, star systems, and celestial objects.
