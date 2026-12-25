@@ -14,13 +14,16 @@ import { Link, useSearchParams } from "react-router";
 import { STATUS_COLOR } from "../aiCSS/universeCard";
 import { formatScientific, setParam } from "../utils";
 import EditToolbar from "./EditToolbar";
-import { useState } from "react";
+import { useContext, useState } from "react";
 import UniverseForm from "./UniverseForm";
 import GalaxyForm from "./GalaxyForm";
+import { AuthContext } from "../contexts/authContext";
+import ObjectForm from "./ObjectForm";
 
 const UniverseTabs = ({ universe, systemCount }) => {
   const [searchParams, setSearchParams] = useSearchParams();
   const [form, setForm] = useState(null);
+  const [editing, setEditing] = useState(null);
 
   const galaxiesQuery = useQuery({
     queryKey: ["galaxies", { universeId: universe._id }],
@@ -32,7 +35,9 @@ const UniverseTabs = ({ universe, systemCount }) => {
     queryFn: () => getCelestialObjects({ universeId: universe._id }),
   });
 
+  const authContext = useContext(AuthContext);
   const tab = searchParams.get("tab") || "galaxies";
+  const canWrite = authContext.canWrite;
 
   return (
     <QueryWrapper query={galaxiesQuery}>
@@ -88,6 +93,12 @@ const UniverseTabs = ({ universe, systemCount }) => {
                     universe={universe}
                     onClose={() => setForm(null)}
                   ></GalaxyForm>
+                ) : form === "object" ? (
+                  <ObjectForm
+                    celestialObject={editing}
+                    galaxies={galaxies}
+                    onClose={() => setForm(null)}
+                  ></ObjectForm>
                 ) : form !== null ? (
                   <Button onClick={() => setForm(null)}>Cancel</Button>
                 ) : (
@@ -99,7 +110,12 @@ const UniverseTabs = ({ universe, systemCount }) => {
                       <Button onClick={() => setForm("galaxy")}>
                         Add galaxy
                       </Button>
-                      <Button onClick={() => setForm("object")}>
+                      <Button
+                        onClick={() => {
+                          setForm("object");
+                          setEditing(null);
+                        }}
+                      >
                         Add object
                       </Button>
                     </EditToolbar>
@@ -146,7 +162,18 @@ const UniverseTabs = ({ universe, systemCount }) => {
                             );
                           })
                         : objects.map((object) => (
-                            <Box sx={itemSx}>
+                            <Box
+                              sx={{
+                                ...itemSx,
+                                cursor: canWrite ? "pointer" : "default",
+                              }}
+                              onClick={() => {
+                                if (canWrite) {
+                                  setEditing(object);
+                                  setForm("object");
+                                }
+                              }}
+                            >
                               <Box sx={nameSx}>{object.name}</Box>
                               <Box sx={sideSx}>
                                 {formatScientific(object.mass)} SM

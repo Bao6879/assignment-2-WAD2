@@ -11,14 +11,21 @@ import {
 import { Link } from "react-router";
 import { starColor, formatScientific, setParam } from "../utils";
 import { civHomeSx } from "../aiCSS/galaxyPage";
-import { useState } from "react";
+import { useState, useContext } from "react";
 import EditToolbar from "./EditToolbar";
 import GalaxyForm from "./GalaxyForm";
+import { AuthContext } from "../contexts/authContext";
+import ObjectForm from "./ObjectForm";
 
 const GalaxyTabs = ({ systems, objects, civs, events, galaxy, universe }) => {
   const [searchParams, setSearchParams] = useSearchParams();
   const [form, setForm] = useState(null);
+  const [editing, setEditing] = useState(null);
+
+  const authContext = useContext(AuthContext);
   const tab = searchParams.get("tab") || "systems";
+  const canWrite = authContext.canWrite;
+
   const systemLabel = "Star systems (" + systems.length + ")";
   const objectLabel = "Objects (" + objects.length + ")";
 
@@ -32,6 +39,11 @@ const GalaxyTabs = ({ systems, objects, civs, events, galaxy, universe }) => {
           galaxy={galaxy}
           onClose={() => setForm(null)}
         ></GalaxyForm>
+      ) : form === "object" ? (
+        <ObjectForm
+          celestialObject={editing}
+          onClose={() => setForm(null)}
+        ></ObjectForm>
       ) : form !== null ? (
         <Button onClick={() => setForm(null)}>Cancel</Button>
       ) : (
@@ -124,7 +136,15 @@ const GalaxyTabs = ({ systems, objects, civs, events, galaxy, universe }) => {
               <Box sx={groupSx}>No objects recorded</Box>
             ) : (
               objects.map((object) => (
-                <Box sx={itemSx}>
+                <Box
+                  sx={{ ...itemSx, cursor: canWrite ? "pointer" : "default" }}
+                  onClick={() => {
+                    if (canWrite) {
+                      setEditing(object);
+                      setForm("object");
+                    }
+                  }}
+                >
                   <Box sx={nameSx}>{object.name}</Box>
                   <Box sx={sideSx}>{formatScientific(object.mass)} SM</Box>
                   <Box sx={subSx}>
