@@ -12,8 +12,9 @@ import { PLANET_COLOR, subLineSx } from "../aiCSS/systemPage";
 import { formatScientific, setParam } from "../utils";
 import { useState } from "react";
 import EditToolbar from "./EditToolbar";
+import StarSystemForm from "./StarSystemForm";
 
-const SystemTabs = ({ stars }) => {
+const SystemTabs = ({ stars, system }) => {
   const [searchParams, setSearchParams] = useSearchParams();
   const [form, setForm] = useState(null);
   const tab = searchParams.get("tab") || "planets";
@@ -31,7 +32,10 @@ const SystemTabs = ({ stars }) => {
   return (
     <Paper sx={{ mt: 3, maxWidth: 470 }}>
       {form ? (
-        <p> lel</p>
+        <StarSystemForm
+          system={system}
+          onClose={() => setForm(null)}
+        ></StarSystemForm>
       ) : (
         <>
           <EditToolbar>

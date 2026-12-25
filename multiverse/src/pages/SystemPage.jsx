@@ -191,7 +191,7 @@ const SystemPage = () => {
                     ></Ruler>
                   </Box>
                 </Paper>
-                <SystemTabs stars={system.stars}></SystemTabs>
+                <SystemTabs stars={system.stars} system={system}></SystemTabs>
               </PageBackerAddon>
             );
           }}

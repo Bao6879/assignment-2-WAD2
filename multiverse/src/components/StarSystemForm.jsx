@@ -8,6 +8,7 @@ import {
 } from "@mui/material";
 import { useState } from "react";
 import {
+  addButtonSx,
   dangerSx,
   deleteButtonSx,
   fieldGridSx,
@@ -21,32 +22,32 @@ import {
 } from "../aiCSS/forms";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import {
-  createCelestialObject,
-  deleteCelestialObject,
-  updateCelestialObject,
+  createStarSystem,
+  deleteStarSystem,
+  updateStarSystem,
 } from "../../api/helper";
 import { refreshAll } from "../utils";
-import AddOne from "./AddOne";
+import { useNavigate } from "react-router";
 
 const TYPES = [
-  "Nebula",
-  "Black Hole",
-  "Red Supergiant",
-  "Supernova Remnant",
-  "Planetary Nebula",
-  "Magnetar",
-  "White Dwarf",
-  "Pulsar",
-  "Neutron Star",
+  "Terrestrial",
+  "Gas Giant",
+  "Ice Giant",
+  "Super-Earth",
+  "Ocean",
+  "Dwarf",
+  "Lava",
+  "Desert",
+  "Frozen",
 ];
 
 function newStar() {
   return {
-    name: "Lmao",
+    name: "",
     type: "G2V",
-    mass: 100,
-    age: 100,
-    timeSelfRot: 100,
+    mass: "",
+    age: "",
+    timeSelfRot: "",
     planets: [],
     asteroids: [],
   };
@@ -54,45 +55,44 @@ function newStar() {
 
 function newPlanet() {
   return {
-    name: "Lmongus",
+    name: "",
     type: "Terrestrial",
-    mass: 100,
-    age: 100,
-    avgDist: 100,
-    timeSelfRot: 100,
-    timeStarRot: 100,
+    mass: "",
+    age: "",
+    avgDist: "",
+    timeSelfRot: "",
+    timeStarRot: "",
     moons: [],
   };
 }
 
 function newMoon() {
   return {
-    name: "Lol",
-    mass: 100,
-    age: 100,
-    avgDist: 100,
-    timeRot: 100,
+    name: "",
+    mass: "",
+    age: "",
+    avgDist: "",
+    timeRot: "",
   };
 }
 
 function newAsteroid() {
   return {
     name: "Lel",
-    mass: 100,
-    timeStarRot: 1,
+    mass: "",
+    timeStarRot: "",
   };
 }
 
-const ObjectForm = ({ system, onClose, galaxyId }) => {
+const StarSystemForm = ({ system, onClose, galaxyId }) => {
   const [name, setName] = useState(system ? system.name : "");
-  const [age, setAge] = useState(system ? system.age : 0);
   const [stars, setStars] = useState(system ? system.stars : [newStar()]);
 
   const [coordinates, setCoordinates] = useState(
-    celestialObject ? celestialObject.coordinates : [0, 0, 0],
+    system ? system.coordinates : [0, 0, 0],
   );
   const [velocity, setVelocity] = useState(
-    celestialObject ? celestialObject.velocity : [0, 0, 0],
+    system ? system.velocity : [0, 0, 0],
   );
 
   const [fieldErrors, setFieldErrors] = useState({});
@@ -100,15 +100,16 @@ const ObjectForm = ({ system, onClose, galaxyId }) => {
   const [confirming, setConfirming] = useState(false);
 
   const queryClient = useQueryClient();
+  const navigate = useNavigate();
 
   const createMutation = useMutation({
-    mutationFn: createCelestialObject,
+    mutationFn: createStarSystem,
   });
   const updateMutation = useMutation({
-    mutationFn: (fields) => updateCelestialObject(celestialObject._id, fields),
+    mutationFn: (fields) => updateStarSystem(system._id, fields),
   });
   const deleteMutation = useMutation({
-    mutationFn: () => deleteCelestialObject(celestialObject._id),
+    mutationFn: () => deleteStarSystem(system._id),
   });
 
   function changeStar(s, key, value) {
@@ -135,13 +136,61 @@ const ObjectForm = ({ system, onClose, galaxyId }) => {
     setStars(tmp);
   }
 
+  function addStar() {
+    let tmp = structuredClone(stars);
+    tmp.push(newStar());
+    setStars(tmp);
+  }
+
+  function addPlanet(s) {
+    let tmp = structuredClone(stars);
+    tmp[s].planets.push(newPlanet());
+    setStars(tmp);
+  }
+
+  function addMoon(s, p) {
+    let tmp = structuredClone(stars);
+    tmp[s].planets[p].moons.push(newMoon());
+    setStars(tmp);
+  }
+
+  function addAsteroid(s) {
+    let tmp = structuredClone(stars);
+    tmp[s].asteroids.push(newAsteroid());
+    setStars(tmp);
+  }
+
+  function deleteStar(s) {
+    let tmp = structuredClone(stars);
+    tmp.splice(s, 1);
+    setStars(tmp);
+  }
+
+  function deletePlanet(s, p) {
+    let tmp = structuredClone(stars);
+    tmp[s].planets.splice(p, 1);
+    setStars(tmp);
+  }
+
+  function deleteMoon(s, p, k) {
+    let tmp = structuredClone(stars);
+    tmp[s].planets[p].moons.splice(k, 1);
+    setStars(tmp);
+  }
+
+  function deleteAsteroid(s, a) {
+    let tmp = structuredClone(stars);
+    tmp[s].asteroids.splice(a, 1);
+    setStars(tmp);
+  }
+
   async function handleDelete(e) {
     e.preventDefault();
 
     try {
-      await deleteMutation.mutateAsync({ id: celestialObject._id });
-      await refreshAll(queryClient, "active");
-      onClose();
+      await deleteMutation.mutateAsync({ id: system._id });
+      await refreshAll(queryClient, "none");
+      navigate("/galaxies/" + system.galaxyId);
     } catch (error) {
       if (error.data && error.data.errors) setFieldErrors(error.data.errors);
       else setMessage(error.message);
@@ -160,18 +209,73 @@ const ObjectForm = ({ system, onClose, galaxyId }) => {
     const fields = {
       galaxyId: galaxyId,
       name: name,
-      age: Number(age),
-      type: type,
-      mass: Number(mass),
+      stars: stars,
       coordinates: tmpC,
       velocity: tmpV,
     };
 
     const errors = {};
     if (name.trim() === "") errors.name = "Required";
-    if (galaxyId.trim() === "") errors.galaxyId = "Required";
-    if (!(Number(age) > 0)) errors.age = "Must be a positive number";
-    if (!(Number(mass) > 0)) errors.mass = "Must be a positive number";
+
+    for (let i in stars) {
+      if (stars[i].name.trim() === "")
+        errors["stars." + i + ".name"] = "Required";
+      if (Number(stars[i].mass) <= 0)
+        errors["stars." + i + ".mass"] = "Must be a positive number";
+      if (Number(stars[i].age) <= 0)
+        errors["stars." + i + ".age"] = "Must be a positive number";
+      if (Number(stars[i].timeSelfRot) <= 0)
+        errors["stars." + i + ".timeSelfRot"] = "Must be a positive number";
+      for (let j in stars[i].asteroids) {
+        if (stars[i].asteroids[j].name.trim() === "")
+          errors["stars." + i + ".asteroids." + j + ".name"] = "Required";
+        if (Number(stars[i].asteroids[j].mass) <= 0)
+          errors["stars." + i + ".asteroids." + j + ".mass"] =
+            "Must be a positive number";
+        if (Number(stars[i].asteroids[j].timeStarRot) <= 0)
+          errors["stars." + i + ".asteroids." + j + ".timeStarRot"] =
+            "Must be a positive number";
+      }
+      for (let j in stars[i].planets) {
+        if (stars[i].planets[j].name.trim() === "")
+          errors["stars." + i + ".planets." + j + ".name"] = "Required";
+        if (Number(stars[i].planets[j].mass) <= 0)
+          errors["stars." + i + ".planets." + j + ".mass"] =
+            "Must be a positive number";
+        if (Number(stars[i].planets[j].age) <= 0)
+          errors["stars." + i + ".planets." + j + ".age"] =
+            "Must be a positive number";
+        if (Number(stars[i].planets[j].avgDist) <= 0)
+          errors["stars." + i + ".planets." + j + ".avgDist"] =
+            "Must be a positive number";
+        if (Number(stars[i].planets[j].timeSelfRot) <= 0)
+          errors["stars." + i + ".planets." + j + ".timeSelfRot"] =
+            "Must be a positive number";
+        if (Number(stars[i].planets[j].timeStarRot) <= 0)
+          errors["stars." + i + ".planets." + j + ".timeStarRot"] =
+            "Must be a positive number";
+        for (let k in stars[i].planets[j].moons) {
+          if (stars[i].planets[j].moons[k].name.trim() === "")
+            errors["stars." + i + ".planets." + j + ".moons." + k + ".name"] =
+              "Required";
+          if (Number(stars[i].planets[j].moons[k].mass) <= 0)
+            errors["stars." + i + ".planets." + j + ".moons." + k + ".mass"] =
+              "Must be a positive number";
+          if (Number(stars[i].planets[j].moons[k].age) <= 0)
+            errors["stars." + i + ".planets." + j + ".moons." + k + ".age"] =
+              "Must be a positive number";
+          if (Number(stars[i].planets[j].moons[k].timeRot) <= 0)
+            errors[
+              "stars." + i + ".planets." + j + ".moons." + k + ".timeRot"
+            ] = "Must be a positive number";
+          if (Number(stars[i].planets[j].moons[k].avgDist) <= 0)
+            errors[
+              "stars." + i + ".planets." + j + ".moons." + k + ".avgDist"
+            ] = "Must be a positive number";
+        }
+      }
+    }
+
     for (let i in tmpC)
       if (Number.isNaN(tmpC[i]) || String(coordinates[i]).trim() === "")
         errors["coordinates." + i] = "Must be number";
@@ -183,7 +287,7 @@ const ObjectForm = ({ system, onClose, galaxyId }) => {
       return;
     }
     try {
-      if (celestialObject) {
+      if (system) {
         await updateMutation.mutateAsync(fields);
         await refreshAll(queryClient, "active");
         onClose();
@@ -197,13 +301,6 @@ const ObjectForm = ({ system, onClose, galaxyId }) => {
       else setMessage(error.message);
     }
   }
-
-  const galaxyIds = [];
-  for (let i in galaxies)
-    galaxyIds.push({
-      id: galaxies[i]._id,
-      name: galaxies[i].name,
-    });
 
   return (
     <Box
@@ -225,6 +322,17 @@ const ObjectForm = ({ system, onClose, galaxyId }) => {
       </Box>
       <Box sx={formBodySx}>
         <Box sx={fieldGridSx}>
+          <TextField
+            autoFocus
+            key={name}
+            label={"System name"}
+            value={name}
+            error={fieldErrors.name !== undefined}
+            helperText={fieldErrors.name}
+            onChange={(e) => {
+              setName(e.target.value);
+            }}
+          ></TextField>
           {coordinates.map((k, i) => (
             <TextField
               key={i}
@@ -254,21 +362,28 @@ const ObjectForm = ({ system, onClose, galaxyId }) => {
             ></TextField>
           ))}
           {stars.map((s, i) => (
-            <Box sx={fieldGridSx}>
+            <Box sx={{ ...fieldGridSx, ...wideSx }}>
               <Typography sx={sectionTitleSx}>{s.name}</Typography>
-              {stars.length === 0 ? null : (
-                <Button type="button" onClick={() => null}>
+              {stars.length === 1 ? null : (
+                <Button type="button" onClick={() => deleteStar(i)}>
                   Delete star
                 </Button>
               )}
               <TextField
                 sx={wideSx}
-                autoFocus
                 label="Name"
                 value={s.name}
                 error={fieldErrors["stars." + i + ".name"] !== undefined}
                 helperText={fieldErrors["stars." + i + ".name"]}
-                onChange={(e) => changeStar(s, "name", e.target.value)}
+                onChange={(e) => changeStar(i, "name", e.target.value)}
+              ></TextField>
+              <TextField
+                sx={wideSx}
+                label="Type"
+                value={s.type}
+                error={fieldErrors["stars." + i + ".type"] !== undefined}
+                helperText={fieldErrors["stars." + i + ".type"]}
+                onChange={(e) => changeStar(i, "type", e.target.value)}
               ></TextField>
               <TextField
                 sx={wideSx}
@@ -276,7 +391,7 @@ const ObjectForm = ({ system, onClose, galaxyId }) => {
                 value={s.age}
                 error={fieldErrors["stars." + i + ".age"] !== undefined}
                 helperText={fieldErrors["stars." + i + ".age"]}
-                onChange={(e) => changeStar(s, "age", e.target.value)}
+                onChange={(e) => changeStar(i, "age", e.target.value)}
               ></TextField>
               <TextField
                 sx={wideSx}
@@ -284,7 +399,7 @@ const ObjectForm = ({ system, onClose, galaxyId }) => {
                 value={s.mass}
                 error={fieldErrors["stars." + i + ".mass"] !== undefined}
                 helperText={fieldErrors["stars." + i + ".mass"]}
-                onChange={(e) => changeStar(s, "mass", e.target.value)}
+                onChange={(e) => changeStar(i, "mass", e.target.value)}
               ></TextField>
               <TextField
                 sx={wideSx}
@@ -292,49 +407,70 @@ const ObjectForm = ({ system, onClose, galaxyId }) => {
                 value={s.timeSelfRot}
                 error={fieldErrors["stars." + i + ".timeSelfRot"] !== undefined}
                 helperText={fieldErrors["stars." + i + ".timeSelfRot"]}
-                onChange={(e) => changeStar(s, "timeSelfRot", e.target.value)}
+                onChange={(e) => changeStar(i, "timeSelfRot", e.target.value)}
               ></TextField>
               {s.planets.map((p, j) => (
-                <Box sx={{ ...nestSx, ...fieldGridSx }}>
+                <Box sx={{ ...nestSx, ...fieldGridSx, ...wideSx }}>
+                  <Button type="button" onClick={() => deletePlanet(i, j)}>
+                    Delete planet
+                  </Button>
                   <TextField
                     sx={wideSx}
-                    autoFocus
                     label="Name"
                     value={p.name}
                     error={
-                      fieldErrors["stars." + i + "planets." + j + ".name"] !==
+                      fieldErrors["stars." + i + ".planets." + j + ".name"] !==
                       undefined
                     }
                     helperText={
-                      fieldErrors["stars." + i + "planets." + j + ".name"]
+                      fieldErrors["stars." + i + ".planets." + j + ".name"]
                     }
-                    onChange={(e) => changePlanet(s, p, "name", e.target.value)}
+                    onChange={(e) => changePlanet(i, j, "name", e.target.value)}
                   ></TextField>
                   <TextField
                     sx={wideSx}
                     label="Age (Years)"
                     value={p.age}
                     error={
-                      fieldErrors["stars." + i + "planets." + j + ".age"] !==
+                      fieldErrors["stars." + i + ".planets." + j + ".age"] !==
                       undefined
                     }
                     helperText={
-                      fieldErrors["stars." + i + "planets." + j + ".age"]
+                      fieldErrors["stars." + i + ".planets." + j + ".age"]
                     }
-                    onChange={(e) => changePlanet(s, p, "age", e.target.value)}
+                    onChange={(e) => changePlanet(i, j, "age", e.target.value)}
                   ></TextField>
+                  <TextField
+                    select
+                    label="Type"
+                    value={p.type}
+                    error={
+                      fieldErrors["stars." + i + ".planets." + j + ".type"] !==
+                      undefined
+                    }
+                    helperText={
+                      fieldErrors["stars." + i + ".planets." + j + ".type"]
+                    }
+                    onChange={(e) => changePlanet(i, j, "type", e.target.value)}
+                  >
+                    {TYPES.map((type) => (
+                      <MenuItem key={type} value={type}>
+                        {type}
+                      </MenuItem>
+                    ))}
+                  </TextField>
                   <TextField
                     sx={wideSx}
                     label="Mass"
                     value={p.mass}
                     error={
-                      fieldErrors["stars." + i + "planets." + j + ".mass"] !==
+                      fieldErrors["stars." + i + ".planets." + j + ".mass"] !==
                       undefined
                     }
                     helperText={
-                      fieldErrors["stars." + i + "planets." + j + ".mass"]
+                      fieldErrors["stars." + i + ".planets." + j + ".mass"]
                     }
-                    onChange={(e) => changePlanet(s, p, "mass", e.target.value)}
+                    onChange={(e) => changePlanet(i, j, "mass", e.target.value)}
                   ></TextField>
                   <TextField
                     sx={wideSx}
@@ -342,14 +478,14 @@ const ObjectForm = ({ system, onClose, galaxyId }) => {
                     value={p.avgDist}
                     error={
                       fieldErrors[
-                        "stars." + i + "planets." + j + ".avgDist"
+                        "stars." + i + ".planets." + j + ".avgDist"
                       ] !== undefined
                     }
                     helperText={
-                      fieldErrors["stars." + i + "planets." + j + ".avgDist"]
+                      fieldErrors["stars." + i + ".planets." + j + ".avgDist"]
                     }
                     onChange={(e) =>
-                      changePlanet(s, p, "avgDist", e.target.value)
+                      changePlanet(i, j, "avgDist", e.target.value)
                     }
                   ></TextField>
                   <TextField
@@ -358,16 +494,16 @@ const ObjectForm = ({ system, onClose, galaxyId }) => {
                     value={p.timeSelfRot}
                     error={
                       fieldErrors[
-                        "stars." + i + "planets." + j + ".timeSelfRot"
+                        "stars." + i + ".planets." + j + ".timeSelfRot"
                       ] !== undefined
                     }
                     helperText={
                       fieldErrors[
-                        "stars." + i + "planets." + j + ".timeSelfRot"
+                        "stars." + i + ".planets." + j + ".timeSelfRot"
                       ]
                     }
                     onChange={(e) =>
-                      changePlanet(s, "timeSelfRot", e.target.value)
+                      changePlanet(i, j, "timeSelfRot", e.target.value)
                     }
                   ></TextField>
                   <TextField
@@ -376,32 +512,34 @@ const ObjectForm = ({ system, onClose, galaxyId }) => {
                     value={p.timeStarRot}
                     error={
                       fieldErrors[
-                        "stars." + i + "planets." + j + ".timeStarRot"
+                        "stars." + i + ".planets." + j + ".timeStarRot"
                       ] !== undefined
                     }
                     helperText={
                       fieldErrors[
-                        "stars." + i + "planets." + j + ".timeStarRot"
+                        "stars." + i + ".planets." + j + ".timeStarRot"
                       ]
                     }
                     onChange={(e) =>
-                      changePlanet(s, p, "timeStarRot", e.target.value)
+                      changePlanet(i, j, "timeStarRot", e.target.value)
                     }
                   ></TextField>
                   {p.moons.map((m, k) => (
-                    <Box sx={{ ...nestSx, ...fieldGridSx }}>
+                    <Box sx={{ ...nestSx, ...fieldGridSx, ...wideSx }}>
+                      <Button type="button" onClick={() => deleteMoon(i, j, k)}>
+                        Delete moon
+                      </Button>
                       <TextField
                         sx={wideSx}
-                        autoFocus
                         label="Name"
                         value={m.name}
                         error={
                           fieldErrors[
                             "stars." +
                               i +
-                              "planets." +
+                              ".planets." +
                               j +
-                              "moons." +
+                              ".moons." +
                               k +
                               ".name"
                           ] !== undefined
@@ -410,15 +548,15 @@ const ObjectForm = ({ system, onClose, galaxyId }) => {
                           fieldErrors[
                             "stars." +
                               i +
-                              "planets." +
+                              ".planets." +
                               j +
-                              "moons." +
+                              ".moons." +
                               k +
                               ".name"
                           ]
                         }
                         onChange={(e) =>
-                          changeMoon(s, p, m, "name", e.target.value)
+                          changeMoon(i, j, k, "name", e.target.value)
                         }
                       ></TextField>
                       <TextField
@@ -429,9 +567,9 @@ const ObjectForm = ({ system, onClose, galaxyId }) => {
                           fieldErrors[
                             "stars." +
                               i +
-                              "planets." +
+                              ".planets." +
                               j +
-                              "moons." +
+                              ".moons." +
                               k +
                               ".age"
                           ] !== undefined
@@ -440,15 +578,15 @@ const ObjectForm = ({ system, onClose, galaxyId }) => {
                           fieldErrors[
                             "stars." +
                               i +
-                              "planets." +
+                              ".planets." +
                               j +
-                              "moons." +
+                              ".moons." +
                               k +
                               ".age"
                           ]
                         }
                         onChange={(e) =>
-                          changeMoon(s, p, m, "age", e.target.value)
+                          changeMoon(i, j, k, "age", e.target.value)
                         }
                       ></TextField>
                       <TextField
@@ -459,9 +597,9 @@ const ObjectForm = ({ system, onClose, galaxyId }) => {
                           fieldErrors[
                             "stars." +
                               i +
-                              "planets." +
+                              ".planets." +
                               j +
-                              "moons." +
+                              ".moons." +
                               k +
                               ".mass"
                           ] !== undefined
@@ -470,15 +608,15 @@ const ObjectForm = ({ system, onClose, galaxyId }) => {
                           fieldErrors[
                             "stars." +
                               i +
-                              "planets." +
+                              ".planets." +
                               j +
-                              "moons." +
+                              ".moons." +
                               k +
                               ".mass"
                           ]
                         }
                         onChange={(e) =>
-                          changeMoon(s, p, m, "mass", e.target.value)
+                          changeMoon(i, j, k, "mass", e.target.value)
                         }
                       ></TextField>
                       <TextField
@@ -489,9 +627,9 @@ const ObjectForm = ({ system, onClose, galaxyId }) => {
                           fieldErrors[
                             "stars." +
                               i +
-                              "planets." +
+                              ".planets." +
                               j +
-                              "moons." +
+                              ".moons." +
                               k +
                               ".avgDist"
                           ] !== undefined
@@ -500,15 +638,15 @@ const ObjectForm = ({ system, onClose, galaxyId }) => {
                           fieldErrors[
                             "stars." +
                               i +
-                              "planets." +
+                              ".planets." +
                               j +
-                              "moons." +
+                              ".moons." +
                               k +
                               ".avgDist"
                           ]
                         }
                         onChange={(e) =>
-                          changeMoon(s, p, m, "avgDist", e.target.value)
+                          changeMoon(i, j, k, "avgDist", e.target.value)
                         }
                       ></TextField>
                       <TextField
@@ -519,9 +657,9 @@ const ObjectForm = ({ system, onClose, galaxyId }) => {
                           fieldErrors[
                             "stars." +
                               i +
-                              "planets." +
+                              ".planets." +
                               j +
-                              "moons." +
+                              ".moons." +
                               k +
                               ".timeRot"
                           ] !== undefined
@@ -530,57 +668,72 @@ const ObjectForm = ({ system, onClose, galaxyId }) => {
                           fieldErrors[
                             "stars." +
                               i +
-                              "planets." +
+                              ".planets." +
                               j +
-                              "moons." +
+                              ".moons." +
                               k +
                               ".timeRot"
                           ]
                         }
                         onChange={(e) =>
-                          changeMoon(s, p, m, "timeRot", e.target.value)
+                          changeMoon(i, j, k, "timeRot", e.target.value)
                         }
                       ></TextField>
                     </Box>
                   ))}
-                  <AddOne
-                    label="Add a moon"
-                    onAdd={() => addMoon(s, p)}
-                  ></AddOne>
+                  <Button
+                    type="button"
+                    sx={addButtonSx}
+                    onClick={() => addMoon(i, j)}
+                  >
+                    Add a moon
+                  </Button>
                 </Box>
               ))}
-              <AddOne label="Add a planet" onAdd={() => addPlanet(s)}></AddOne>
+              <Button
+                type="button"
+                sx={addButtonSx}
+                onClick={() => addPlanet(i)}
+              >
+                Add a planet
+              </Button>
               {s.asteroids.map((a, j) => (
-                <Box sx={{ ...nestSx, ...fieldGridSx }}>
+                <Box sx={{ ...nestSx, ...fieldGridSx, ...wideSx }}>
+                  <Button type="button" onClick={() => deleteAsteroid(i, j)}>
+                    Delete asteroid
+                  </Button>
                   <TextField
                     sx={wideSx}
-                    autoFocus
                     label="Name"
                     value={a.name}
                     error={
-                      fieldErrors["stars." + i + "asteroids." + a + ".name"] !==
-                      undefined
+                      fieldErrors[
+                        "stars." + i + ".asteroids." + j + ".name"
+                      ] !== undefined
                     }
                     helperText={
-                      fieldErrors["stars." + i + "asteroids." + a + ".name"]
+                      fieldErrors["stars." + i + ".asteroids." + j + ".name"]
                     }
                     onChange={(e) =>
-                      changeAsteroid(s, a, "name", e.target.value)
+                      changeAsteroid(i, j, "name", e.target.value)
                     }
                   ></TextField>
                   <TextField
                     sx={wideSx}
                     label="Orbital Period (days)"
-                    value={a.age}
+                    value={a.timeStarRot}
                     error={
-                      fieldErrors["stars." + i + "asteroids." + a + ".age"] !==
-                      undefined
+                      fieldErrors[
+                        "stars." + i + ".asteroids." + j + ".timeStarRot"
+                      ] !== undefined
                     }
                     helperText={
-                      fieldErrors["stars." + i + "asteroids." + a + ".age"]
+                      fieldErrors[
+                        "stars." + i + ".asteroids." + j + ".timeStarRot"
+                      ]
                     }
                     onChange={(e) =>
-                      changeAsteroid(s, a, "age", e.target.value)
+                      changeAsteroid(i, j, "timeStarRot", e.target.value)
                     }
                   ></TextField>
                   <TextField
@@ -588,61 +741,37 @@ const ObjectForm = ({ system, onClose, galaxyId }) => {
                     label="Mass"
                     value={a.mass}
                     error={
-                      fieldErrors["stars." + i + "asteroids." + a + ".mass"] !==
-                      undefined
+                      fieldErrors[
+                        "stars." + i + ".asteroids." + j + ".mass"
+                      ] !== undefined
                     }
                     helperText={
-                      fieldErrors["stars." + i + "asteroids." + a + ".mass"]
+                      fieldErrors["stars." + i + ".asteroids." + j + ".mass"]
                     }
                     onChange={(e) =>
-                      changeAsteroid(s, a, "mass", e.target.value)
+                      changeAsteroid(i, j, "mass", e.target.value)
                     }
                   ></TextField>
                 </Box>
               ))}
-              <AddOne
-                label="Add an asteroid"
-                onAdd={() => addAsteroid(s)}
-              ></AddOne>
+              <Button
+                type="button"
+                sx={addButtonSx}
+                onClick={() => addAsteroid(i)}
+              >
+                Add an asteroid
+              </Button>
             </Box>
           ))}
-          <AddOne label="Add a star" onAdd={() => addStar()}></AddOne>
-          {celestialObject ? null : (
-            <TextField
-              select
-              label="Galaxy"
-              value={galaxyId}
-              error={fieldErrors.galaxyId !== undefined}
-              helperText={fieldErrors.galaxyId}
-              onChange={(e) => setGalaxyId(e.target.value)}
-            >
-              {galaxyIds.map((k) => (
-                <MenuItem key={k.id} value={k.id}>
-                  {k.name}
-                </MenuItem>
-              ))}
-            </TextField>
-          )}
-          <TextField
-            select
-            label="Type"
-            value={type}
-            error={fieldErrors.type !== undefined}
-            helperText={fieldErrors.type}
-            onChange={(e) => setType(e.target.value)}
-          >
-            {TYPES.map((type) => (
-              <MenuItem key={type} value={type}>
-                {type}
-              </MenuItem>
-            ))}
-          </TextField>
+          <Button type="button" sx={addButtonSx} onClick={() => addStar()}>
+            Add a star
+          </Button>
         </Box>
-        {celestialObject ? (
+        {system ? (
           <Box sx={dangerSx}>
             {confirming ? (
               <>
-                <Typography>Delete {celestialObject.name}?</Typography>
+                <Typography>Delete {system.name}?</Typography>
                 <Button onClick={handleDelete} type="button">
                   Delete
                 </Button>
@@ -656,7 +785,7 @@ const ObjectForm = ({ system, onClose, galaxyId }) => {
                 onClick={() => setConfirming(true)}
                 type="button"
               >
-                Delete celestial object
+                Delete star system
               </Button>
             )}
           </Box>
@@ -664,10 +793,10 @@ const ObjectForm = ({ system, onClose, galaxyId }) => {
       </Box>
       <Box sx={formFootSx}>
         {message !== "" ? <Alert severity="error">{message}</Alert> : null}
-        <Button type="submit">{celestialObject ? "Update" : "Create"}</Button>
+        <Button type="submit">{system ? "Update" : "Create"}</Button>
       </Box>
     </Box>
   );
 };
 
-export default ObjectForm;
+export default StarSystemForm;

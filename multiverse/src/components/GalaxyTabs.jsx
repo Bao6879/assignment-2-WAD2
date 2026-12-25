@@ -16,6 +16,7 @@ import EditToolbar from "./EditToolbar";
 import GalaxyForm from "./GalaxyForm";
 import { AuthContext } from "../contexts/authContext";
 import ObjectForm from "./ObjectForm";
+import StarSystemForm from "./StarSystemForm";
 
 const GalaxyTabs = ({ systems, objects, civs, events, galaxy, universe }) => {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -44,6 +45,11 @@ const GalaxyTabs = ({ systems, objects, civs, events, galaxy, universe }) => {
           celestialObject={editing}
           onClose={() => setForm(null)}
         ></ObjectForm>
+      ) : form === "system" ? (
+        <StarSystemForm
+          galaxyId={galaxy._id}
+          onClose={() => setForm(null)}
+        ></StarSystemForm>
       ) : form !== null ? (
         <Button onClick={() => setForm(null)}>Cancel</Button>
       ) : (
