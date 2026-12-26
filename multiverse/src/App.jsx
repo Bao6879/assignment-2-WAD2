@@ -17,6 +17,7 @@ import "./App.css";
 import MyUniversesPage from "./pages/MyUniversesPage";
 import WatchlistPage from "./pages/WatchlistPage";
 import WatchlistContextProvider from "./contexts/watchlistContext";
+import AccountPage from "./pages/AccountPage";
 const App = () => {
   return (
     <BrowserRouter>
@@ -37,7 +38,7 @@ const App = () => {
             <Route path="/login" element={<AuthPage />} />
             <Route path="/signup" element={<AuthPage />} />
             <Route element={<ProtectedRoutes />}>
-              <Route path="/account" element={<NotFound />} />
+              <Route path="/account" element={<AccountPage />} />
               <Route path="/account/universes" element={<MyUniversesPage />} />
               <Route path="/watchlist" element={<WatchlistPage />} />
             </Route>

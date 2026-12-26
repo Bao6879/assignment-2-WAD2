@@ -1,4 +1,4 @@
-import { setParam } from "../utils";
+import { getView, setParam } from "../utils";
 import { useSearchParams } from "react-router";
 import { getUniverses } from "../../api/helper";
 import { useQuery } from "@tanstack/react-query";
@@ -182,11 +182,7 @@ const MultiversePage = () => {
                 <UniverseList
                   universes={sorted}
                   registry={registry}
-                  view={
-                    searchParams.get("view") === "compact"
-                      ? "compact"
-                      : "detailed"
-                  }
+                  view={getView(searchParams)}
                   emptyMessage="No universes match"
                 />
               </Box>

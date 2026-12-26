@@ -139,3 +139,5 @@ Added forms for creating, deleting, and editing universes, galaxies, star system
 It's 12, so it's 26th, theoretically. Forgot to say merry christmas btw. Probably will have a happy new year in here as well.
 
 In the flow state.
+
+Did the rest. Did phase 10, essentially. 1h51m vs 5h estimate. Phase 10 was just the watchlist stuff and the account page. Simple enough.

@@ -157,13 +157,13 @@ export async function removeFromWatchlist(universeId) {
 }
 
 export async function updateMe(fields) {
-  return request("PUT", "/users/me", fields);
+  return request("PUT", "/gods/me", fields);
 }
 
 export async function getMyStats() {
-  return request("GET", "/god/me/stats");
+  return request("GET", "/gods/me/stats");
 }
 
 export async function redeemCode(secretCode) {
-  return request("POST", "/gods/me/redeem", secretCode);
+  return request("POST", "/gods/me/redeem", { secretCode });
 }

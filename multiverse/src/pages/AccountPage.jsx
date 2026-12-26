@@ -1,5 +1,11 @@
-import { useQuery } from "@tanstack/react-query";
-import { getEvents, getMyStats, getUniverses } from "../../api/helper";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import {
+  getEvents,
+  getMyStats,
+  getUniverses,
+  redeemCode,
+  updateMe,
+} from "../../api/helper";
 import { useContext, useState } from "react";
 import { AuthContext } from "../contexts/authContext";
 import { WatchlistContext } from "../contexts/watchlistContext";
@@ -18,40 +24,49 @@ import {
   statGridSx,
   statLabelSx,
   statSx,
+  mainSx,
+  statNumberSx,
 } from "../aiCSS/account";
-import { Box, Button, TextField, ToggleButtonGroup } from "@mui/material";
+import {
+  Alert,
+  Box,
+  Button,
+  TextField,
+  ToggleButtonGroup,
+  ToggleButton,
+} from "@mui/material";
 import darkTheme from "../theme";
-import { mainSx } from "../aiCSS/multiversePage";
-import { statNumberSx } from "../aiCSS/universeCard";
 import { Link } from "react-router";
 import PasswordForm from "../components/PasswordForm";
 
 const AccountPage = () => {
   const authContext = useContext(AuthContext);
+  const { god, canWrite, logout } = authContext;
+
   const watchlistContext = useContext(WatchlistContext);
   const [editingBio, setEditingBio] = useState(false);
   const [changingPassword, setChangingPassword] = useState(false);
+  const [view, setView] = useState(
+    localStorage.getItem("defaultView") || "detailed",
+  );
+  const [bio, setBio] = useState(god.bio);
+  const [code, setCode] = useState("");
 
-  const { god, canWrite, logout } = authContext;
-
-  const { universeData } = useQuery({
+  const { data: universes = [] } = useQuery({
     queryKey: ["universes", { godId: god._id }],
-    queryFn: getUniverses({ godId: god._id }),
+    queryFn: () => getUniverses({ godId: god._id }),
   });
 
-  const { eventData } = useQuery({
+  const { data: events = [] } = useQuery({
     queryKey: ["events", { godId: god._id }],
-    queryFn: getEvents({ godId: god._id }),
+    queryFn: () => getEvents({ godId: god._id }),
   });
 
-  const { commentData } = useQuery({
+  const { data: stats } = useQuery({
     queryKey: ["myStats"],
-    queryFn: getMyStats(),
+    queryFn: () => getMyStats(),
   });
-
-  const universes = universeData.data.length;
-  const events = eventData.data.length;
-  const comments = commentData.data.comments;
+  const comments = stats ? stats.comments : 0;
   const watching = watchlistContext.watchlist.length;
   let galaxies = 0,
     systems = 0;
@@ -59,6 +74,24 @@ const AccountPage = () => {
     galaxies += universes[i].galaxyCount;
     systems += universes[i].systemCount;
   }
+
+  const queryClient = useQueryClient();
+
+  const bioMutation = useMutation({
+    mutationFn: updateMe,
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["me"] });
+      queryClient.invalidateQueries({ queryKey: ["god", god._id] });
+      setEditingBio(false);
+    },
+  });
+
+  const redeemMutation = useMutation({
+    mutationFn: redeemCode,
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["me"] });
+    },
+  });
 
   return (
     <>
@@ -68,6 +101,7 @@ const AccountPage = () => {
             <Box>
               <Box
                 component="img"
+                src={god.image}
                 sx={avatarSx(darkTheme.palette.rank[god.rank])}
               ></Box>
             </Box>
@@ -76,88 +110,115 @@ const AccountPage = () => {
               {god.name[0]}
             </Box>
           )}
-        </Box>
-        <Box sx={rankSx}>
-          God rank {god.rank} {god.honoraryCouncil ? "(Honorary Council)" : ""}
-        </Box>
-        <Box sx={godNameSx(darkTheme.palette.rank[god.rank])}>{god.name}</Box>
-        <Box sx={ownerSx}>{god.fullTitle}</Box>
-        {editingBio ? (
-          <>
-            <TextField multiline minRows={4} fullWidth></TextField>
-            <Button>Save</Button>
-            <Button onClick={setEditingBio(false)}>Cancel</Button>
-          </>
-        ) : (
-          <>
-            <Box sx={bioSx}>{god.bio ? god.bio : "No bio yet."}</Box>
-            <Button onClick={setEditingBio(true)}>Edit bio</Button>
-          </>
-        )}
-        <Button onClick={logout}>Log out</Button>
-      </Box>
-      <Box sx={mainSx}>
-        <Box sx={sectionSx}>
-          <Box sx={headingSx}>Your stats!</Box>
-          <Box sx={statGridSx}>
-            <Box sx={statSx}>
-              <Box sx={statNumberSx}>{universes}</Box>
-              <Box sx={statLabelSx}>Universes</Box>
-            </Box>
-            <Box sx={statSx}>
-              <Box sx={statNumberSx}>{galaxies}</Box>
-              <Box sx={statLabelSx}>Galaxies</Box>
-            </Box>
-            <Box sx={statSx}>
-              <Box sx={statNumberSx}>{systems}</Box>
-              <Box sx={statLabelSx}>Systems</Box>
-            </Box>
-            <Box sx={statSx}>
-              <Box sx={statNumberSx}>{watching}</Box>
-              <Box sx={statLabelSx}>Universes in watchlist</Box>
-            </Box>
-            <Box sx={statSx}>
-              <Box sx={statNumberSx}>{comments}</Box>
-              <Box sx={statLabelSx}>Comments</Box>
-            </Box>
-            <Box sx={statSx}>
-              <Box sx={statNumberSx}>{events}</Box>
-              <Box sx={statLabelSx}>Events</Box>
-            </Box>
+          <Box sx={rankSx}>
+            God rank {god.rank}{" "}
+            {god.honoraryCouncil ? "(Honorary Council)" : ""}
           </Box>
-          <Box sx={linksSx}>
-            <Button component={Link} to={"/"}>
-              My universes
-            </Button>
-            <Button component={Link} to={"/account/watchlist"}>
-              Watchlist
-            </Button>
-          </Box>
+          <Box sx={godNameSx(darkTheme.palette.rank[god.rank])}>{god.name}</Box>
+          <Box sx={ownerSx}>{god.fullTitle}</Box>
+          {editingBio ? (
+            <>
+              <TextField
+                multiline
+                minRows={4}
+                fullWidth
+                value={bio}
+                onChange={(e) => setBio(e.target.value)}
+              ></TextField>
+              <Button onClick={() => bioMutation.mutate({ bio: bio })}>
+                Save
+              </Button>
+              <Button onClick={() => setEditingBio(false)}>Cancel</Button>
+            </>
+          ) : (
+            <>
+              <Box sx={bioSx}>{god.bio ? god.bio : "No bio yet."}</Box>
+              <Button onClick={() => setEditingBio(true)}>Edit bio</Button>
+            </>
+          )}
+          <Button onClick={logout}>Log out</Button>
         </Box>
-        <Box sx={sectionSx}>
-          <Box sx={headingSx}>Account</Box>
-          <Box sx={rowSx}>Username: {god.username}</Box>
-          <Box sx={rowSx}>
-            Password: *******
-            <Button onClick={setChangingPassword(true)}>Change</Button>
-          </Box>
-          {changingPassword ? <PasswordForm></PasswordForm> : null}
-        </Box>
-        {canWrite ? null : (
+        <Box sx={mainSx}>
           <Box sx={sectionSx}>
-            <Box sx={headingSx}>Redeem a code</Box>
-            <TextField label="Code"></TextField>
-            <Button>Redeem</Button>
+            <Box sx={headingSx}>Your stats!</Box>
+            <Box sx={statGridSx}>
+              <Box sx={statSx}>
+                <Box sx={statNumberSx}>{universes.length}</Box>
+                <Box sx={statLabelSx}>Universes</Box>
+              </Box>
+              <Box sx={statSx}>
+                <Box sx={statNumberSx}>{galaxies}</Box>
+                <Box sx={statLabelSx}>Galaxies</Box>
+              </Box>
+              <Box sx={statSx}>
+                <Box sx={statNumberSx}>{systems}</Box>
+                <Box sx={statLabelSx}>Systems</Box>
+              </Box>
+              <Box sx={statSx}>
+                <Box sx={statNumberSx}>{watching}</Box>
+                <Box sx={statLabelSx}>Universes in watchlist</Box>
+              </Box>
+              <Box sx={statSx}>
+                <Box sx={statNumberSx}>{comments}</Box>
+                <Box sx={statLabelSx}>Comments</Box>
+              </Box>
+              <Box sx={statSx}>
+                <Box sx={statNumberSx}>{events.length}</Box>
+                <Box sx={statLabelSx}>Events</Box>
+              </Box>
+            </Box>
+            <Box sx={linksSx}>
+              <Button component={Link} to={"/account/universes"}>
+                My universes
+              </Button>
+              <Button component={Link} to={"/watchlist"}>
+                Watchlist
+              </Button>
+            </Box>
           </Box>
-        )}
-        <Box sx={sectionSx}>
-          <Box sx={headingSx}>Settings</Box>
-          <Box sx={rowSx}>
-            Multiverse view:{" "}
-            <ToggleButtonGroup>
-              <ToggleButton value="detailed">Detailed</ToggleButton>
-              <ToggleButton value="compact">Compact</ToggleButton>
-            </ToggleButtonGroup>
+          <Box sx={sectionSx}>
+            <Box sx={headingSx}>Account</Box>
+            <Box sx={rowSx}>Username: {god.username}</Box>
+            <Box sx={rowSx}>
+              Password: *******
+              <Button onClick={() => setChangingPassword(true)}>Change</Button>
+            </Box>
+            {changingPassword ? <PasswordForm></PasswordForm> : null}
+          </Box>
+          {canWrite ? null : (
+            <Box sx={sectionSx}>
+              <Box sx={headingSx}>Redeem a code</Box>
+              <TextField
+                label="Code"
+                value={code}
+                onChange={(e) => setCode(e.target.value)}
+              ></TextField>
+              <Button onClick={() => redeemMutation.mutate(code)}>
+                Redeem
+              </Button>
+              {redeemMutation.error ? (
+                <Alert severity="error">{redeemMutation.error.message}</Alert>
+              ) : null}
+            </Box>
+          )}
+          <Box sx={sectionSx}>
+            <Box sx={headingSx}>Settings</Box>
+            <Box sx={rowSx}>
+              Multiverse view:{" "}
+              <ToggleButtonGroup
+                value={view}
+                exclusive
+                onChange={(e, value) => {
+                  if (value) {
+                    setView(value);
+                    localStorage.setItem("defaultView", value);
+                  }
+                }}
+              >
+                <ToggleButton value="detailed">Detailed</ToggleButton>
+                <ToggleButton value="compact">Compact</ToggleButton>
+              </ToggleButtonGroup>
+            </Box>
           </Box>
         </Box>
       </Box>

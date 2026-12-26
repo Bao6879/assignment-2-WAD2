@@ -90,3 +90,8 @@ export async function refreshAll(queryClient, refetchType) {
     }),
   ]);
 }
+
+export function getView(searchParams) {
+  const view = searchParams.get("view");
+  return view || localStorage.getItem("defaultView") || "detailed";
+}

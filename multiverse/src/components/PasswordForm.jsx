@@ -1,6 +1,15 @@
-import { TextField } from "@mui/material";
+import { TextField, Button, Typography } from "@mui/material";
+import { useMutation } from "@tanstack/react-query";
+import { useState } from "react";
+import { updateMe } from "../../api/helper";
 
 const PasswordForm = () => {
+  const [password, setPassword] = useState("");
+  const [current, setCurrent] = useState("");
+  const [confirm, setConfirm] = useState("");
+  const [message, setMessage] = useState("");
+  const [fieldErrors, setFieldErrors] = useState({});
+
   const rules = [
     { label: "8+ characters", test: (s) => s.length >= 8 },
     { label: "a number", test: (s) => /[0-9]/.test(s) },
@@ -11,6 +20,10 @@ const PasswordForm = () => {
       test: (s) => /[!@#$%^&*()_+~`|}{:;?><,./-]/.test(s),
     },
   ];
+
+  const mutation = useMutation({
+    mutationFn: updateMe,
+  });
 
   const ruleLines = [];
   for (let i in rules) {
@@ -24,36 +37,28 @@ const PasswordForm = () => {
   }
 
   async function handleSubmit() {
-    e.preventDefault();
     setMessage("");
-    if (signupMode) {
-      for (let i in rules) {
-        if (!rules[i].test(password)) {
-          setMessage("Password needs to be STRONGER!");
-          return;
-        }
-      }
-      if (password !== passwordAgain) {
-        setMessage("Passwords do not match!");
+    setFieldErrors({});
+    for (let i in rules) {
+      if (!rules[i].test(password)) {
+        setMessage("Password needs to be STRONGER!");
         return;
       }
     }
+    if (password !== confirm) {
+      setMessage("Passwords do not match!");
+      return;
+    }
     setFieldErrors({});
     try {
-      if (signupMode) {
-        await context.signupMutation.mutateAsync({
-          username,
-          password,
-          name,
-          fullTitle,
-          secretCode,
-        });
-      } else {
-        await context.loginMutation.mutateAsync({
-          username,
-          password,
-        });
-      }
+      await mutation.mutateAsync({
+        currentPassword: current,
+        newPassword: password,
+      });
+      setMessage("Password changed!");
+      setConfirm("");
+      setCurrent("");
+      setPassword("");
     } catch (error) {
       if (error.data && error.data.errors) setFieldErrors(error.data.errors);
       else setMessage(error.message);
@@ -62,11 +67,29 @@ const PasswordForm = () => {
 
   return (
     <>
-      <TextField type="password" label="Current"></TextField>
-      <TextField type="password" label="New"></TextField>
+      <TextField
+        type="password"
+        label="Current"
+        value={current}
+        helperText={fieldErrors.currentPassword}
+        onChange={(e) => setCurrent(e.target.value)}
+      ></TextField>
+      <TextField
+        type="password"
+        label="New"
+        value={password}
+        helperText={fieldErrors.password}
+        onChange={(e) => setPassword(e.target.value)}
+      ></TextField>
       {ruleLines}
-      <TextField type="password" label="Confirm"></TextField>
-      <Button variant="contained" onClick={() => handleSubmit()}>
+      <TextField
+        type="password"
+        label="Confirm"
+        value={confirm}
+        onChange={(e) => setConfirm(e.target.value)}
+      ></TextField>
+      {message}
+      <Button variant="contained" onClick={handleSubmit}>
         Change
       </Button>
     </>

@@ -14,7 +14,7 @@ import {
 } from "../aiCSS/multiversePage";
 import SearchIcon from "@mui/icons-material/Search";
 import FilterAltIcon from "@mui/icons-material/FilterAlt";
-import { setParam } from "../utils";
+import { getView, setParam } from "../utils";
 
 const Header = () => {
   const context = useContext(AuthContext);
@@ -25,7 +25,7 @@ const Header = () => {
 
   const urlName = searchParams.get("name") ? searchParams.get("name") : "";
   const [text, setText] = useState(urlName);
-  const view = searchParams.get("view");
+  const view = getView(searchParams);
   useEffect(() => {
     setText(urlName);
   }, [urlName]);

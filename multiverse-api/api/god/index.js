@@ -18,7 +18,7 @@ router.get("/me", authenticate, async (req, res) => {
 });
 
 router.get("/me/stats", authenticate, async (req, res) => {
-  const comments = await Comment.countDocuments({ author: req.user._id });
+  const comments = await Comment.countDocuments({ authorId: req.user._id });
   return res.status(200).json({ comments: comments });
 });
 

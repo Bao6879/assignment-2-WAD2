@@ -33,3 +33,7 @@ Added all the pages except for the comment related and account related ones. Uni
 ### 25/12/2026:
 
 Added forms for creating, deleting, and editing universes, galaxies, star systems, and celestial objects.
+
+### 26/12/2026:
+
+Added the watchlist page and account page.
