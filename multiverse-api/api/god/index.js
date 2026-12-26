@@ -1,6 +1,7 @@
 import express from "express";
 import God from "./godModel";
 import jwt from "jsonwebtoken";
+import Comment from "../comment/commentModel";
 import { hasWriteAccess } from "../../authenticate/permissions";
 import authenticate from "../../authenticate";
 
@@ -16,6 +17,11 @@ router.get("/me", authenticate, async (req, res) => {
   res.status(200).json({ god: req.user, canWrite: hasWriteAccess(req.user) });
 });
 
+router.get("/me/stats", authenticate, async (req, res) => {
+  const comments = await Comment.countDocuments({ author: req.user._id });
+  return res.status(200).json({ comments: comments });
+});
+
 router.get("/:id", async (req, res) => {
   const god = await God.findById(req.params.id);
   if (!god)
@@ -23,6 +29,28 @@ router.get("/:id", async (req, res) => {
       .status(404)
       .json({ code: 404, msg: "Unable to find specified God" });
   res.status(200).json(god);
+});
+
+router.put("/me", authenticate, async (req, res) => {
+  const { bio, newPassword, currentPassword } = req.body;
+  if (typeof bio === "string") {
+    req.user.bio = bio;
+    await req.user.save();
+    res.status(200).json({ god: req.user });
+  } else if (newPassword) {
+    const god = await God.findById(req.user._id).select("+password");
+    if (await god.comparePassword(currentPassword)) {
+      god.password = newPassword;
+      await god.save();
+      res.status(200).json({ god: req.user });
+    } else {
+      res.status(400).json({
+        code: 400,
+        msg: "Current password is incorrect",
+        errors: { currentPassword: "Wrong password" },
+      });
+    }
+  }
 });
 
 router.post("/signup", async (req, res) => {

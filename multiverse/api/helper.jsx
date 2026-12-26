@@ -155,3 +155,15 @@ export async function setNotify(universeId, notify) {
 export async function removeFromWatchlist(universeId) {
   return request("DELETE", "/universes/list/" + universeId);
 }
+
+export async function updateMe(fields) {
+  return request("PUT", "/users/me", fields);
+}
+
+export async function getMyStats() {
+  return request("GET", "/god/me/stats");
+}
+
+export async function redeemCode(secretCode) {
+  return request("POST", "/gods/me/redeem", secretCode);
+}

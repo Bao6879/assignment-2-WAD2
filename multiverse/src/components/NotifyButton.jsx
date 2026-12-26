@@ -24,7 +24,7 @@ const NotifyButton = ({ universeId }) => {
         watchlistContext.toggleNotify(universeId);
       }}
     >
-      {notified ? <NotificationsOff /> : <NotificationsActive />}
+      {notified ? <NotificationsActive /> : <NotificationsOff />}
     </IconButton>
   );
 };
