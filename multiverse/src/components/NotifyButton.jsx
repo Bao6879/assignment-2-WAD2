@@ -9,6 +9,11 @@ const NotifyButton = ({ universeId }) => {
   const watchlistContext = useContext(WatchlistContext);
 
   const isAuthenticated = authContext.isAuthenticated;
+  const watchlist = watchlistContext.watchlist;
+
+  let notified = false;
+  for (let i in watchlist)
+    if (watchlist[i]._id === universeId) notified = watchlist[i].notify;
 
   if (!isAuthenticated) return null;
   return (
@@ -19,11 +24,7 @@ const NotifyButton = ({ universeId }) => {
         watchlistContext.toggleNotify(universeId);
       }}
     >
-      {watchlistContext.isWatched(universeId) ? (
-        <NotificationsOff />
-      ) : (
-        <NotificationsActive />
-      )}
+      {notified ? <NotificationsOff /> : <NotificationsActive />}
     </IconButton>
   );
 };

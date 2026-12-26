@@ -77,7 +77,7 @@ const UniverseCard = ({
           </Box>
         </Box>
         <WatchButton universeId={_id}></WatchButton>
-        <NotifyButton universeId={_id}></NotifyButton>
+        {showNotify ? <NotifyButton universeId={_id}></NotifyButton> : null}
         <Box sx={constsSx}>
           {physicalConstants.map((k) => {
             const kind = ratioKind(k.value, realValue[k.name]);
@@ -123,7 +123,7 @@ const UniverseCard = ({
       <Box sx={tileSimSx}>Simulation here</Box>
       <Box sx={tileBodySx}>
         <WatchButton universeId={_id}></WatchButton>
-        <NotifyButton universeId={_id}></NotifyButton>
+        {showNotify ? <NotifyButton universeId={_id}></NotifyButton> : null}
         <Typography variant="h3" sx={{ fontSize: 16, m: "0 0 2px" }}>
           {name}
         </Typography>

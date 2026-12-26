@@ -20,9 +20,9 @@ const WatchButton = ({ universeId }) => {
       }}
     >
       {watchlistContext.isWatched(universeId) ? (
-        <VisibilityOff />
-      ) : (
         <Visibility />
+      ) : (
+        <VisibilityOff />
       )}
     </IconButton>
   );

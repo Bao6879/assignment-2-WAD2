@@ -15,6 +15,7 @@ import Background from "./components/Background";
 import NotFound from "./pages/NotFound";
 import "./App.css";
 import MyUniversesPage from "./pages/MyUniversesPage";
+import WatchlistPage from "./pages/WatchlistPage";
 import WatchlistContextProvider from "./contexts/watchlistContext";
 const App = () => {
   return (
@@ -38,10 +39,7 @@ const App = () => {
             <Route element={<ProtectedRoutes />}>
               <Route path="/account" element={<NotFound />} />
               <Route path="/account/universes" element={<MyUniversesPage />} />
-              <Route
-                path="/watchlist"
-                element={<NotFound title="Actually nothing" />}
-              />
+              <Route path="/watchlist" element={<WatchlistPage />} />
             </Route>
             <Route path="*" element={<NotFound />} />
           </Routes>

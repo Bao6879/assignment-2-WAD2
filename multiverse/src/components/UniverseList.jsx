@@ -2,7 +2,13 @@ import { Box } from "@mui/material";
 import UniverseCard from "./UniverseCard";
 import { gridSx } from "../aiCSS/universeCard";
 
-const UniverseList = ({ universes, registry, view, emptyMessage }) => {
+const UniverseList = ({
+  universes,
+  registry,
+  view,
+  emptyMessage,
+  showNotify,
+}) => {
   return universes.length === 0 ? (
     <p>{emptyMessage}</p>
   ) : view === "compact" ? (
@@ -14,7 +20,14 @@ const UniverseList = ({ universes, registry, view, emptyMessage }) => {
             number = i + 1;
             break;
           }
-        return <UniverseCard {...u} view={view} number={number} />;
+        return (
+          <UniverseCard
+            {...u}
+            view={view}
+            number={number}
+            showNotify={showNotify}
+          />
+        );
       })}
     </Box>
   ) : (
@@ -26,7 +39,14 @@ const UniverseList = ({ universes, registry, view, emptyMessage }) => {
             number = i + 1;
             break;
           }
-        return <UniverseCard {...u} view={view} number={number} />;
+        return (
+          <UniverseCard
+            {...u}
+            view={view}
+            number={number}
+            showNotify={showNotify}
+          />
+        );
       })}
     </Box>
   );

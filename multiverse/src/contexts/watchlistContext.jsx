@@ -1,4 +1,4 @@
-import { useContext } from "react";
+import { useContext, createContext } from "react";
 import { AuthContext } from "./authContext";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
@@ -8,14 +8,14 @@ import {
   setNotify,
 } from "../../api/helper";
 
-export const WatchlistContext = createContext(null);
+export const WatchlistContext = createContext(null); //eslint-disable-line
 
-const WatchlistContextProvider = ({ props }) => {
+const WatchlistContextProvider = (props) => {
   const authContext = useContext(AuthContext);
 
   const isAuthenticated = authContext.isAuthenticated;
 
-  const { data, error, isPending } = useQuery({
+  const { data, isPending } = useQuery({
     queryKey: ["universes", "watchlist"],
     queryFn: getWatchlist,
     enabled: isAuthenticated,
@@ -27,17 +27,20 @@ const WatchlistContextProvider = ({ props }) => {
 
   const addMutation = useMutation({
     mutationFn: (universeId) => addToWatchlist(universeId),
-    onSuccess: () => queryClent.invalidateQueries(["universes", "watchlist"]),
+    onSuccess: () =>
+      queryClent.invalidateQueries({ queryKey: ["universes", "watchlist"] }),
   });
 
   const removeMutation = useMutation({
     mutationFn: (universeId) => removeFromWatchlist(universeId),
-    onSuccess: () => queryClent.invalidateQueries(["universes", "watchlist"]),
+    onSuccess: () =>
+      queryClent.invalidateQueries({ queryKey: ["universes", "watchlist"] }),
   });
 
   const updateMutation = useMutation({
     mutationFn: (fields) => setNotify(fields.universeId, fields.notify),
-    onSuccess: () => queryClent.invalidateQueries(["universes", "watchlist"]),
+    onSuccess: () =>
+      queryClent.invalidateQueries({ queryKey: ["universes", "watchlist"] }),
   });
 
   function isWatched(id) {

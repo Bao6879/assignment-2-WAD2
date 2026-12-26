@@ -20,6 +20,7 @@ import { formatScientific, getGodStyle } from "../utils";
 import Ruler from "../components/Ruler";
 import darkTheme from "../theme";
 import UniverseTabs from "../components/UniverseTabs";
+import WatchButton from "../components/WatchButton";
 
 const UniversePage = () => {
   const { id } = useParams();
@@ -80,7 +81,7 @@ const UniversePage = () => {
                         Created {formatScientific(universe.creationDate)} A.C.
                       </Box>
                     </Box>
-                    <WatchButton universeId={_id}></WatchButton>
+                    <WatchButton universeId={id}></WatchButton>
                     <Box sx={factsSx}>
                       <Box sx={factSx}>
                         <Box sx={factNumberSx}>{entry.galaxyCount}</Box>
