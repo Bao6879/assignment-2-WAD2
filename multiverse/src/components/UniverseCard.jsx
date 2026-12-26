@@ -72,9 +72,7 @@ const UniverseCard = ({
           >
             Status: {status}
           </Box>
-          <Box sx={chipSx}>
-            Created {formatScientific(creationDate)} years after the Creation
-          </Box>
+          <Box sx={chipSx}>Created {formatScientific(creationDate)} AC</Box>
         </Box>
         <WatchButton universeId={_id}></WatchButton>
         {showNotify ? <NotifyButton universeId={_id}></NotifyButton> : null}

@@ -79,7 +79,7 @@ const UniversePage = () => {
                         {universe.status}
                       </Box>
                       <Box sx={chipSx}>
-                        Created {formatScientific(universe.creationDate)} A.C.
+                        Created {formatScientific(universe.creationDate)} AC
                       </Box>
                     </Box>
                     <WatchButton universeId={id}></WatchButton>

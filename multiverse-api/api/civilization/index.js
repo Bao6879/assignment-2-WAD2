@@ -4,7 +4,7 @@ import StarSystem from "../starSystem/starSystemModel";
 import Galaxy from "../galaxy/galaxyModel";
 import { escapeCharacters } from "../utils";
 
-const router = express.Router(); // eslint-disable-line
+const router = express.Router();
 
 router.get("/", async (req, res) => {
   const filters = {};

@@ -4,15 +4,16 @@ import { STAR_COLOR } from "./aiCSS/galaxyPage";
 
 export function formatScientific(number) {
   let num = parseFloat(number);
-  if (num >= 1e18) return (num / 1e18).toFixed(2) + " Quintillion";
-  else if (num >= 1e15) return (num / 1e15).toFixed(2) + " Quadrillion";
-  else if (num >= 1e12) return (num / 1e12).toFixed(2) + " Trillion";
-  else if (num >= 1e9) return (num / 1e9).toFixed(2) + " Billion";
-  else if (num >= 1e6) return (num / 1e6).toFixed(2) + " Million";
-  else if (num >= 1e3) return (num / 1e3).toFixed(2) + " Thousand";
-  else if (num >= 1) return num.toFixed(2);
-  else if (num * 1000 >= 1) return num.toFixed(3);
-  else return num.toExponential(2);
+  if (num === 0) return "0";
+  if (num >= 1e18) return Number((num / 1e18).toFixed(2)) + " Quintillion";
+  else if (num >= 1e15) return Number((num / 1e15).toFixed(2)) + " Quadrillion";
+  else if (num >= 1e12) return Number((num / 1e12).toFixed(2)) + " Trillion";
+  else if (num >= 1e9) return Number((num / 1e9).toFixed(2)) + " Billion";
+  else if (num >= 1e6) return Number((num / 1e6).toFixed(2)) + " Million";
+  else if (num >= 1e3) return Number((num / 1e3).toFixed(2)) + " Thousand";
+  else if (num >= 1) return Number(num.toFixed(2));
+  else if (num * 1000 >= 1) return Number(num.toFixed(3));
+  else return Number(num.toExponential(2));
 }
 
 export function romanTier(number) {

@@ -151,3 +151,5 @@ Did it. The ability to comment, likes, dislikes,... Bro tic-tacs are so good as 
 Phase 12. Essentially clean up and polish. 13 is the same, but bigger.
 
 Fixed a duplicate query bug in utils of the API side, and also fixing stuff lint pointed out. Also finally updated the html lol.
+
+The weird looking numbers and chip in universe page is finally fixed.
