@@ -1,10 +1,18 @@
-import { Box, Button, Paper, TextField, Typography } from "@mui/material";
+import {
+  Autocomplete,
+  Box,
+  Button,
+  Paper,
+  TextField,
+  Typography,
+} from "@mui/material";
 import { Link } from "react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   addComment,
   dislikeComment,
   getComments,
+  getGods,
   likeComment,
 } from "../../api/helper";
 import QueryWrapper from "./QueryWrapper";
@@ -16,6 +24,7 @@ import {
   composerSx,
   dateSx,
   headSx,
+  mentionSx,
   noteSx,
   postSx,
   replySx,
@@ -23,7 +32,7 @@ import {
   threadSx,
   titleSx,
 } from "../aiCSS/comment";
-import { getGodStyle } from "../utils";
+import { getGodStyle, getHandle } from "../utils";
 
 const CommentSection = ({ targetKind, targetId }) => {
   const [body, setBody] = useState("");
@@ -40,10 +49,17 @@ const CommentSection = ({ targetKind, targetId }) => {
     queryFn: () => getComments(targetKind, targetId),
   });
 
+  const { data } = useQuery({
+    queryKey: ["gods", {}],
+    queryFn: () => getGods(),
+  });
+
   const addMutation = useMutation({
     mutationFn: addComment,
     onSuccess: () => {
       setBody("");
+      setMentions([]);
+      setReplyTo(null);
       queryClient.invalidateQueries({
         queryKey: ["comments", targetKind, targetId],
       });
@@ -77,7 +93,7 @@ const CommentSection = ({ targetKind, targetId }) => {
           size="small"
           disabled={!isAuthenticated}
           variant={liked ? "contained" : "text"}
-          onClick={() => likeMutation.mutate(c)}
+          onClick={() => likeMutation.mutate(c._id)}
         >
           Like {c.likes.length}
         </Button>
@@ -85,7 +101,7 @@ const CommentSection = ({ targetKind, targetId }) => {
           size="small"
           disabled={!isAuthenticated}
           variant={disliked ? "contained" : "text"}
-          onClick={() => dislikeMutation.mutate(c)}
+          onClick={() => dislikeMutation.mutate(c._id)}
         >
           Dislike {c.dislikes.length}
         </Button>
@@ -101,16 +117,15 @@ const CommentSection = ({ targetKind, targetId }) => {
   }
 
   function handlePost() {
+    const handles = [];
+    for (let i in mentions) handles.push(getHandle(mentions[i].fullTitle));
     addMutation.mutate({
       targetKind,
       targetId,
       body,
       parentId: replyTo ? replyTo._id : null,
-      mentions: mentions,
+      mentions: handles,
     });
-    setBody("");
-    setMentions([]);
-    setReplyTo(null);
   }
 
   return (
@@ -128,7 +143,7 @@ const CommentSection = ({ targetKind, targetId }) => {
               <Box sx={composerSx}>
                 {replyTo ? (
                   <Box>
-                    Replying to {replyTo.name}
+                    Replying to {replyTo.authorId.name}
                     <Button
                       onClick={() => {
                         setReplyTo(null);
@@ -149,12 +164,24 @@ const CommentSection = ({ targetKind, targetId }) => {
                 {addMutation.isError ? (
                   <Typography>{addMutation.error.message}</Typography>
                 ) : null}
+                <Autocomplete
+                  multiple
+                  options={data || []}
+                  value={mentions}
+                  onChange={(e, list) => setMentions(list)}
+                  getOptionLabel={(god) => god.fullTitle}
+                  renderInput={(params) => (
+                    <TextField {...params} label="Gods" />
+                  )}
+                ></Autocomplete>
                 <Button sx={postSx} onClick={handlePost}>
                   Post
                 </Button>
               </Box>
             ) : (
-              <Link to="/login">Login to post stuff bruv</Link>
+              <Button component={Link} to="/login">
+                Login to post stuff bruv
+              </Button>
             )}
             {threads.map((thread) => {
               return (
@@ -171,6 +198,16 @@ const CommentSection = ({ targetKind, targetId }) => {
                     </Box>
                   </Box>
                   <Box sx={bodySx}>{thread.body}</Box>
+                  <Box sx={mentionSx}>
+                    {thread.mentions.length > 0
+                      ? thread.mentions.map(
+                          (mention, i) =>
+                            "@" +
+                            mention +
+                            (i === thread.mentions.length - 1 ? "" : ", "),
+                        )
+                      : null}
+                  </Box>
                   {actions(thread)}
                   {thread.children.map((comment) => {
                     let parent = thread.authorId.name;
@@ -187,13 +224,25 @@ const CommentSection = ({ targetKind, targetId }) => {
                             comment.authorId.honoraryCouncil,
                           )}
                           <Box sx={dateSx}>
-                            {new Date(thread.createdAt).toLocaleDateString(
+                            {new Date(comment.createdAt).toLocaleDateString(
                               "en-IE",
                             )}
                           </Box>
                         </Box>
                         <Box sx={noteSx}>Replying to {parent}</Box>
                         <Box sx={bodySx}>{comment.body}</Box>
+                        <Box sx={mentionSx}>
+                          {comment.mentions.length > 0
+                            ? comment.mentions.map(
+                                (mention, i) =>
+                                  "@" +
+                                  mention +
+                                  (i === comment.mentions.length - 1
+                                    ? ""
+                                    : ", "),
+                              )
+                            : null}
+                        </Box>
                         {actions(comment)}
                       </Box>
                     );

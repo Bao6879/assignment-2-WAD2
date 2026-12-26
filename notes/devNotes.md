@@ -141,3 +141,9 @@ It's 12, so it's 26th, theoretically. Forgot to say merry christmas btw. Probabl
 In the flow state.
 
 Did the rest. Did phase 10, essentially. 1h51m vs 5h estimate. Phase 10 was just the watchlist stuff and the account page. Simple enough.
+
+It's a small phase, phase 11. Phase 12 (internally) was moved into phase 14, so the next phase 12 externally is actually phase 13 internally.
+
+Just comments and stuff, after all. I'll get Claude to generate some stuff so it looks like there's stuff in it, at least.
+
+Did it. The ability to comment, likes, dislikes,... Bro tic-tacs are so good as a temporary snack, this is really allowing me to keep going. Took about 2h against a 4h estimate.

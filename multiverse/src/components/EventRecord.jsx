@@ -17,6 +17,9 @@ import {
   tierSx,
 } from "../aiCSS/registry";
 import Sigil from "./Sigil";
+import { useQuery } from "@tanstack/react-query";
+import { getComments } from "../../api/helper";
+import CommentSection from "./CommentSection";
 
 const EventRecord = ({
   event,
@@ -30,6 +33,17 @@ const EventRecord = ({
   const universe = universeById[event.universeId];
   let tab = searchParams.get("tab") || "record";
 
+  const { data } = useQuery({
+    queryKey: ["comments", "event", event._id],
+    queryFn: () => getComments("event", event._id),
+  });
+
+  const threads = Object.values(data || {});
+  let totalComments = 0;
+  for (let i = 0; i < threads.length; i++) {
+    totalComments += threads[i].children.length + 1;
+  }
+
   return (
     <Box>
       <Tabs
@@ -40,6 +54,10 @@ const EventRecord = ({
       >
         <Tab value={"record"} label="Record"></Tab>
         <Tab value={"involved"} label="Involved"></Tab>
+        <Tab
+          value={"comments"}
+          label={"Comments (" + totalComments + ")"}
+        ></Tab>
       </Tabs>
       <Box sx={bodySx}>
         <Box sx={headSx}>
@@ -78,6 +96,12 @@ const EventRecord = ({
               </Box>
             </Box>
           </Box>
+        ) : tab === "comments" ? (
+          <CommentSection
+            targetKind={"event"}
+            targetId={event._id}
+            key={event._id}
+          ></CommentSection>
         ) : (
           <Box>
             <Box sx={subHeadSx}> Civilizations </Box>

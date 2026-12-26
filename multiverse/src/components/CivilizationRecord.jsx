@@ -17,6 +17,9 @@ import {
 } from "../aiCSS/registry";
 import Sigil from "./Sigil";
 import { avgSx, barSx, markSx, trackSx } from "../aiCSS/ruler";
+import { useQuery } from "@tanstack/react-query";
+import { getComments } from "../../api/helper";
+import CommentSection from "./CommentSection";
 
 const CivilizationRecord = ({
   civilization,
@@ -31,6 +34,17 @@ const CivilizationRecord = ({
   const system = systemById[civilization.homeSystemId];
   const galaxy = system ? galaxyById[system.galaxyId] : undefined;
   const universe = galaxy ? universeById[galaxy.universeId] : undefined;
+
+  const { data } = useQuery({
+    queryKey: ["comments", "civilization", civilization._id],
+    queryFn: () => getComments("civilization", civilization._id),
+  });
+
+  const threads = Object.values(data || {});
+  let totalComments = 0;
+  for (let i = 0; i < threads.length; i++) {
+    totalComments += threads[i].children.length + 1;
+  }
 
   const mine = [];
   for (let i in events) {
@@ -69,6 +83,10 @@ const CivilizationRecord = ({
         <Tab value={"record"} label="Record"></Tab>
         <Tab value={"territory"} label="Territory"></Tab>
         <Tab value={"events"} label="Events"></Tab>
+        <Tab
+          value={"comments"}
+          label={"Comments (" + totalComments + ")"}
+        ></Tab>
       </Tabs>
       <Box sx={bodySx}>
         <Box sx={headSx}>
@@ -130,6 +148,12 @@ const CivilizationRecord = ({
               </Box>
             </Box>
           </Box>
+        ) : tab === "comments" ? (
+          <CommentSection
+            targetKind={"civilization"}
+            targetId={civilization._id}
+            key={civilization._id}
+          ></CommentSection>
         ) : tab === "territory" ? (
           civilization.territory.length === 0 ? (
             "No conquered territory"

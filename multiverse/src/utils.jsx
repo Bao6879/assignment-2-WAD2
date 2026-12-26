@@ -95,3 +95,28 @@ export function getView(searchParams) {
   const view = searchParams.get("view");
   return view || localStorage.getItem("defaultView") || "detailed";
 }
+
+export function getHandle(title) {
+  let ret = "";
+  title = title.toLowerCase();
+  let i = title.length - 1;
+  while (
+    !(
+      (title[i] >= "a" && title[i] <= "z") ||
+      (title[i] >= "0" && title[i] <= "9")
+    )
+  ) {
+    i--;
+    if (i < 0) break;
+  }
+  while (
+    (title[i] >= "a" && title[i] <= "z") ||
+    (title[i] >= "0" && title[i] <= "9")
+  ) {
+    ret = title[i] + ret;
+    i--;
+    if (i < 0) break;
+  }
+  if (ret === "") return "LiterallyNotPossible";
+  return ret;
+}
