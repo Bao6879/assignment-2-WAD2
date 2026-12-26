@@ -4,6 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { getUniverses } from "../../api/helper";
 import UniverseList from "../components/UniverseList";
 import QueryWrapper from "../components/QueryWrapper";
+import Loading from "../components/Loading";
 
 const WatchlistPage = () => {
   const watchlistContext = useContext(WatchlistContext);
@@ -18,7 +19,7 @@ const WatchlistPage = () => {
     <QueryWrapper query={allQuery}>
       {(registry) =>
         isLoading ? (
-          <p>Loading...</p>
+          <Loading></Loading>
         ) : (
           <UniverseList
             universes={watchlist}

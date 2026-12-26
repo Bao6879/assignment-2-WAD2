@@ -153,3 +153,5 @@ Phase 12. Essentially clean up and polish. 13 is the same, but bigger.
 Fixed a duplicate query bug in utils of the API side, and also fixing stuff lint pointed out. Also finally updated the html lol.
 
 The weird looking numbers and chip in universe page is finally fixed.
+
+Cleaned up flickering, added a proper loading page. Nice styling for not found and error should come soon. Very nice that Claude made me code in the integrity-supported way that it did, since now it's mostly just all done and small fixes.

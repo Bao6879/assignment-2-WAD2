@@ -31,8 +31,9 @@ import PageBackerAddon from "../components/PageBackerAddon";
 import FilterChips from "../components/FilterChips";
 import SplitLayout from "../components/SplitLayout";
 import { useSearchParams } from "react-router";
-import { useQuery } from "@tanstack/react-query";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import CivRecord from "../components/CivilizationRecord";
+import Loading from "../components/Loading";
 
 const CivilizationPage = () => {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -49,6 +50,7 @@ const CivilizationPage = () => {
   const shownQuery = useQuery({
     queryKey: ["civilizations", filters],
     queryFn: () => getCivilizations(filters),
+    placeholderData: keepPreviousData,
   });
 
   const civilizationsQuery = useQuery({
@@ -138,6 +140,14 @@ const CivilizationPage = () => {
   return (
     <QueryWrapper query={shownQuery}>
       {(shown) => {
+        if (
+          civilizationsQuery.isLoading ||
+          galaxiesQuery.isLoading ||
+          universesQuery.isLoading ||
+          systemsQuery.isLoading ||
+          eventsQuery.isLoading
+        )
+          return <Loading></Loading>;
         const name = (searchParams.get("name") || "").toLowerCase();
         const status = (searchParams.get("status") || "").toLowerCase();
         const tmp = [];
@@ -299,7 +309,7 @@ const CivilizationPage = () => {
               <FilterChips chips={chips}></FilterChips>
             </Box>
             <SplitLayout
-              list={rows.length > 0 ? rows : "No civilizations matches"}
+              list={rows.length > 0 ? rows : "No civilizations match"}
               record={
                 selected ? (
                   <CivRecord

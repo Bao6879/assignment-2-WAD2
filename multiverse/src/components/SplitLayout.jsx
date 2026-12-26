@@ -5,7 +5,7 @@ const SplitLayout = ({ list, record }) => {
   return (
     <Box sx={splitSx}>
       <Box>{list}</Box>
-      <Paper sx={panelSx}>{record}</Paper>
+      {record ? <Paper sx={panelSx}>{record}</Paper> : null}
     </Box>
   );
 };

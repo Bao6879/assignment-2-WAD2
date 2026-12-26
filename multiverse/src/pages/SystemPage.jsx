@@ -74,7 +74,11 @@ const SystemPage = () => {
       {(systems) => (
         <QueryWrapper query={systemQuery}>
           {(system) => {
-            const galaxyName = galaxy ? galaxy.name : "Missing";
+            const galaxyName = galaxy
+              ? galaxy.name
+              : galaxyQuery.isLoading
+                ? "Smt will go here"
+                : "Missing";
             const color =
               universe && universe.godData
                 ? darkTheme.palette.rank[universe.godData.rank]

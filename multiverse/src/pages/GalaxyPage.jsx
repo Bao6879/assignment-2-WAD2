@@ -85,7 +85,11 @@ const GalaxyPage = () => {
       {(galaxy) => (
         <QueryWrapper query={galaxiesQuery}>
           {(galaxies) => {
-            const universeName = universe ? universe.name : "Missing";
+            const universeName = universe
+              ? universe.name
+              : universeQuery.isLoading
+                ? "Smt will go here"
+                : "Missing";
             const color =
               universe && universe.godData
                 ? darkTheme.palette.rank[universe.godData.rank]

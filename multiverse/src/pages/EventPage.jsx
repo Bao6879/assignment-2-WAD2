@@ -31,8 +31,9 @@ import PageBackerAddon from "../components/PageBackerAddon";
 import FilterChips from "../components/FilterChips";
 import SplitLayout from "../components/SplitLayout";
 import { useSearchParams } from "react-router";
-import { useQuery } from "@tanstack/react-query";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import EventRecord from "../components/EventRecord";
+import Loading from "../components/Loading";
 
 const EventPage = () => {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -55,6 +56,7 @@ const EventPage = () => {
   const shownQuery = useQuery({
     queryKey: ["events", filters],
     queryFn: () => getEvents(filters),
+    placeholderData: keepPreviousData,
   });
 
   const civilizationsQuery = useQuery({
@@ -162,6 +164,14 @@ const EventPage = () => {
   return (
     <QueryWrapper query={shownQuery}>
       {(shown) => {
+        if (
+          civilizationsQuery.isLoading ||
+          galaxiesQuery.isLoading ||
+          universesQuery.isLoading ||
+          systemsQuery.isLoading ||
+          godsQuery.isLoading
+        )
+          return <Loading></Loading>;
         switch ((searchParams.get("sort") || "").toLowerCase()) {
           case "tier":
             shown = [...shown].sort((a, b) => a.interestTier - b.interestTier);
@@ -313,7 +323,7 @@ const EventPage = () => {
               <FilterChips chips={chips}></FilterChips>
             </Box>
             <SplitLayout
-              list={rows.length > 0 ? rows : "No events matches"}
+              list={rows.length > 0 ? rows : "No events match"}
               record={
                 selected ? (
                   <EventRecord

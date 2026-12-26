@@ -1,7 +1,7 @@
 import { getView, setParam } from "../utils";
 import { useSearchParams } from "react-router";
 import { getUniverses } from "../../api/helper";
-import { useQuery } from "@tanstack/react-query";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import QueryWrapper from "../components/QueryWrapper";
 import {
   clearSx,
@@ -32,6 +32,7 @@ const MultiversePage = () => {
   const shownQuery = useQuery({
     queryKey: ["universes", filters],
     queryFn: () => getUniverses(filters),
+    placeholderData: keepPreviousData,
   });
 
   const registryQuery = useQuery({
