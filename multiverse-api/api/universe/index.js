@@ -10,7 +10,7 @@ import { escapeCharacters } from "../utils";
 import { canWrite } from "../../authenticate/permissions";
 import authenticate from "../../authenticate";
 
-const router = express.Router(); // eslint-disable-line
+const router = express.Router();
 
 async function universeMatch(filters) {
   return await Universe.aggregate([

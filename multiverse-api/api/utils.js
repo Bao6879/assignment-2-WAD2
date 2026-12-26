@@ -1,5 +1,6 @@
 export function escapeCharacters(str) {
-  return str.replace(/[-\/\\^$*+?.()|[\]{}]/g, "\\$&");
+  if (Array.isArray(str)) str = str[0];
+  return str.replace(/[-/\\^$*+?.()|[\]{}]/g, "\\$&");
 }
 
 export const positiveValidate = {

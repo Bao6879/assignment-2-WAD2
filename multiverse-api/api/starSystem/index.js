@@ -3,7 +3,7 @@ import StarSystem from "./starSystemModel";
 import { canWrite } from "../../authenticate/permissions";
 import authenticate from "../../authenticate";
 
-const router = express.Router(); // eslint-disable-line
+const router = express.Router();
 
 router.get("/", async (req, res) => {
   const filters = {};

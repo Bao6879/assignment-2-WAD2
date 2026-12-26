@@ -5,7 +5,7 @@ import Comment from "../comment/commentModel";
 import { hasWriteAccess } from "../../authenticate/permissions";
 import authenticate from "../../authenticate";
 
-const router = express.Router(); // eslint-disable-line
+const router = express.Router();
 
 // Doesn't list rank 9 (admin)
 router.get("/", async (req, res) => {

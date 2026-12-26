@@ -83,7 +83,7 @@ GodSchema.pre("save", async function () {
       const hash = await bcrypt.hash(this.password, saltRounds);
       this.password = hash;
     } catch (error) {
-      throw new Error(error);
+      throw new Error(error, { cause: error });
     }
   }
 });

@@ -13,6 +13,7 @@ import "./db";
 
 dotenv.config();
 
+// eslint-disable-next-line no-unused-vars
 const errHandler = (err, req, res, next) => {
   if (err.name === "CastError" || err.name === "BSONError") {
     return res.status(400).send({ code: 400, msg: "Invalid ID" });

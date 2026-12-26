@@ -1,4 +1,4 @@
-import { useContext, useState, useEffect } from "react";
+import { useContext, useState } from "react";
 import { useNavigate, Link, useLocation, useSearchParams } from "react-router";
 import { AuthContext } from "../contexts/authContext";
 import darkTheme from "../theme";
@@ -22,13 +22,18 @@ const Header = () => {
   const navigate = useNavigate();
   const pathname = useLocation().pathname;
   const [searchParams, setSearchParams] = useSearchParams();
+  const [savedUrlName, setSavedUrlName] = useState(
+    searchParams.get("name") ? searchParams.get("name") : "",
+  );
 
   const urlName = searchParams.get("name") ? searchParams.get("name") : "";
   const [text, setText] = useState(urlName);
   const view = getView(searchParams);
-  useEffect(() => {
+
+  if (savedUrlName !== urlName) {
+    setSavedUrlName(urlName);
     setText(urlName);
-  }, [urlName]);
+  }
 
   let count = 0;
   if (searchParams.get("status")) count++;

@@ -147,3 +147,7 @@ It's a small phase, phase 11. Phase 12 (internally) was moved into phase 14, so 
 Just comments and stuff, after all. I'll get Claude to generate some stuff so it looks like there's stuff in it, at least.
 
 Did it. The ability to comment, likes, dislikes,... Bro tic-tacs are so good as a temporary snack, this is really allowing me to keep going. Took about 2h against a 4h estimate.
+
+Phase 12. Essentially clean up and polish. 13 is the same, but bigger.
+
+Fixed a duplicate query bug in utils of the API side, and also fixing stuff lint pointed out. Also finally updated the html lol.
