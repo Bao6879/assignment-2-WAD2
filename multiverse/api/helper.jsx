@@ -167,3 +167,19 @@ export async function getMyStats() {
 export async function redeemCode(secretCode) {
   return request("POST", "/gods/me/redeem", { secretCode });
 }
+
+export async function getComments(targetKind, targetId) {
+  return request("GET", "/comments" + toQuery({ targetKind, targetId }));
+}
+
+export async function addComment(fields) {
+  return request("POST", "/comments", fields);
+}
+
+export async function likeComment(id) {
+  return request("PUT", "/comments/" + id + "/like");
+}
+
+export async function dislikeComment(id) {
+  return request("PUT", "/comments/" + id + "/dislike");
+}

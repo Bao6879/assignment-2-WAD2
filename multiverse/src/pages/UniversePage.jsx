@@ -21,6 +21,7 @@ import Ruler from "../components/Ruler";
 import darkTheme from "../theme";
 import UniverseTabs from "../components/UniverseTabs";
 import WatchButton from "../components/WatchButton";
+import CommentSection from "../components/CommentSection";
 
 const UniversePage = () => {
   const { id } = useParams();
@@ -134,6 +135,10 @@ const UniversePage = () => {
                   universe={universe}
                   systemCount={entry.systemCount}
                 ></UniverseTabs>
+                <CommentSection
+                  targetKind="universe"
+                  targetId={id}
+                ></CommentSection>
               </PageBackerAddon>
             );
           }}
