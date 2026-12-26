@@ -15,34 +15,37 @@ import Background from "./components/Background";
 import NotFound from "./pages/NotFound";
 import "./App.css";
 import MyUniversesPage from "./pages/MyUniversesPage";
+import WatchlistContextProvider from "./contexts/watchlistContext";
 const App = () => {
   return (
     <BrowserRouter>
       <AuthContextProvider>
-        <Background />
-        <Header />
-        <Routes>
-          <Route path="/pantheon" element={<PantheonPage />} />
-          <Route path="/pantheon/minor" element={<PantheonPage />} />
-          <Route path="/gods/:id" element={<GodPage />} />
-          <Route path="/" element={<MultiversePage />} />
-          <Route path="/universes/:id" element={<UniversePage />} />
-          <Route path="/galaxies/:id" element={<GalaxyPage />} />
-          <Route path="/systems/:id" element={<SystemPage />} />
-          <Route path="/civilizations" element={<CivilizationPage />} />
-          <Route path="/events" element={<EventPage />} />
-          <Route path="/login" element={<AuthPage />} />
-          <Route path="/signup" element={<AuthPage />} />
-          <Route element={<ProtectedRoutes />}>
-            <Route path="/account" element={<NotFound />} />
-            <Route path="/account/universes" element={<MyUniversesPage />} />
-            <Route
-              path="/watchlist"
-              element={<NotFound title="Actually nothing" />}
-            />
-          </Route>
-          <Route path="*" element={<NotFound />} />
-        </Routes>
+        <WatchlistContextProvider>
+          <Background />
+          <Header />
+          <Routes>
+            <Route path="/pantheon" element={<PantheonPage />} />
+            <Route path="/pantheon/minor" element={<PantheonPage />} />
+            <Route path="/gods/:id" element={<GodPage />} />
+            <Route path="/" element={<MultiversePage />} />
+            <Route path="/universes/:id" element={<UniversePage />} />
+            <Route path="/galaxies/:id" element={<GalaxyPage />} />
+            <Route path="/systems/:id" element={<SystemPage />} />
+            <Route path="/civilizations" element={<CivilizationPage />} />
+            <Route path="/events" element={<EventPage />} />
+            <Route path="/login" element={<AuthPage />} />
+            <Route path="/signup" element={<AuthPage />} />
+            <Route element={<ProtectedRoutes />}>
+              <Route path="/account" element={<NotFound />} />
+              <Route path="/account/universes" element={<MyUniversesPage />} />
+              <Route
+                path="/watchlist"
+                element={<NotFound title="Actually nothing" />}
+              />
+            </Route>
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </WatchlistContextProvider>
       </AuthContextProvider>
     </BrowserRouter>
   );

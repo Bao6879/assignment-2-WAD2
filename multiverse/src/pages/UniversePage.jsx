@@ -80,6 +80,7 @@ const UniversePage = () => {
                         Created {formatScientific(universe.creationDate)} A.C.
                       </Box>
                     </Box>
+                    <WatchButton universeId={_id}></WatchButton>
                     <Box sx={factsSx}>
                       <Box sx={factSx}>
                         <Box sx={factNumberSx}>{entry.galaxyCount}</Box>

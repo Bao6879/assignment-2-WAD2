@@ -139,3 +139,19 @@ export async function updateCelestialObject(id, fields) {
 export async function deleteCelestialObject(id) {
   return request("DELETE", "/celestialObjects/" + id);
 }
+
+export async function getWatchlist() {
+  return request("GET", "/universes/list");
+}
+
+export async function addToWatchlist(universeId) {
+  return request("POST", "/universes/list/", { universeId });
+}
+
+export async function setNotify(universeId, notify) {
+  return request("PUT", "/universes/list/" + universeId, { notify });
+}
+
+export async function removeFromWatchlist(universeId) {
+  return request("DELETE", "/universes/list/" + universeId);
+}

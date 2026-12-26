@@ -23,6 +23,8 @@ import {
   tileMetaSx,
 } from "../aiCSS/universeCard";
 import darkTheme from "../theme";
+import WatchButton from "./WatchButton";
+import NotifyButton from "./NotifyButton";
 
 const UniverseCard = ({
   name,
@@ -37,6 +39,7 @@ const UniverseCard = ({
   number,
   view,
   _id,
+  showNotify = false,
 }) => {
   const realValue = { c: 299792458, G: 6.6743e-11, B: 1, T: 1, D: 1, M: 1 };
   const rankColour = darkTheme.palette.rank[godData.rank];
@@ -73,6 +76,8 @@ const UniverseCard = ({
             Created {formatScientific(creationDate)} years after the Creation
           </Box>
         </Box>
+        <WatchButton universeId={_id}></WatchButton>
+        <NotifyButton universeId={_id}></NotifyButton>
         <Box sx={constsSx}>
           {physicalConstants.map((k) => {
             const kind = ratioKind(k.value, realValue[k.name]);
@@ -117,6 +122,8 @@ const UniverseCard = ({
     >
       <Box sx={tileSimSx}>Simulation here</Box>
       <Box sx={tileBodySx}>
+        <WatchButton universeId={_id}></WatchButton>
+        <NotifyButton universeId={_id}></NotifyButton>
         <Typography variant="h3" sx={{ fontSize: 16, m: "0 0 2px" }}>
           {name}
         </Typography>

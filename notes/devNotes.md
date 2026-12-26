@@ -133,3 +133,9 @@ Didn't happen.
 Did the universe forms tho. Just copying them over now. This way of working is really exhausting. And boring. I'll scale down some of the later phases.
 
 Added forms for creating, deleting, and editing universes, galaxies, star systems, and celestial objects. Did the rest, essentially. Less tired, and it took about 4h11m, against the 11h estimate.
+
+### 26/12/2026:
+
+It's 12, so it's 26th, theoretically. Forgot to say merry christmas btw. Probably will have a happy new year in here as well.
+
+In the flow state.
