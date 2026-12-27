@@ -1,5 +1,5 @@
 import { Box, Typography } from "@mui/material";
-import { formatScientific } from "../utils";
+import { formatScientific, getGodColor } from "../utils";
 import { Link } from "react-router";
 import {
   rowSx,
@@ -58,7 +58,12 @@ const UniverseCard = ({
         <Typography variant="h2" sx={nameSx}>
           {name}
         </Typography>
-        <Box sx={{ ...ownerSx, color: darkTheme.palette.rank[godData.rank] }}>
+        <Box
+          sx={{
+            ...ownerSx,
+            color: getGodColor(godData.rank, godData.honoraryCouncil),
+          }}
+        >
           Owned by {godData.name}, rank {godData.rank}
         </Box>
         <Box sx={chipsSx}>
@@ -125,7 +130,13 @@ const UniverseCard = ({
         <Typography variant="h3" sx={{ fontSize: 16, m: "0 0 2px" }}>
           {name}
         </Typography>
-        <Typography sx={{ fontSize: 12, m: "0 0 2px" }}>
+        <Typography
+          sx={{
+            fontSize: 12,
+            m: "0 0 2px",
+            color: getGodColor(godData.rank, godData.honoraryCouncil),
+          }}
+        >
           Owned by: {godData.name}
         </Typography>
         <Box sx={tileMetaSx}>

@@ -25,7 +25,7 @@ import {
   TIER_COLOR,
   tierSx,
 } from "../aiCSS/registry";
-import { setParam, formatScientific, romanTier } from "../utils";
+import { setParam, formatScientific, romanTier, getGodColor } from "../utils";
 import Sigil from "../components/Sigil";
 import PageBackerAddon from "../components/PageBackerAddon";
 import FilterChips from "../components/FilterChips";
@@ -142,6 +142,14 @@ const EventPage = () => {
   if (filters.godId)
     chips.push({
       key: "godId",
+      sx: {
+        color: godById[filters.godId]
+          ? getGodColor(
+              godById[filters.godId].rank,
+              godById[filters.godId].honoraryCouncil,
+            )
+          : "#FFFFFF",
+      },
       label:
         "God: " +
         (godById[filters.godId] ? godById[filters.godId].name : "missing"),

@@ -157,3 +157,5 @@ The weird looking numbers and chip in universe page is finally fixed.
 Cleaned up flickering, added a proper loading page. Nice styling for not found and error should come soon. Very nice that Claude made me code in the integrity-supported way that it did, since now it's mostly just all done and small fixes.
 
 Added keys to everything. I guess bro. Also sorting options for events and civilizations.
+
+Optimized things a bit, to get the color quicker.

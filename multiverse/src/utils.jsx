@@ -21,16 +21,15 @@ export function romanTier(number) {
   return roman[number - 1];
 }
 
+export function getGodColor(rank, honoraryCouncil) {
+  if (honoraryCouncil && rank === 8) return darkTheme.palette.rank[10];
+  return darkTheme.palette.rank[rank];
+}
+
 export function getGodStyle(name, fullTitle, rank, honoraryCouncil) {
   if (!name) return <Typography sx={{ color: "grey" }}>Unknown</Typography>;
-  if (honoraryCouncil && rank === 8)
-    return (
-      <Typography sx={{ color: darkTheme.palette.rank[10] }}>
-        {fullTitle}: {name}
-      </Typography>
-    );
   return (
-    <Typography sx={{ color: darkTheme.palette.rank[rank] }}>
+    <Typography sx={{ color: getGodColor(rank, honoraryCouncil) }}>
       {fullTitle}: {name}
     </Typography>
   );

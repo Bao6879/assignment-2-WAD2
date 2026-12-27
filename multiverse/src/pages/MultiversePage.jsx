@@ -1,4 +1,4 @@
-import { getView, setParam } from "../utils";
+import { getGodColor, getView, setParam } from "../utils";
 import { useSearchParams } from "react-router";
 import { getUniverses } from "../../api/helper";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
@@ -139,8 +139,17 @@ const MultiversePage = () => {
                         }
                       >
                         <MenuItem value="">Any God</MenuItem>
-                        {gods.map((data, i) => (
-                          <MenuItem key={data._id} value={data._id}>
+                        {gods.map((data) => (
+                          <MenuItem
+                            key={data._id}
+                            value={data._id}
+                            sx={{
+                              color: getGodColor(
+                                data.rank,
+                                data.honoraryCouncil,
+                              ),
+                            }}
+                          >
                             {data.name} (rank {data.rank})
                           </MenuItem>
                         ))}

@@ -9,6 +9,7 @@ const FilterChips = ({ chips }) => {
     <Chip
       key={chip.key}
       label={chip.label}
+      sx={chip.sx}
       onDelete={() => setParam(searchParams, setSearchParams, chip.key, "")}
     />
   ));

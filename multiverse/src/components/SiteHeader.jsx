@@ -14,7 +14,7 @@ import {
 } from "../aiCSS/multiversePage";
 import SearchIcon from "@mui/icons-material/Search";
 import FilterAltIcon from "@mui/icons-material/FilterAlt";
-import { getView, setParam } from "../utils";
+import { getGodColor, getView, setParam } from "../utils";
 
 const Header = () => {
   const context = useContext(AuthContext);
@@ -210,7 +210,10 @@ const Header = () => {
                   component={Link}
                   to="/account"
                   sx={{
-                    color: darkTheme.palette.rank[context.god.rank],
+                    color: getGodColor(
+                      context.god.rank,
+                      context.god.honoraryCouncil,
+                    ),
                   }}
                 >
                   {context.god.name}

@@ -38,6 +38,7 @@ import {
 import darkTheme from "../theme";
 import { Link } from "react-router";
 import PasswordForm from "../components/PasswordForm";
+import { getGodColor } from "../utils";
 
 const AccountPage = () => {
   const authContext = useContext(AuthContext);
@@ -114,7 +115,9 @@ const AccountPage = () => {
             God rank {god.rank}{" "}
             {god.honoraryCouncil ? "(Honorary Council)" : ""}
           </Box>
-          <Box sx={godNameSx(darkTheme.palette.rank[god.rank])}>{god.name}</Box>
+          <Box sx={godNameSx(getGodColor(god.rank, god.honoraryCouncil))}>
+            {god.name}
+          </Box>
           <Box sx={ownerSx}>{god.fullTitle}</Box>
           {editingBio ? (
             <>

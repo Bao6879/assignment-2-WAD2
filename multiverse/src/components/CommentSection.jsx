@@ -32,7 +32,7 @@ import {
   threadSx,
   titleSx,
 } from "../aiCSS/comment";
-import { getGodStyle, getHandle } from "../utils";
+import { getGodColor, getGodStyle, getHandle } from "../utils";
 
 const CommentSection = ({ targetKind, targetId }) => {
   const [body, setBody] = useState("");
@@ -143,7 +143,18 @@ const CommentSection = ({ targetKind, targetId }) => {
               <Box sx={composerSx}>
                 {replyTo ? (
                   <Box>
-                    Replying to {replyTo.authorId.name}
+                    Replying to{" "}
+                    <Box
+                      component="span"
+                      sx={{
+                        color: getGodColor(
+                          replyTo.authorId.rank,
+                          replyTo.authorId.honoraryCouncil,
+                        ),
+                      }}
+                    >
+                      {replyTo.authorId.name}
+                    </Box>
                     <Button
                       onClick={() => {
                         setReplyTo(null);
@@ -210,10 +221,10 @@ const CommentSection = ({ targetKind, targetId }) => {
                   </Box>
                   {actions(thread)}
                   {thread.children.map((comment) => {
-                    let parent = thread.authorId.name;
+                    let parent = thread.authorId;
                     for (let i in thread.children)
                       if (thread.children[i]._id === comment.parentId)
-                        parent = thread.children[i].authorId.name;
+                        parent = thread.children[i].authorId;
                     return (
                       <Box sx={replySx} key={comment._id}>
                         <Box sx={headSx}>
@@ -229,7 +240,20 @@ const CommentSection = ({ targetKind, targetId }) => {
                             )}
                           </Box>
                         </Box>
-                        <Box sx={noteSx}>Replying to {parent}</Box>
+                        <Box sx={noteSx}>
+                          Replying to{" "}
+                          <Box
+                            component="span"
+                            sx={{
+                              color: getGodColor(
+                                parent.rank,
+                                parent.honoraryCouncil,
+                              ),
+                            }}
+                          >
+                            {parent.name}
+                          </Box>
+                        </Box>
                         <Box sx={bodySx}>{comment.body}</Box>
                         <Box sx={mentionSx}>
                           {comment.mentions.length > 0
