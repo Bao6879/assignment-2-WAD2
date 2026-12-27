@@ -39,3 +39,7 @@ Added forms for creating, deleting, and editing universes, galaxies, star system
 Added the watchlist page and account page.
 
 Added commenting and the stuff around it: likes, dislikes, replies, mentions (with auto-complete).
+
+### 27/12/2026:
+
+Added a nice hover effect to the universe page. Cleaned up the code.

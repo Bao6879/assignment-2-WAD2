@@ -5,6 +5,7 @@ import { getUniverses } from "../../api/helper";
 import UniverseList from "../components/UniverseList";
 import QueryWrapper from "../components/QueryWrapper";
 import Loading from "../components/Loading";
+import PageBackerAddon from "../components/PageBackerAddon";
 
 const WatchlistPage = () => {
   const watchlistContext = useContext(WatchlistContext);
@@ -21,13 +22,15 @@ const WatchlistPage = () => {
         isLoading ? (
           <Loading></Loading>
         ) : (
-          <UniverseList
-            universes={watchlist}
-            registry={registry}
-            showNotify={true}
-            view="compact"
-            emptyMessage="No universes in your watchlist"
-          ></UniverseList>
+          <PageBackerAddon>
+            <UniverseList
+              universes={watchlist}
+              registry={registry}
+              showNotify={true}
+              view="compact"
+              emptyMessage="No universes in your watchlist"
+            ></UniverseList>
+          </PageBackerAddon>
         )
       }
     </QueryWrapper>

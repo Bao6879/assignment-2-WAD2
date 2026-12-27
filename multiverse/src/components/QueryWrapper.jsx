@@ -1,6 +1,7 @@
-import { Box, Button, Typography } from "@mui/material";
+import { Button, Paper, Typography } from "@mui/material";
 import NotFound from "../pages/NotFound";
 import Loading from "./Loading";
+import { messageSx } from "../aiCSS/status";
 
 const QueryWrapper = ({ query, children }) => {
   if (query.isLoading) return <Loading></Loading>;
@@ -8,10 +9,10 @@ const QueryWrapper = ({ query, children }) => {
     if (query.error.status === 404 || query.error.status === 400)
       return <NotFound />;
     return (
-      <Box>
-        <Typography>Smt broke ngl</Typography>
+      <Paper sx={messageSx}>
+        <Typography variant="h5">Smt broke ngl</Typography>
         <Button onClick={() => query.refetch()}>Try again?</Button>
-      </Box>
+      </Paper>
     );
   }
   return children(query.data);

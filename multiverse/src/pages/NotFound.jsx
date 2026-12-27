@@ -1,10 +1,11 @@
-import { Button, Paper } from "@mui/material";
+import { Button, Paper, Typography } from "@mui/material";
 import { Link } from "react-router";
+import { messageSx } from "../aiCSS/status";
 
 const NotFound = ({ title = "wrong" }) => {
   return (
-    <Paper>
-      This URL is {title}.
+    <Paper sx={messageSx}>
+      <Typography variant="h5">This URL is {title}.</Typography>
       <br />
       Or?
       <Button component={Link} to="/">

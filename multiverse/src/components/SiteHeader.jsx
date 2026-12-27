@@ -93,9 +93,23 @@ const Header = () => {
     <>
       <AppBar position="sticky" elevation={0}>
         <Toolbar
-          sx={{ justifyContent: "space-between", minHeight: 80, px: 4, gap: 3 }}
+          sx={{
+            justifyContent: "space-between",
+            minHeight: 80,
+            px: 4,
+            gap: 3,
+            flexWrap: "wrap",
+            py: 1,
+          }}
         >
-          <Box sx={{ display: "flex", alignItems: "center", gap: 3 }}>
+          <Box
+            sx={{
+              display: "flex",
+              alignItems: "center",
+              gap: 3,
+              flexWrap: "wrap",
+            }}
+          >
             <Typography
               variant="h5"
               component={Link}
@@ -117,6 +131,7 @@ const Header = () => {
                 gap: "30px",
                 flexGrow: 1,
                 pb: 1.5,
+                flexWrap: "wrap",
               }}
             >
               {navItems}

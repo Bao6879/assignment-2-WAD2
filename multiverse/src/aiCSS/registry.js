@@ -6,8 +6,8 @@ export const splitSx = {
 };
 export const panelSx = {
   position: { md: "sticky" },
-  top: 76,
-  maxHeight: { md: "calc(100vh - 90px)" },
+  top: { md: 146, xl: 76 },
+  maxHeight: { md: "calc(100vh - 160px)", xl: "calc(100vh - 90px)" },
   overflow: "auto",
   borderRadius: "16px",
 };
