@@ -128,7 +128,14 @@ const CivilizationPage = () => {
           ? systemById[filters.homeSystemId].name
           : "missing"),
     });
-  const sortBy = ["Kardashev", "Population", "Name"];
+  const sortBy = [
+    "Kardashev Level Ascending",
+    "Kardashev Level Descending",
+    "Population Ascending",
+    "Population Descending",
+    "Name Ascending",
+    "Name Descending",
+  ];
 
   function handleClear() {
     const next = new URLSearchParams(searchParams);
@@ -161,11 +168,27 @@ const CivilizationPage = () => {
         shown = tmp;
 
         switch ((searchParams.get("sort") || "").toLowerCase()) {
-          case "population":
+          case "population ascending":
+            shown = [...shown].sort((a, b) => a.population - b.population);
+            break;
+          case "population descending":
             shown = [...shown].sort((a, b) => b.population - a.population);
             break;
-          case "name":
+          case "name ascending":
             shown = [...shown].sort((a, b) => a.name.localeCompare(b.name));
+            break;
+          case "name descending":
+            shown = [...shown].sort((a, b) => b.name.localeCompare(a.name));
+            break;
+          case "kardashev level ascending":
+            shown = [...shown].sort(
+              (a, b) => a.kardashevLevel - b.kardashevLevel,
+            );
+            break;
+          case "kardashev level descending":
+            shown = [...shown].sort(
+              (a, b) => b.kardashevLevel - a.kardashevLevel,
+            );
             break;
           default:
             shown = [...shown].sort(

@@ -133,13 +133,14 @@ const UniverseTabs = ({ universe, systemCount }) => {
                       {tab === "galaxies"
                         ? groups.map((g) => {
                             return (
-                              <Box>
+                              <Box key={g.title}>
                                 <Box sx={groupSx}>{g.title}</Box>
                                 {g.members.map((galaxy) => (
                                   <Box
                                     component={Link}
                                     to={"/galaxies/" + galaxy._id}
                                     sx={itemSx}
+                                    key={galaxy._id}
                                   >
                                     <Box sx={nameSx}>{galaxy.name}</Box>
                                     <Box
@@ -173,6 +174,7 @@ const UniverseTabs = ({ universe, systemCount }) => {
                                   setForm("object");
                                 }
                               }}
+                              key={object._id}
                             >
                               <Box sx={nameSx}>{object.name}</Box>
                               <Box sx={sideSx}>

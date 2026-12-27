@@ -58,9 +58,9 @@ const SystemTabs = ({ stars, system }) => {
                 <Box sx={groupSx}>No planets recorded</Box>
               ) : (
                 stars.map((star) => (
-                  <Box>
+                  <Box key={star._id}>
                     {star.planets.map((planet) => (
-                      <Box sx={itemSx}>
+                      <Box sx={itemSx} key={planet._id}>
                         <Box sx={nameSx}>
                           <Box
                             component="span"
@@ -77,7 +77,7 @@ const SystemTabs = ({ stars, system }) => {
                           day: {planet.timeSelfRot} hours
                         </Box>
                         {planet.moons.map((moon) => (
-                          <Box sx={subLineSx}>
+                          <Box sx={subLineSx} key={moon._id}>
                             {moon.name}, {formatScientific(moon.avgDist)} km,{" "}
                             {moon.timeRot} d
                           </Box>
@@ -91,9 +91,9 @@ const SystemTabs = ({ stars, system }) => {
               <Box sx={groupSx}>No asteroids recorded</Box>
             ) : (
               stars.map((star) => (
-                <Box>
+                <Box key={star._id}>
                   {star.asteroids.map((asteroid) => (
-                    <Box sx={itemSx}>
+                    <Box sx={itemSx} key={asteroid._id}>
                       <Box sx={nameSx}>{asteroid.name}</Box>
                       <Box sx={sideSx}>
                         {formatScientific(

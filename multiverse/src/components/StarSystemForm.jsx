@@ -362,7 +362,7 @@ const StarSystemForm = ({ system, onClose, galaxyId }) => {
             ></TextField>
           ))}
           {stars.map((s, i) => (
-            <Box sx={{ ...fieldGridSx, ...wideSx }}>
+            <Box sx={{ ...fieldGridSx, ...wideSx }} key={i}>
               <Typography sx={sectionTitleSx}>{s.name}</Typography>
               {stars.length === 1 ? null : (
                 <Button type="button" onClick={() => deleteStar(i)}>
@@ -410,7 +410,7 @@ const StarSystemForm = ({ system, onClose, galaxyId }) => {
                 onChange={(e) => changeStar(i, "timeSelfRot", e.target.value)}
               ></TextField>
               {s.planets.map((p, j) => (
-                <Box sx={{ ...nestSx, ...fieldGridSx, ...wideSx }}>
+                <Box sx={{ ...nestSx, ...fieldGridSx, ...wideSx }} key={j}>
                   <Button type="button" onClick={() => deletePlanet(i, j)}>
                     Delete planet
                   </Button>
@@ -525,7 +525,7 @@ const StarSystemForm = ({ system, onClose, galaxyId }) => {
                     }
                   ></TextField>
                   {p.moons.map((m, k) => (
-                    <Box sx={{ ...nestSx, ...fieldGridSx, ...wideSx }}>
+                    <Box sx={{ ...nestSx, ...fieldGridSx, ...wideSx }} key={k}>
                       <Button type="button" onClick={() => deleteMoon(i, j, k)}>
                         Delete moon
                       </Button>
@@ -698,7 +698,7 @@ const StarSystemForm = ({ system, onClose, galaxyId }) => {
                 Add a planet
               </Button>
               {s.asteroids.map((a, j) => (
-                <Box sx={{ ...nestSx, ...fieldGridSx, ...wideSx }}>
+                <Box sx={{ ...nestSx, ...fieldGridSx, ...wideSx }} key={j}>
                   <Button type="button" onClick={() => deleteAsteroid(i, j)}>
                     Delete asteroid
                   </Button>

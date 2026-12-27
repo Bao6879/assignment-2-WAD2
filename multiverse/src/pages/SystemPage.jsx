@@ -127,7 +127,7 @@ const SystemPage = () => {
                     </Box>
                     <Box sx={chipsSx}>
                       {system.stars.map((star) => (
-                        <Box sx={chipSx}>
+                        <Box sx={chipSx} key={star._id}>
                           <Box
                             component="span"
                             sx={{ color: starColor(star.type) }}

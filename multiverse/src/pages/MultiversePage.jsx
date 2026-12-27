@@ -67,10 +67,12 @@ const MultiversePage = () => {
               if (!statuses.includes(registry[i].status))
                 statuses.push(registry[i].status);
               if (!godIds.includes(registry[i].godData._id)) {
-                gods.push(registry[i].godData.name);
+                gods.push(registry[i].godData);
                 godIds.push(registry[i].godData._id);
               }
             }
+
+            gods.sort((a, b) => a.rank - b.rank);
 
             const sorted = [...shown];
             if (searchParams.get("sort") === "Oldest first")
@@ -137,9 +139,9 @@ const MultiversePage = () => {
                         }
                       >
                         <MenuItem value="">Any God</MenuItem>
-                        {gods.map((name, i) => (
-                          <MenuItem key={godIds[i]} value={godIds[i]}>
-                            {name}
+                        {gods.map((data, i) => (
+                          <MenuItem key={data._id} value={data._id}>
+                            {data.name} (rank {data.rank})
                           </MenuItem>
                         ))}
                       </Select>

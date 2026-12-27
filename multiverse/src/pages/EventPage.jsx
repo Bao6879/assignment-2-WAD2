@@ -152,7 +152,13 @@ const EventPage = () => {
     return universe ? universe.name : "Missing";
   }
 
-  const sortBy = ["Default", "Tier", "Name"];
+  const sortBy = [
+    "Default",
+    "Tier Ascending",
+    "Tier Descending",
+    "Name Ascending",
+    "Name Descending",
+  ];
 
   function handleClear() {
     const next = new URLSearchParams(searchParams);
@@ -173,11 +179,17 @@ const EventPage = () => {
         )
           return <Loading></Loading>;
         switch ((searchParams.get("sort") || "").toLowerCase()) {
-          case "tier":
+          case "tier ascending":
             shown = [...shown].sort((a, b) => a.interestTier - b.interestTier);
             break;
-          case "name":
+          case "tier descending":
+            shown = [...shown].sort((a, b) => b.interestTier - a.interestTier);
+            break;
+          case "name ascending":
             shown = [...shown].sort((a, b) => a.name.localeCompare(b.name));
+            break;
+          case "name descending":
+            shown = [...shown].sort((a, b) => b.name.localeCompare(a.name));
             break;
           default:
             shown = [...shown].sort(

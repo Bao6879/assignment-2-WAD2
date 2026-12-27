@@ -10,7 +10,7 @@ const QueryWrapper = ({ query, children }) => {
     return (
       <Box>
         <Typography>Smt broke ngl</Typography>
-        <Button onClick={query.refetch()}>Try again?</Button>
+        <Button onClick={() => query.refetch()}>Try again?</Button>
       </Box>
     );
   }

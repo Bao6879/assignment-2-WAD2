@@ -159,7 +159,7 @@ const CivilizationRecord = ({
             "No conquered territory"
           ) : (
             civilization.territory.map((t) => (
-              <Box sx={drowSx}>
+              <Box sx={drowSx} key={t.systemId}>
                 <Box>
                   {" "}
                   {systemById[t.systemId]
@@ -178,6 +178,7 @@ const CivilizationRecord = ({
               component={Link}
               to={"/events?id=" + item.event._id}
               sx={drowSx}
+              key={item.event._id}
             >
               <Box sx={tierSx(TIER_COLOR[item.event.interestTier], 30)}>
                 {romanTier(item.event.interestTier)}

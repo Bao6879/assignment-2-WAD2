@@ -115,13 +115,14 @@ const GalaxyTabs = ({ systems, objects, civs, events, galaxy, universe }) => {
                       component={Link}
                       to={"/systems/" + system._id}
                       sx={itemSx}
+                      key={system._id}
                     >
                       <Box sx={nameSx}>{system.name}</Box>
                       <Box sx={sideSx}>{sideText}</Box>
                       <Box sx={subSx}>
                         {system.stars.map((star) => {
                           return (
-                            <Box component="span" sx={{ mr: 1 }}>
+                            <Box component="span" sx={{ mr: 1 }} key={star._id}>
                               <Box
                                 component="span"
                                 sx={{ color: starColor(star.type) }}
@@ -144,6 +145,7 @@ const GalaxyTabs = ({ systems, objects, civs, events, galaxy, universe }) => {
               objects.map((object) => (
                 <Box
                   sx={{ ...itemSx, cursor: canWrite ? "pointer" : "default" }}
+                  key={object._id}
                   onClick={() => {
                     if (canWrite) {
                       setEditing(object);

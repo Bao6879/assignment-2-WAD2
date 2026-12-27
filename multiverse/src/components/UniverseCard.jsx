@@ -80,7 +80,7 @@ const UniverseCard = ({
           {physicalConstants.map((k) => {
             const kind = ratioKind(k.value, realValue[k.name]);
             return (
-              <Box sx={kSx}>
+              <Box sx={kSx} key={k.name}>
                 <Box component="span" sx={kLabelSx}>
                   {k.name}
                 </Box>

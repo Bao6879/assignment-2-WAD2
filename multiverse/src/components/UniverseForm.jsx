@@ -266,7 +266,7 @@ const UniverseForm = ({
           ))}
           <Typography sx={sectionTitleSx}>Clusters</Typography>
           {superclusters.map((s, i) => (
-            <Box sx={superclusterSx}>
+            <Box sx={superclusterSx} key={i}>
               <Chip
                 label={s.name}
                 variant="outlined"
@@ -277,6 +277,7 @@ const UniverseForm = ({
                   <Chip
                     label={c.name}
                     onDelete={() => deleteCluster(i, j)}
+                    key={j}
                   ></Chip>
                 ))}
                 <AddOne
