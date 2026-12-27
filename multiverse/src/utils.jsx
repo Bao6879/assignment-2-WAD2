@@ -120,3 +120,25 @@ export function getHandle(title) {
   if (ret === "") return "LiterallyNotPossible";
   return ret;
 }
+
+export function lightPage(id, status, element) {
+  const box = element.getBoundingClientRect();
+  document.getElementById("ambient").style.setProperty("--h1", sigilHue(id));
+  document
+    .getElementById("ambient")
+    .style.setProperty("--h2", (sigilHue(id) + 140) % 360);
+  document
+    .getElementById("ambient")
+    .style.setProperty("--sat", status.includes("Heat Death") ? 25 : 85);
+  document.getElementById("ambient").style.setProperty("--amb", 0.8);
+  document
+    .getElementById("ambient")
+    .style.setProperty(
+      "--ay",
+      ((box.top + box.height / 2) / window.innerHeight) * 100,
+    );
+}
+
+export function dimPage() {
+  document.getElementById("ambient").style.setProperty("--amb", 0);
+}

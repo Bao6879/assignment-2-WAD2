@@ -1,5 +1,5 @@
 import { Box, Typography } from "@mui/material";
-import { formatScientific, getGodColor } from "../utils";
+import { dimPage, formatScientific, getGodColor, lightPage } from "../utils";
 import { Link } from "react-router";
 import {
   rowSx,
@@ -25,6 +25,7 @@ import {
 import darkTheme from "../theme";
 import WatchButton from "./WatchButton";
 import NotifyButton from "./NotifyButton";
+import { useEffect } from "react";
 
 const UniverseCard = ({
   name,
@@ -43,6 +44,9 @@ const UniverseCard = ({
 }) => {
   const realValue = { c: 299792458, G: 6.6743e-11, B: 1, T: 1, D: 1, M: 1 };
   const rankColour = darkTheme.palette.rank[godData.rank];
+  useEffect(() => {
+    return () => dimPage();
+  }, []);
   function ratioKind(value, usual) {
     if (Math.abs(Math.log10(value / usual)) < 0.02) return "same";
     return value > usual ? "up" : "down";
@@ -52,6 +56,8 @@ const UniverseCard = ({
       sx={{ ...rowSx(rankColour), textDecoration: "none", color: "inherit" }}
       component={Link}
       to={`/universes/${_id}`}
+      onMouseEnter={(e) => lightPage(_id, status, e.currentTarget)}
+      onMouseLeave={() => dimPage()}
     >
       <Box sx={cardSx(rankColour)}>
         <Box sx={numSx}>#{number}</Box>
@@ -122,6 +128,8 @@ const UniverseCard = ({
       sx={{ ...tileSx(rankColour), textDecoration: "none", color: "inherit" }}
       component={Link}
       to={`/universes/${_id}`}
+      onMouseEnter={(e) => lightPage(_id, status, e.currentTarget)}
+      onMouseLeave={() => dimPage()}
     >
       <Box sx={tileSimSx}>Simulation here</Box>
       <Box sx={tileBodySx}>

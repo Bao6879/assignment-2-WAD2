@@ -13,3 +13,29 @@ h1 {
   border: none;
   border-radius: 4px;
 }
+
+@property --h1 {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 265;
+}
+@property --h2 {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 215;
+}
+@property --sat {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 70;
+}
+@property --amb {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+@property --ay {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 40;
+}

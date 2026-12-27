@@ -159,3 +159,5 @@ Cleaned up flickering, added a proper loading page. Nice styling for not found a
 Added keys to everything. I guess bro. Also sorting options for events and civilizations.
 
 Optimized things a bit, to get the color quicker.
+
+The CSS is Claude made, as stated. Because I wouldn't enjoy figuring out the ambient lighting stuff for hours straight.

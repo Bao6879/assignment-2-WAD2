@@ -1,4 +1,5 @@
 import { Box, keyframes } from "@mui/material";
+import { ambientSx } from "../aiCSS/ambient";
 
 const drift = keyframes`
     from { background-position: 0% 50%; }
@@ -28,6 +29,7 @@ const Background = () => {
           animation: `${drift} 50s ease-in-out infinite alternate`,
         }}
       />
+      <Box id="ambient" sx={ambientSx} />
       <Box
         sx={{
           position: "absolute",
