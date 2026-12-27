@@ -167,3 +167,5 @@ The CSS is Claude made, as stated. Because I wouldn't enjoy figuring out the amb
 Changed some text around so that it looks nicer. To lose the formality, mostly.
 
 And an easter egg. :).
+
+Also noticed the GPU on my laptop struggling to handle the page. It was the background. Claude told me what to change in the CSS a bit, and it's all good now. But it was drawing 100 separate gradients 240 times a second.

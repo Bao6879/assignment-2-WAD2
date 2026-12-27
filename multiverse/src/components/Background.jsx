@@ -26,7 +26,7 @@ const Background = () => {
           inset: 0,
           backgroundImage: "linear-gradient(135deg, #1a0b2e, #0b1d3a, #2a0f3d)",
           backgroundSize: "400% 400%",
-          animation: `${drift} 50s ease-in-out infinite alternate`,
+          animation: `${drift} 50s steps(500) infinite alternate`,
         }}
       />
       <Box id="ambient" sx={ambientSx} />
@@ -37,6 +37,7 @@ const Background = () => {
           inset: 0,
           backgroundImage: stars,
           backgroundSize: "500px 500px",
+          willChange: "transform",
         }}
       />
     </Box>
