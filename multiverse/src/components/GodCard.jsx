@@ -40,7 +40,9 @@ const GodCard = ({ god, big }) => {
         </Box>
         <Box sx={gNameSx}>{god.name}</Box>
         <Box sx={gAlsoSx}>{others}</Box>
-        <Box sx={gBioSx}>{god.bio ? god.bio : "No bio available."}</Box>
+        <Box sx={gBioSx}>
+          {god.bio ? god.bio : "I haven't write one for this one yet."}
+        </Box>
         <Box sx={gLinksSx}>
           <Box component={Link} to={"/?godId=" + god._id} sx={gPillSx(color)}>
             Created universes...

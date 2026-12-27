@@ -72,7 +72,7 @@ const GalaxyTabs = ({ systems, objects, civs, events, galaxy, universe }) => {
           <Box sx={listSx}>
             {tab === "systems" ? (
               systems.length === 0 ? (
-                <Box sx={groupSx}> No star systems found </Box>
+                <Box sx={groupSx}> Nothing here... </Box>
               ) : (
                 systems.map((system) => {
                   let planetCount = 0,
@@ -140,7 +140,7 @@ const GalaxyTabs = ({ systems, objects, civs, events, galaxy, universe }) => {
                 })
               )
             ) : objects.length === 0 ? (
-              <Box sx={groupSx}>No objects recorded</Box>
+              <Box sx={groupSx}>Nothing here...</Box>
             ) : (
               objects.map((object) => (
                 <Box

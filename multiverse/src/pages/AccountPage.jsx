@@ -26,6 +26,7 @@ import {
   statSx,
   mainSx,
   statNumberSx,
+  eggSx,
 } from "../aiCSS/account";
 import {
   Alert,
@@ -34,11 +35,20 @@ import {
   TextField,
   ToggleButtonGroup,
   ToggleButton,
+  Snackbar,
 } from "@mui/material";
 import darkTheme from "../theme";
 import { Link } from "react-router";
 import PasswordForm from "../components/PasswordForm";
 import { getGodColor } from "../utils";
+
+const messages = [
+  "Tic Tacs (The mints)",
+  "Bomb - ISA (Song)",
+  "Game - Wild Boyz & R3x0R (Song)",
+  "Let The Love Go On - Me & My (DJ MAGIX Remix) (Song)",
+  "Slay the Spire II (Game)",
+];
 
 const AccountPage = () => {
   const authContext = useContext(AuthContext);
@@ -52,6 +62,9 @@ const AccountPage = () => {
   );
   const [bio, setBio] = useState(god.bio);
   const [code, setCode] = useState("");
+
+  const [eggOpen, setEggOpen] = useState(false);
+  const [messageIndex, setMessageIndex] = useState(0);
 
   const { data: universes = [] } = useQuery({
     queryKey: ["universes", { godId: god._id }],
@@ -135,11 +148,31 @@ const AccountPage = () => {
             </>
           ) : (
             <>
-              <Box sx={bioSx}>{god.bio ? god.bio : "No bio yet."}</Box>
+              <Box sx={bioSx}>
+                {god.bio ? god.bio : "I haven't write one for this one yet."}
+              </Box>
               <Button onClick={() => setEditingBio(true)}>Edit bio</Button>
             </>
           )}
           <Button onClick={logout}>Log out</Button>
+          <Button
+            onClick={() => {
+              setEggOpen(true);
+              console.log("Sanity Stabilizer: " + messages[messageIndex]);
+            }}
+            disableRipple
+            sx={eggSx}
+          ></Button>
+          <Snackbar
+            open={eggOpen}
+            autoHideDuration={4000}
+            message={"Sanity Stabilizer: " + messages[messageIndex]}
+            onClose={() => {
+              setEggOpen(false);
+              if (messageIndex === messages.length - 1) setMessageIndex(0);
+              else setMessageIndex(messageIndex + 1);
+            }}
+          ></Snackbar>
         </Box>
         <Box sx={mainSx}>
           <Box sx={sectionSx}>

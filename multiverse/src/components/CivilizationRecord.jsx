@@ -156,7 +156,7 @@ const CivilizationRecord = ({
           ></CommentSection>
         ) : tab === "territory" ? (
           civilization.territory.length === 0 ? (
-            "No conquered territory"
+            "They didn't conquer nuffin."
           ) : (
             civilization.territory.map((t) => (
               <Box sx={drowSx} key={t.systemId}>
@@ -171,7 +171,7 @@ const CivilizationRecord = ({
             ))
           )
         ) : mine.length === 0 ? (
-          "Not involved in any recorded events"
+          "Uninvolved."
         ) : (
           mine.map((item) => (
             <Box

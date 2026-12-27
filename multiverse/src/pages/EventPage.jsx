@@ -343,7 +343,9 @@ const EventPage = () => {
               <FilterChips chips={chips}></FilterChips>
             </Box>
             <SplitLayout
-              list={rows.length > 0 ? rows : "No events match"}
+              list={
+                rows.length > 0 ? rows : "No events? Loosen your filters dawg."
+              }
               record={
                 selected ? (
                   <EventRecord

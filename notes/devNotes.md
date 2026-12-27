@@ -161,3 +161,9 @@ Added keys to everything. I guess bro. Also sorting options for events and civil
 Optimized things a bit, to get the color quicker.
 
 The CSS is Claude made, as stated. Because I wouldn't enjoy figuring out the ambient lighting stuff for hours straight.
+
+### 27/12/2026:
+
+Changed some text around so that it looks nicer. To lose the formality, mostly.
+
+And an easter egg. :).

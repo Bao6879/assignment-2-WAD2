@@ -90,3 +90,16 @@ export const rowSx = {
   borderBottom: line,
 };
 export const linksSx = { display: "flex", gap: "10px", mt: "14px" };
+
+export const eggSx = {
+  display: "block",
+  minWidth: 0,
+  width: 14,
+  height: 14,
+  p: 0,
+  mx: "auto",
+  mt: 1,
+  borderRadius: "50%",
+  background: "rgba(255,255,255,.04)",
+  "&:hover": { background: "rgba(255,255,255,.1)" },
+};

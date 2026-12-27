@@ -195,7 +195,7 @@ const MultiversePage = () => {
                   universes={sorted}
                   registry={registry}
                   view={getView(searchParams)}
-                  emptyMessage="No universes match"
+                  emptyMessage="No universes here. Loosen your constraints?"
                 />
               </Box>
             );

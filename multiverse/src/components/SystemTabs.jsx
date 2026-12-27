@@ -55,7 +55,7 @@ const SystemTabs = ({ stars, system }) => {
           <Box sx={listSx}>
             {tab === "planets" ? (
               planetTotal === 0 ? (
-                <Box sx={groupSx}>No planets recorded</Box>
+                <Box sx={groupSx}>Nothing here...</Box>
               ) : (
                 stars.map((star) => (
                   <Box key={star._id}>
@@ -88,7 +88,7 @@ const SystemTabs = ({ stars, system }) => {
                 ))
               )
             ) : asteroidTotal === 0 ? (
-              <Box sx={groupSx}>No asteroids recorded</Box>
+              <Box sx={groupSx}>Nothing here...</Box>
             ) : (
               stars.map((star) => (
                 <Box key={star._id}>

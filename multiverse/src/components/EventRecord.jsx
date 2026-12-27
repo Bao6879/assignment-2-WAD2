@@ -76,7 +76,7 @@ const EventRecord = ({
           <Box>
             <Box sx={docSx}>
               {event.description.length === 0
-                ? "No description filed"
+                ? "Guess I forgot to write one."
                 : event.description}
             </Box>
             <Box sx={kvSx}>
@@ -107,7 +107,7 @@ const EventRecord = ({
             <Box sx={subHeadSx}> Civilizations </Box>
             <Box>
               {event.civilizationsInvolved.length === 0
-                ? "None on record"
+                ? "NO ONE was involved."
                 : event.civilizationsInvolved.map((entry) => {
                     const civ = civilizationById[entry.civilizationId];
                     return civ ? (
@@ -133,7 +133,7 @@ const EventRecord = ({
             <Box sx={subHeadSx}> Gods </Box>
             <Box>
               {event.godsInvolved.length === 0
-                ? "None on record"
+                ? "NO ONE was involved."
                 : event.godsInvolved.map((entry) => {
                     const god = godById[entry.godId];
                     return (
@@ -156,7 +156,7 @@ const EventRecord = ({
             <Box sx={subHeadSx}> Star Systems</Box>
             <Box>
               {event.systemsInvolved.length === 0
-                ? "None on record"
+                ? "NOTHING was involved."
                 : event.systemsInvolved.map((entry) => {
                     const system = systemById[entry.systemId];
                     return (

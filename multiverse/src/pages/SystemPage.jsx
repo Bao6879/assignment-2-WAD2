@@ -122,7 +122,7 @@ const SystemPage = () => {
                           Home of {civNames.join(", ")}
                         </Box>
                       ) : (
-                        "No civilization home here"
+                        "ZERO people live here."
                       )}
                     </Box>
                     <Box sx={chipsSx}>

@@ -204,11 +204,11 @@ const AuthPage = () => {
             </Button>
             {signupMode ? (
               <Typography sx={{ textAlign: "center" }}>
-                Already a god? <Link to="/login">Log in</Link>
+                Already a God? <Link to="/login">Log in</Link>
               </Typography>
             ) : (
               <Typography sx={{ textAlign: "center" }}>
-                Not a god yet? <Link to="/signup">Sign up</Link>
+                Not a God yet? <Link to="/signup">Sign up</Link>
               </Typography>
             )}
           </Stack>

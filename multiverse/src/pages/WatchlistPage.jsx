@@ -28,7 +28,7 @@ const WatchlistPage = () => {
               registry={registry}
               showNotify={true}
               view="compact"
-              emptyMessage="No universes in your watchlist"
+              emptyMessage="You gotta put stuff in here dawg"
             ></UniverseList>
           </PageBackerAddon>
         )

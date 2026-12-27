@@ -218,7 +218,7 @@ const Header = () => {
             </Box>
           ) : null}
 
-          <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
+          <Box sx={{ display: "flex", alignItems: "center", gap: 2, ml: auto }}>
             {context.isAuthenticated ? (
               <>
                 <Button

@@ -332,7 +332,11 @@ const CivilizationPage = () => {
               <FilterChips chips={chips}></FilterChips>
             </Box>
             <SplitLayout
-              list={rows.length > 0 ? rows : "No civilizations match"}
+              list={
+                rows.length > 0
+                  ? rows
+                  : "No civilizations? Loosen your filters dawg."
+              }
               record={
                 selected ? (
                   <CivRecord
