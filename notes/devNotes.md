@@ -171,3 +171,7 @@ And an easter egg. :).
 Also noticed the GPU on my laptop struggling to handle the page. It was the background. Claude told me what to change in the CSS a bit, and it's all good now. But it was drawing 100 separate gradients 240 times a second.
 
 Yeah honestly I just don't have the motivation to sit and figure out how to make the simulations look good. I'll put some blobs there and call it a day.
+
+The math side (formulas to get the values) were provided by Claude, I tweaked them a bit.
+
+All the comments are Claude written, I only nudged it a bit to tell it roughly what to write. It makes the page look more lively.

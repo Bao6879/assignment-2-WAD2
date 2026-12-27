@@ -1,5 +1,6 @@
 import { Box } from "@mui/material";
 import { useEffect, useRef } from "react";
+import { makeRandom } from "../utils";
 
 const UniverseSim = ({ id }) => {
   useEffect(() => {
@@ -10,16 +11,7 @@ const UniverseSim = ({ id }) => {
     canvas.width = width;
     canvas.height = height;
 
-    let seed = 1;
-    function fakeRandom() {
-      seed = (seed * 98789) % 2147483647;
-      return seed / 2147483647;
-    }
-
-    for (let i in id) {
-      seed = (seed * 31 + id.charCodeAt(i)) % 2147483647;
-      fakeRandom();
-    }
+    const fakeRandom = makeRandom(id);
 
     const centerX = width / 2;
     const centerY = height / 2;

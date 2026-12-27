@@ -142,3 +142,18 @@ export function lightPage(id, status, element) {
 export function dimPage() {
   document.getElementById("ambient").style.setProperty("--amb", 0);
 }
+
+export function makeRandom(id) {
+  let seed = 1;
+  function fakeRandom() {
+    seed = (seed * 98789) % 2147483647;
+    return seed / 2147483647;
+  }
+
+  for (let i in id) {
+    seed = (seed * 31 + id.charCodeAt(i)) % 2147483647;
+    fakeRandom();
+  }
+
+  return fakeRandom;
+}

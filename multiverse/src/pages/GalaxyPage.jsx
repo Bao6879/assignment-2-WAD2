@@ -31,6 +31,7 @@ import {
 import GalaxyTabs from "../components/GalaxyTabs";
 import Ruler from "../components/Ruler";
 import { formatScientific } from "../utils";
+import GalaxySim from "../components/GalaxySim";
 
 const GalaxyPage = () => {
   const { id } = useParams();
@@ -201,6 +202,19 @@ const GalaxyPage = () => {
                     </Box>
                   </Box>
                 </Paper>
+                <Box
+                  sx={{
+                    position: "fixed",
+                    top: "30%",
+                    bottom: 0,
+                    left: "40%",
+                    right: 0,
+                    zIndex: -1,
+                    pointerEvents: "none",
+                  }}
+                >
+                  <GalaxySim id={galaxy._id} />
+                </Box>
                 <GalaxyTabs
                   systems={starSystems}
                   objects={celestialObjects}

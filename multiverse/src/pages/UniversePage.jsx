@@ -22,6 +22,7 @@ import darkTheme from "../theme";
 import UniverseTabs from "../components/UniverseTabs";
 import WatchButton from "../components/WatchButton";
 import CommentSection from "../components/CommentSection";
+import UniverseSim from "../components/UniverseSim";
 
 const UniversePage = () => {
   const { id } = useParams();
@@ -57,6 +58,17 @@ const UniversePage = () => {
             }
             return (
               <PageBackerAddon backTo="/" backLabel="Multiverse">
+                <Box
+                  sx={{
+                    position: "fixed",
+                    inset: 0,
+                    zIndex: -1,
+                    opacity: 0.6,
+                    pointerEvents: "none",
+                  }}
+                >
+                  <UniverseSim id={universe._id} />
+                </Box>
                 <Paper sx={bannerSx}>
                   <Box>
                     <Box sx={numSx}> Universe #{index}</Box>
