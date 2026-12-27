@@ -149,7 +149,7 @@ const AccountPage = () => {
           ) : (
             <>
               <Box sx={bioSx}>
-                {god.bio ? god.bio : "I haven't write one for this one yet."}
+                {god.bio ? god.bio : "I haven't written one for this one yet."}
               </Box>
               <Button onClick={() => setEditingBio(true)}>Edit bio</Button>
             </>

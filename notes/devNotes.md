@@ -169,3 +169,5 @@ Changed some text around so that it looks nicer. To lose the formality, mostly.
 And an easter egg. :).
 
 Also noticed the GPU on my laptop struggling to handle the page. It was the background. Claude told me what to change in the CSS a bit, and it's all good now. But it was drawing 100 separate gradients 240 times a second.
+
+Yeah honestly I just don't have the motivation to sit and figure out how to make the simulations look good. I'll put some blobs there and call it a day.

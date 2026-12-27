@@ -26,6 +26,7 @@ import darkTheme from "../theme";
 import WatchButton from "./WatchButton";
 import NotifyButton from "./NotifyButton";
 import { useEffect } from "react";
+import UniverseSim from "./UniverseSim";
 
 const UniverseCard = ({
   name,
@@ -60,7 +61,12 @@ const UniverseCard = ({
       onMouseLeave={() => dimPage()}
     >
       <Box sx={cardSx(rankColour)}>
-        <Box sx={numSx}>#{number}</Box>
+        <Box sx={{ display: "flex", alignItems: "center", my: -1 }}>
+          <Box sx={{ ...numSx, mr: "auto" }}>#{number}</Box>
+          {showNotify ? <NotifyButton universeId={_id}></NotifyButton> : null}
+          <WatchButton universeId={_id}></WatchButton>
+        </Box>
+
         <Typography variant="h2" sx={nameSx}>
           {name}
         </Typography>
@@ -85,8 +91,6 @@ const UniverseCard = ({
           </Box>
           <Box sx={chipSx}>Created {formatScientific(creationDate)} AC</Box>
         </Box>
-        <WatchButton universeId={_id}></WatchButton>
-        {showNotify ? <NotifyButton universeId={_id}></NotifyButton> : null}
         <Box sx={constsSx}>
           {physicalConstants.map((k) => {
             const kind = ratioKind(k.value, realValue[k.name]);
@@ -121,7 +125,7 @@ const UniverseCard = ({
           </Box>
         </Box>
       </Box>
-      <Box> Simulation here</Box>
+      <UniverseSim id={_id}></UniverseSim>
     </Box>
   ) : (
     <Box
@@ -131,7 +135,9 @@ const UniverseCard = ({
       onMouseEnter={(e) => lightPage(_id, status, e.currentTarget)}
       onMouseLeave={() => dimPage()}
     >
-      <Box sx={tileSimSx}>Simulation here</Box>
+      <Box sx={tileSimSx}>
+        <UniverseSim id={_id}></UniverseSim>
+      </Box>
       <Box sx={tileBodySx}>
         <WatchButton universeId={_id}></WatchButton>
         {showNotify ? <NotifyButton universeId={_id}></NotifyButton> : null}

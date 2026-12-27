@@ -9,7 +9,7 @@ const router = express.Router();
 
 // Doesn't list rank 9 (admin)
 router.get("/", async (req, res) => {
-  const gods = await God.find({ rank: { $ne: 9 } });
+  const gods = await God.find({ rank: { $ne: 9 } }).sort({ rank: 1 });
   res.status(200).json(gods);
 });
 
