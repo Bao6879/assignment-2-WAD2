@@ -11,6 +11,7 @@ import {
   Stack,
 } from "@mui/material";
 import darkTheme from "../theme";
+import LoginSim from "../components/LoginSim";
 
 const AuthPage = () => {
   const context = useContext(AuthContext);
@@ -124,6 +125,7 @@ const AuthPage = () => {
       >
         Back
       </Typography>
+      <LoginSim></LoginSim>
       <Paper sx={{ p: 4, width: "100%", maxWidth: 420, borderRadius: "20px" }}>
         <Typography variant="h5" sx={{ marginBottom: "1rem" }}>
           {signupMode ? "Sign up" : "Log in"}

@@ -112,7 +112,20 @@ const SystemPage = () => {
 
             return (
               <PageBackerAddon backTo={backTo} backLabel={backLabel}>
-                <SystemSim system={system}></SystemSim>
+                <Box
+                  sx={{
+                    position: "fixed",
+                    top: "40%",
+                    bottom: 0,
+                    left: "40%",
+                    right: 0,
+                    zIndex: -1,
+                    pointerEvents: "none",
+                  }}
+                >
+                  <SystemSim system={system}></SystemSim>
+                </Box>
+
                 <Paper sx={bannerSx}>
                   <Box>
                     <Box sx={numSx}>Star System in {galaxyName}</Box>

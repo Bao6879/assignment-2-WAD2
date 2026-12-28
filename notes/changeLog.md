@@ -43,3 +43,7 @@ Added commenting and the stuff around it: likes, dislikes, replies, mentions (wi
 ### 27/12/2026:
 
 Added a nice hover effect to the universe page. Cleaned up the code.
+
+### 28/12/2026:
+
+Added simulations to universe, galaxy, and star system pages, and it shows a random one on the login page.

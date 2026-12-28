@@ -4,8 +4,6 @@ import { makeRandom } from "../utils";
 
 const SystemSim = ({ system }) => {
   const rand = makeRandom(system._id);
-  const planets = [],
-    asteroids = [];
   const starBoxes = [],
     planetBoxes = [],
     asteroidBoxes = [];
@@ -23,6 +21,7 @@ const SystemSim = ({ system }) => {
           ...orbitSx(system.stars.length === 1 ? 0 : 24, starSeconds),
           animationDelay: "-" + (i * starSeconds) / system.stars.length + "s",
         }}
+        key={i}
       >
         <Box
           sx={{ ...bodySx(30, color), boxShadow: "0 0 24px " + color }}
@@ -41,14 +40,15 @@ const SystemSim = ({ system }) => {
               ...orbitSx(radius, seconds),
               animationDelay: "-" + delay + "s",
             }}
+            key={k}
           >
             <Box sx={bodySx(5, randomColor())}></Box>
           </Box>,
         );
       }
 
-      const radius = 60 + 40 * j;
-      const seconds = 20 + j * 12;
+      const radius = 60 + 40 * planetBoxes.length;
+      const seconds = 20 + planetBoxes.length * 12;
       const delay = rand() * seconds;
       planetBoxes.push(
         <Box
@@ -56,14 +56,15 @@ const SystemSim = ({ system }) => {
             ...orbitSx(radius, seconds),
             animationDelay: "-" + delay + "s",
           }}
+          key={planetBoxes.length}
         >
           <Box sx={bodySx(16, randomColor())}>{moonBoxes}</Box>
         </Box>,
       );
     }
     for (let j = 0; j < system.stars[i].asteroids.length; j++) {
-      const radius = 220 + 14 * j;
-      const seconds = 90 + j * 15;
+      const radius = 220 + 14 * asteroidBoxes.length;
+      const seconds = 90 + asteroidBoxes.length * 15;
       const delay = rand() * seconds;
       asteroidBoxes.push(
         <Box
@@ -71,6 +72,7 @@ const SystemSim = ({ system }) => {
             ...orbitSx(radius, seconds),
             animationDelay: "-" + delay + "s",
           }}
+          key={asteroidBoxes.length}
         >
           <Box sx={bodySx(5, randomColor())}></Box>
         </Box>,
@@ -78,17 +80,7 @@ const SystemSim = ({ system }) => {
     }
   }
   return (
-    <Box
-      sx={{
-        position: "fixed",
-        top: "30%",
-        bottom: 0,
-        left: "40%",
-        right: 0,
-        zIndex: -1,
-        pointerEvents: "none",
-      }}
-    >
+    <Box sx={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
       {starBoxes}
       {planetBoxes}
       {asteroidBoxes}

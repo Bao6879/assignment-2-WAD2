@@ -179,3 +179,5 @@ All the comments are Claude written, I only nudged it a bit to tell it roughly w
 ### 28/12/2026:
 
 Planned on a nap, and I woke up at 11 AM. But it's fine, since the rest is simple enough. Did the simulations, now just hooking it into the auth page, then paperwork.
+
+It's done. Phase 13 done. Just the paperwork now. Took about 2h, mostly cuz I drastically simplified the simulation.

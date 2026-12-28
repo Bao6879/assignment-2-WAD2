@@ -16,7 +16,6 @@ const UniverseSim = ({ id }) => {
 
     const centerX = width / 2;
     const centerY = height / 2;
-    const maxRad = Math.min(width, height) * 0.45;
 
     for (let i = 0; i < 2000 + Math.floor(fakeRandom() * 3000); i++) {
       const angle = fakeRandom() * Math.PI * 2;
