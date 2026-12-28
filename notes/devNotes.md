@@ -183,3 +183,5 @@ Planned on a nap, and I woke up at 11 AM. But it's fine, since the rest is simpl
 It's done. Phase 13 done. Just the paperwork now. Took about 2h, mostly cuz I drastically simplified the simulation.
 
 I was planning on playing games, but I got beaten too hard, so now I'm doing the paperwork today.
+
+Did it. Long journey. Phase 8 was hell. But I know a lot more about how I'll structure my own paired programming approach now.
