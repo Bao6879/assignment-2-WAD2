@@ -1,6 +1,7 @@
 import { Box } from "@mui/material";
 import { useEffect, useRef } from "react";
 import { makeRandom } from "../utils";
+import { spinSx } from "../aiCSS/sim";
 
 const GalaxySim = ({ id }) => {
   useEffect(() => {
@@ -43,7 +44,13 @@ const GalaxySim = ({ id }) => {
   const canvasRef = useRef(null);
   return (
     <Box
-      sx={{ display: "block", width: "100%", height: "100%" }}
+      sx={{
+        display: "block",
+        width: "100%",
+        height: "100%",
+        pointerEvents: "none",
+        ...spinSx(120),
+      }}
       component="canvas"
       ref={canvasRef}
     ></Box>

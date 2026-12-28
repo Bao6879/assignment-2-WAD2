@@ -175,3 +175,7 @@ Yeah honestly I just don't have the motivation to sit and figure out how to make
 The math side (formulas to get the values) were provided by Claude, I tweaked them a bit.
 
 All the comments are Claude written, I only nudged it a bit to tell it roughly what to write. It makes the page look more lively.
+
+### 28/12/2026:
+
+Planned on a nap, and I woke up at 11 AM. But it's fine, since the rest is simple enough. Did the simulations, now just hooking it into the auth page, then paperwork.

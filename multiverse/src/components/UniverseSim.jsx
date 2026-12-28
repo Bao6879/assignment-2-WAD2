@@ -1,6 +1,7 @@
 import { Box } from "@mui/material";
 import { useEffect, useRef } from "react";
 import { makeRandom } from "../utils";
+import { spinSx } from "../aiCSS/sim";
 
 const UniverseSim = ({ id }) => {
   useEffect(() => {
@@ -19,7 +20,8 @@ const UniverseSim = ({ id }) => {
 
     for (let i = 0; i < 2000 + Math.floor(fakeRandom() * 3000); i++) {
       const angle = fakeRandom() * Math.PI * 2;
-      const distance = fakeRandom() * fakeRandom() * maxRad * 7;
+      const distance =
+        fakeRandom() * fakeRandom() * Math.min(width, height) * 0.5;
       const x = centerX + Math.cos(angle) * distance;
       const y = centerY + Math.sin(angle) * distance;
       const size = 0.5 + fakeRandom() * 1.8;
@@ -33,7 +35,13 @@ const UniverseSim = ({ id }) => {
   const canvasRef = useRef(null);
   return (
     <Box
-      sx={{ display: "block", width: "100%", height: "100%" }}
+      sx={{
+        display: "block",
+        width: "100%",
+        height: "100%",
+        pointerEvents: "none",
+        ...spinSx(120),
+      }}
       component="canvas"
       ref={canvasRef}
     ></Box>

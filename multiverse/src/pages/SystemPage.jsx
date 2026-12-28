@@ -25,6 +25,7 @@ import SystemTabs from "../components/SystemTabs";
 import Ruler from "../components/Ruler";
 import QueryWrapper from "../components/QueryWrapper";
 import darkTheme from "../theme";
+import SystemSim from "../components/SystemSim";
 
 const SystemPage = () => {
   const { id } = useParams();
@@ -111,6 +112,7 @@ const SystemPage = () => {
 
             return (
               <PageBackerAddon backTo={backTo} backLabel={backLabel}>
+                <SystemSim system={system}></SystemSim>
                 <Paper sx={bannerSx}>
                   <Box>
                     <Box sx={numSx}>Star System in {galaxyName}</Box>
