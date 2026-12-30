@@ -1,8 +1,8 @@
 # AI Log
 
-_I used Claude (Sonnet 5.5 and then Sonnet 5.6, occassionally Opus 5.5)._
+_I used Claude (Sonnet 5.5 and then Sonnet 5.6, occasionally Opus 5.5)._
 
-Roadmap, planning, explaining the old (year 1) code, debugging and testing the lab code, and setup chores (copying files over). That means copied setup files and data (AGENTS.md, AI_GUIDELINES.md, the seeded logins into a temporary file). It did not write my application code.
+Roadmap, planning, explaining the old (year 1) code, debugging and testing the lab code, and setup chores (copying files over). That means copied setup files and data (AGENTS.md, AI_GUIDELINES.md, the seeded logins into a temporary file). It did not write my application logic.
 
 Wrote the CSS code to a lot of pages. All of them are in aiCSS/.
 
